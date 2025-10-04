@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محرر الشروط والأحكام - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .editor-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+            background: var(--gray-50);
+            min-height: 100vh;
+        }
+
+        .editor-header {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .editor-header h1 {
+            color: var(--gray-800);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .editor-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 400px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .btn-preview {
+            background: var(--info-600);
+            color: white;
+        }
+
+        .btn-preview:hover {
+            background: var(--info-700);
+        }
+
+        .preview-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .preview-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .preview-header {
+            padding: var(--spacing-lg);
+            background: var(--gray-100);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-body {
+            padding: var(--spacing-lg);
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+
+        .close-preview {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-600);
+        }
+
+        .close-preview:hover {
+            color: var(--gray-800);
+        }
+    </style>
+</head>
+<body>
+    <div class="editor-container">
+        <div class="editor-header">
+            <h1>
+                <i class="fas fa-file-contract"></i>
+                محرر الشروط والأحكام
+            </h1>
+            <p class="text-gray-600">قم بتحرير وتحديث الشروط والأحكام الخاصة بالموقع</p>
+        </div>
+
+        <div class="editor-content">
+            <form id="termsForm">
+                <div class="form-group">
+                    <label for="termsTitle">عنوان الصفحة:</label>
+                    <input type="text" id="termsTitle" class="form-control" placeholder="الشروط والأحكام">
+                </div>
+
+                <div class="form-group">
+                    <label for="termsContent">محتوى الشروط والأحكام:</label>
+                    <textarea id="termsContent" class="form-control" placeholder="أدخل محتوى الشروط والأحكام هنا..."></textarea>
+                </div>
+
+                <div class="editor-actions">
+                    <button type="button" class="btn btn-secondary" onclick="window.close()">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                    <button type="button" class="btn btn-preview" onclick="previewTerms()">
+                        <i class="fas fa-eye"></i>
+                        معاينة
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="saveTerms()">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="preview-modal">
+        <div class="preview-content">
+            <div class="preview-header">
+                <h3>معاينة الشروط والأحكام</h3>
+                <button class="close-preview" onclick="closePreview()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="preview-body" id="previewBody">
+                <!-- Preview content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load existing terms and conditions
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTerms();
+        });
+
+        function loadTerms() {
+            const savedTerms = localStorage.getItem('termsConditions');
+            if (savedTerms) {
+                const terms = JSON.parse(savedTerms);
+                document.getElementById('termsTitle').value = terms.title || 'الشروط والأحكام';
+                document.getElementById('termsContent').value = terms.content || '';
+            } else {
+                // Load default terms
+                loadDefaultTerms();
+            }
+        }
+
+        function loadDefaultTerms() {
+            const defaultTitle = 'الشروط والأحكام';
+            const defaultContent = `مرحباً بكم في موقعنا. باستخدامكم لهذا الموقع، فإنكم توافقون على الالتزام بالشروط والأحكام التالية:
+
+1. الاستخدام المقبول
+- يجب استخدام الموقع للأغراض القانونية فقط
+- يُمنع نشر محتوى مسيء أو غير لائق
+- يُمنع انتهاك حقوق الملكية الفكرية
+
+2. المسؤوليات
+- المستخدم مسؤول عن دقة المعلومات المقدمة
+- الموقع غير مسؤول عن المحتوى المنشور من قبل المستخدمين
+- يحتفظ الموقع بالحق في حذف أي محتوى مخالف
+
+3. الخصوصية
+- نحترم خصوصية المستخدمين
+- لا نشارك المعلومات الشخصية مع أطراف ثالثة
+- نستخدم ملفات تعريف الارتباط لتحسين الخدمة
+
+4. التعديلات
+- يحق للموقع تعديل هذه الشروط في أي وقت
+- سيتم إشعار المستخدمين بأي تغييرات مهمة
+- الاستمرار في استخدام الموقع يعني الموافقة على التعديلات
+
+5. الاتصال
+في حالة وجود أي استفسارات حول هذه الشروط، يرجى التواصل معنا.`;
+
+            document.getElementById('termsTitle').value = defaultTitle;
+            document.getElementById('termsContent').value = defaultContent;
+        }
+
+        function saveTerms() {
+            const title = document.getElementById('termsTitle').value;
+            const content = document.getElementById('termsContent').value;
+
+            if (!title.trim() || !content.trim()) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            const termsData = {
+                title: title,
+                content: content,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('termsConditions', JSON.stringify(termsData));
+            
+            // Update the actual terms page if it exists
+            updateTermsPage(termsData);
+            
+            alert('تم حفظ الشروط والأحكام بنجاح');
+        }
+
+        function updateTermsPage(termsData) {
+            // This function would update the actual terms-conditions.html file
+            // For now, we'll just store it in localStorage
+            console.log('Terms updated:', termsData);
+        }
+
+        function previewTerms() {
+            const title = document.getElementById('termsTitle').value || 'الشروط والأحكام';
+            const content = document.getElementById('termsContent').value || '';
+
+            const previewHTML = `
+                <h1 style="color: var(--primary-600); margin-bottom: 2rem;">${title}</h1>
+                <div style="line-height: 1.8; white-space: pre-line;">${content}</div>
+            `;
+
+            document.getElementById('previewBody').innerHTML = previewHTML;
+            document.getElementById('previewModal').style.display = 'flex';
+        }
+
+        function closePreview() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('previewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePreview();
+            }
+        });
+    </script>
+</body>
+</html>

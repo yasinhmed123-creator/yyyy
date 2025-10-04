@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="ابحث عن أي شيء..." class="search-input" id="searchInput">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-btn">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="المستخدم" class="user-avatar">
+                        </button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-item">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="search.html" class="mobile-menu-item">
+                <i class="fas fa-search"></i>
+                <span>البحث</span>
+            </a>
+            <a href="favorites.html" class="mobile-menu-item">
+                <i class="fas fa-heart"></i>
+                <span>المفضلة</span>
+            </a>
+            <a href="messages.html" class="mobile-menu-item">
+                <i class="fas fa-envelope"></i>
+                <span>الرسائل</span>
+            </a>
+            <a href="profile.html" class="mobile-menu-item">
+                <i class="fas fa-user"></i>
+                <span>الملف الشخصي</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Profile Section -->
+        <section class="profile-section" style="padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <!-- Profile Header -->
+                <div class="profile-header" style="background: linear-gradient(135deg, var(--primary-500), var(--primary-600)); border-radius: var(--radius-xl); padding: var(--spacing-2xl); margin-bottom: var(--spacing-2xl); color: white; text-align: center;">
+                    <div class="profile-avatar" style="position: relative; display: inline-block; margin-bottom: var(--spacing-lg);">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face" alt="أحمد محمد" style="width: 120px; height: 120px; border-radius: 50%; border: 4px solid white; box-shadow: var(--shadow-lg);">
+                        <button class="edit-avatar-btn" style="position: absolute; bottom: 0; right: 0; width: 36px; height: 36px; border-radius: 50%; background: white; color: var(--primary-500); border: none; cursor: pointer; box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <h1 style="margin-bottom: var(--spacing-sm);">أحمد محمد السعيد</h1>
+                    <p style="opacity: 0.9; margin-bottom: var(--spacing-md);">عضو منذ يناير 2023</p>
+                    <div class="profile-stats" style="display: flex; justify-content: center; gap: var(--spacing-xl); flex-wrap: wrap;">
+                        <div class="stat-item" style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--spacing-xs);">24</div>
+                            <div style="font-size: 0.875rem; opacity: 0.9;">إعلان نشط</div>
+                        </div>
+                        <div class="stat-item" style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--spacing-xs);">156</div>
+                            <div style="font-size: 0.875rem; opacity: 0.9;">إجمالي الإعلانات</div>
+                        </div>
+                        <div class="stat-item" style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--spacing-xs);">4.8</div>
+                            <div style="font-size: 0.875rem; opacity: 0.9;">التقييم</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="profile-content" style="display: grid; grid-template-columns: 300px 1fr; gap: var(--spacing-2xl);">
+                    <!-- Sidebar -->
+                    <div class="profile-sidebar">
+                        <!-- Profile Menu -->
+                        <div class="profile-menu" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-lg); box-shadow: var(--shadow-lg); margin-bottom: var(--spacing-xl);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--gray-800);">القائمة</h3>
+                            <nav class="menu-nav">
+                                <a href="#" class="menu-item" data-tab="overview" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-lg); text-decoration: none; color: var(--gray-700); margin-bottom: var(--spacing-sm); transition: all 0.2s ease;">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>نظرة عامة</span>
+                                </a>
+                                <a href="#" class="menu-item" data-tab="balance" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-lg); text-decoration: none; color: var(--gray-700); margin-bottom: var(--spacing-sm); transition: all 0.2s ease;">
+                                    <i class="fas fa-wallet"></i>
+                                    <span>الرصيد والاشتراك</span>
+                                </a>
+                                <a href="#" class="menu-item" data-tab="ads" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-lg); text-decoration: none; color: var(--gray-700); margin-bottom: var(--spacing-sm); transition: all 0.2s ease;">
+                                    <i class="fas fa-bullhorn"></i>
+                                    <span>إعلاناتي</span>
+                                </a>
+                                <a href="#" class="menu-item" data-tab="settings" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-lg); text-decoration: none; color: var(--gray-700); margin-bottom: var(--spacing-sm); transition: all 0.2s ease;">
+                                    <i class="fas fa-cog"></i>
+                                    <span>الإعدادات</span>
+                                </a>
+                                <a href="#" class="menu-item" data-tab="reviews" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-lg); text-decoration: none; color: var(--gray-700); margin-bottom: var(--spacing-sm); transition: all 0.2s ease;">
+                                    <i class="fas fa-star"></i>
+                                    <span>التقييمات</span>
+                                </a>
+                                <a href="#" class="menu-item" data-tab="edit-profile" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-lg); text-decoration: none; color: var(--gray-700); margin-bottom: var(--spacing-sm); transition: all 0.2s ease;">
+                                    <i class="fas fa-user-edit"></i>
+                                    <span>تحرير الملف الشخصي</span>
+                                </a>
+                                <a href="#" class="menu-item" data-tab="security" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border-radius: var(--radius-lg); text-decoration: none; color: var(--gray-700); margin-bottom: var(--spacing-sm); transition: all 0.2s ease;">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>الأمان والخصوصية</span>
+                                </a>
+                            </nav>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-lg); box-shadow: var(--shadow-lg);">
+                            <h3 style="margin-bottom: var(--spacing-lg); color: var(--gray-800);">إجراءات سريعة</h3>
+                            <div class="actions-grid" style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+                                <a href="post-ad.html" class="btn btn-primary" style="justify-content: center;">
+                                    <i class="fas fa-plus"></i>
+                                    إضافة إعلان جديد
+                                </a>
+                                <button class="btn btn-outline" style="justify-content: center;">
+                                    <i class="fas fa-download"></i>
+                                    تصدير البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="profile-main">
+                        <!-- Overview Tab -->
+                        <div class="tab-content active" id="overview">
+                            <!-- Stats Cards -->
+                            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl);">
+                                <div class="stat-card" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-lg); box-shadow: var(--shadow-lg); text-align: center;">
+                                    <div style="width: 60px; height: 60px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md);">
+                                        <i class="fas fa-eye" style="font-size: 1.5rem; color: var(--primary-500);"></i>
+                                    </div>
+                                    <h3 style="color: var(--gray-800); margin-bottom: var(--spacing-sm);">12,456</h3>
+                                    <p style="color: var(--gray-600); font-size: 0.875rem;">إجمالي المشاهدات</p>
+                                </div>
+
+                                <div class="stat-card" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-lg); box-shadow: var(--shadow-lg); text-align: center;">
+                                    <div style="width: 60px; height: 60px; background: var(--success-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md);">
+                                        <i class="fas fa-handshake" style="font-size: 1.5rem; color: var(--success-500);"></i>
+                                    </div>
+                                    <h3 style="color: var(--gray-800); margin-bottom: var(--spacing-sm);">89</h3>
+                                    <p style="color: var(--gray-600); font-size: 0.875rem;">صفقة مكتملة</p>
+                                </div>
+
+                                <div class="stat-card" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-lg); box-shadow: var(--shadow-lg); text-align: center;">
+                                    <div style="width: 60px; height: 60px; background: var(--warning-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md);">
+                                        <i class="fas fa-clock" style="font-size: 1.5rem; color: var(--warning-500);"></i>
+                                    </div>
+                                    <h3 style="color: var(--gray-800); margin-bottom: var(--spacing-sm);">2.5 ساعة</h3>
+                                    <p style="color: var(--gray-600); font-size: 0.875rem;">متوسط وقت الرد</p>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="recent-activity" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                <h3 style="margin-bottom: var(--spacing-xl); color: var(--gray-800);">النشاط الأخير</h3>
+                                <div class="activity-list">
+                                    <div class="activity-item" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-lg); border-radius: var(--radius-lg); background: var(--gray-50); margin-bottom: var(--spacing-md);">
+                                        <div style="width: 40px; height: 40px; background: var(--success-500); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                            <i class="fas fa-plus"></i>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600; color: var(--gray-800); margin-bottom: var(--spacing-xs);">تم نشر إعلان جديد</div>
+                                            <div style="font-size: 0.875rem; color: var(--gray-600);">iPhone 14 Pro - حالة ممتازة</div>
+                                        </div>
+                                        <div style="font-size: 0.875rem; color: var(--gray-500);">منذ ساعتين</div>
+                                    </div>
+
+                                    <div class="activity-item" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-lg); border-radius: var(--radius-lg); background: var(--gray-50); margin-bottom: var(--spacing-md);">
+                                        <div style="width: 40px; height: 40px; background: var(--primary-500); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600; color: var(--gray-800); margin-bottom: var(--spacing-xs);">رسالة جديدة</div>
+                                            <div style="font-size: 0.875rem; color: var(--gray-600);">من أحمد محمد حول إعلان السيارة</div>
+                                        </div>
+                                        <div style="font-size: 0.875rem; color: var(--gray-500);">منذ 4 ساعات</div>
+                                    </div>
+
+                                    <div class="activity-item" style="display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-lg); border-radius: var(--radius-lg); background: var(--gray-50); margin-bottom: var(--spacing-md);">
+                                        <div style="width: 40px; height: 40px; background: var(--warning-500); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600; color: var(--gray-800); margin-bottom: var(--spacing-xs);">تقييم جديد</div>
+                                            <div style="font-size: 0.875rem; color: var(--gray-600);">حصلت على تقييم 5 نجوم من فاطمة علي</div>
+                                        </div>
+                                        <div style="font-size: 0.875rem; color: var(--gray-500);">منذ يوم</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Balance and Subscription Tab -->
+                        <div class="tab-content" id="balance" style="display: none;">
+                            <div class="balance-header" style="margin-bottom: var(--spacing-xl);">
+                                <h2 style="color: var(--gray-800); margin-bottom: var(--spacing-md);">الرصيد والاشتراك</h2>
+                                <p style="color: var(--gray-600);">إدارة رصيدك واشتراكك المميز</p>
+                            </div>
+
+                            <!-- Balance Overview -->
+                            <div class="balance-overview" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-2xl);">
+                                <div class="balance-card" style="background: linear-gradient(135deg, var(--primary-500), var(--primary-600)); color: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-lg);">
+                                        <h3 style="margin: 0;">الرصيد الحالي</h3>
+                                        <i class="fas fa-wallet" style="font-size: 1.5rem; opacity: 0.8;"></i>
+                                    </div>
+                                    <div style="font-size: 2rem; font-weight: 700; margin-bottom: var(--spacing-sm);" id="currentBalance">$0</div>
+                                    <div style="font-size: 0.875rem; opacity: 0.9;">آخر تحديث: اليوم</div>
+                                </div>
+
+                                <div class="subscription-card" style="background: linear-gradient(135deg, var(--success-500), var(--success-600)); color: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-lg);">
+                                        <h3 style="margin: 0;">حالة الاشتراك</h3>
+                                        <i class="fas fa-crown" style="font-size: 1.5rem; opacity: 0.8;"></i>
+                                    </div>
+                                    <div style="font-size: 1.25rem; font-weight: 600; margin-bottom: var(--spacing-sm);" id="subscriptionStatus">غير مشترك</div>
+                                    <div style="font-size: 0.875rem; opacity: 0.9;" id="subscriptionExpiry">-</div>
+                                </div>
+                            </div>
+
+                            <!-- Subscription Plans -->
+                            <div class="subscription-plans" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg); margin-bottom: var(--spacing-2xl);">
+                                <h3 style="margin-bottom: var(--spacing-lg); color: var(--gray-800);">خطط الاشتراك المتاحة</h3>
+                                <div class="plans-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--spacing-lg);">
+                                    <div class="plan-card" style="border: 2px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-lg); text-align: center; transition: all 0.3s ease;">
+                                        <div style="width: 60px; height: 60px; background: var(--primary-100); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md);">
+                                            <i class="fas fa-star" style="font-size: 1.5rem; color: var(--primary-500);"></i>
+                                        </div>
+                                        <h4 style="margin-bottom: var(--spacing-sm); color: var(--gray-800);">الاشتراك الشهري</h4>
+                                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary-500); margin-bottom: var(--spacing-md);" id="monthlyPrice">$100</div>
+                                        <ul style="list-style: none; padding: 0; margin-bottom: var(--spacing-lg); text-align: right;">
+                                            <li style="margin-bottom: var(--spacing-sm); color: var(--gray-600);"><i class="fas fa-check" style="color: var(--success-500); margin-left: var(--spacing-sm);"></i>أولوية في عرض الإعلانات</li>
+                                            <li style="margin-bottom: var(--spacing-sm); color: var(--gray-600);"><i class="fas fa-check" style="color: var(--success-500); margin-left: var(--spacing-sm);"></i>دعم فني مميز</li>
+                                            <li style="margin-bottom: var(--spacing-sm); color: var(--gray-600);"><i class="fas fa-check" style="color: var(--success-500); margin-left: var(--spacing-sm);"></i>إحصائيات مفصلة</li>
+                                        </ul>
+                                        <button class="btn btn-primary" style="width: 100%;" onclick="requestSubscription('monthly')">طلب الاشتراك</button>
+                                    </div>
+
+                                    <div class="plan-card premium" style="border: 2px solid var(--primary-500); border-radius: var(--radius-lg); padding: var(--spacing-lg); text-align: center; position: relative; background: linear-gradient(135deg, var(--primary-50), white);">
+                                        <div style="position: absolute; top: -10px; right: 20px; background: var(--primary-500); color: white; padding: var(--spacing-xs) var(--spacing-md); border-radius: var(--radius-full); font-size: 0.75rem;">الأكثر شعبية</div>
+                                        <div style="width: 60px; height: 60px; background: var(--primary-500); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md);">
+                                            <i class="fas fa-crown" style="font-size: 1.5rem; color: white;"></i>
+                                        </div>
+                                        <h4 style="margin-bottom: var(--spacing-sm); color: var(--gray-800);">الاشتراك السنوي</h4>
+                                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary-500); margin-bottom: var(--spacing-md);" id="yearlyPrice">$1000</div>
+                            <div style="font-size: 0.875rem; color: var(--success-600); margin-bottom: var(--spacing-lg);">وفر $200!</div>
+                                        <ul style="list-style: none; padding: 0; margin-bottom: var(--spacing-lg); text-align: right;">
+                                            <li style="margin-bottom: var(--spacing-sm); color: var(--gray-600);"><i class="fas fa-check" style="color: var(--success-500); margin-left: var(--spacing-sm);"></i>جميع مميزات الاشتراك الشهري</li>
+                                            <li style="margin-bottom: var(--spacing-sm); color: var(--gray-600);"><i class="fas fa-check" style="color: var(--success-500); margin-left: var(--spacing-sm);"></i>أولوية قصوى في العرض</li>
+                                            <li style="margin-bottom: var(--spacing-sm); color: var(--gray-600);"><i class="fas fa-check" style="color: var(--success-500); margin-left: var(--spacing-sm);"></i>شارة مميز في الملف الشخصي</li>
+                                        </ul>
+                                        <button class="btn btn-primary" style="width: 100%;" onclick="requestSubscription('yearly')">طلب الاشتراك</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Balance History -->
+                            <div class="balance-history" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                                    <h3 style="margin: 0; color: var(--gray-800);">تاريخ الرصيد</h3>
+                                    <button class="btn btn-outline" onclick="requestBalanceByEmail()" style="font-size: 0.875rem;">
+                                        <i class="fas fa-envelope" style="margin-left: var(--spacing-xs);"></i>
+                                        طلب إضافة رصيد
+                                    </button>
+                                </div>
+                                <div class="history-list" id="balanceHistory">
+                                    <div class="history-item" style="display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); border-bottom: 1px solid var(--gray-200);">
+                                        <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                            <div style="width: 40px; height: 40px; background: var(--success-100); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-plus" style="color: var(--success-500);"></i>
+                                            </div>
+                                            <div>
+                                                <div style="font-weight: 600; color: var(--gray-800);">إضافة رصيد</div>
+                                                <div style="font-size: 0.875rem; color: var(--gray-600);">اشتراك شهري</div>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: left;">
+                                            <div style="font-weight: 600; color: var(--success-600);">+$100</div>
+                                            <div style="font-size: 0.875rem; color: var(--gray-500);">2024/01/15</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- My Ads Tab -->
+                        <div class="tab-content" id="ads" style="display: none;">
+                            <div class="ads-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl);">
+                                <h2 style="color: var(--gray-800);">إعلاناتي</h2>
+                                <div class="ads-filters" style="display: flex; gap: var(--spacing-md);">
+                                    <select class="form-select">
+                                        <option value="all">جميع الإعلانات</option>
+                                        <option value="active">نشط</option>
+                                        <option value="sold">مُباع</option>
+                                        <option value="expired">منتهي الصلاحية</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="my-ads-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--spacing-lg);">
+                                <!-- My Ad 1 -->
+                                <div class="ad-card my-ad">
+                                    <div class="ad-image">
+                                        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400&h=300&fit=crop" alt="iPhone 14 Pro">
+                                        <div class="ad-status active" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--success-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem;">نشط</div>
+                                    </div>
+                                    <div class="ad-content">
+                                        <h4 class="ad-title">iPhone 14 Pro - حالة ممتازة</h4>
+                                        <div class="ad-price">$4,500</div>
+                                        <div class="ad-stats" style="display: flex; justify-content: space-between; margin: var(--spacing-md) 0; font-size: 0.875rem; color: var(--gray-600);">
+                                            <span><i class="fas fa-eye"></i> 245 مشاهدة</span>
+                                            <span><i class="fas fa-heart"></i> 12 مفضلة</span>
+                                        </div>
+                                        <div class="ad-actions" style="display: flex; gap: var(--spacing-sm);">
+                                            <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                                <i class="fas fa-edit"></i>
+                                                تعديل
+                                            </button>
+                                            <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                                <i class="fas fa-chart-bar"></i>
+                                                إحصائيات
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- My Ad 2 -->
+                                <div class="ad-card my-ad">
+                                    <div class="ad-image">
+                                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="تويوتا كامري">
+                                        <div class="ad-status sold" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--error-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem;">مُباع</div>
+                                    </div>
+                                    <div class="ad-content">
+                                        <h4 class="ad-title">تويوتا كامري 2020 - فل أوبشن</h4>
+                                        <div class="ad-price">$85,000</div>
+                                        <div class="ad-stats" style="display: flex; justify-content: space-between; margin: var(--spacing-md) 0; font-size: 0.875rem; color: var(--gray-600);">
+                                            <span><i class="fas fa-eye"></i> 1,234 مشاهدة</span>
+                                            <span><i class="fas fa-heart"></i> 45 مفضلة</span>
+                                        </div>
+                                        <div class="ad-actions" style="display: flex; gap: var(--spacing-sm);">
+                                            <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                                <i class="fas fa-chart-bar"></i>
+                                                إحصائيات
+                                            </button>
+                                            <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                                <i class="fas fa-copy"></i>
+                                                نسخ
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Settings Tab -->
+                        <div class="tab-content" id="settings" style="display: none;">
+                            <div class="settings-form" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                <h2 style="margin-bottom: var(--spacing-xl); color: var(--gray-800);">إعدادات الحساب</h2>
+                                
+                                <form style="display: grid; gap: var(--spacing-lg);">
+                                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                                        <div class="form-group">
+                                            <label class="form-label">الاسم الأول</label>
+                                            <input type="text" class="form-input" value="أحمد">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">الاسم الأخير</label>
+                                            <input type="text" class="form-input" value="السعيد">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">البريد الإلكتروني</label>
+                                        <input type="email" class="form-input" value="ahmed@example.com">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">رقم الهاتف</label>
+                                        <input type="tel" class="form-input" value="+966501234567">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">المدينة</label>
+                                        <select class="form-input" id="city">
+                                            <option value="damascus" selected>دمشق</option>
+                                            <option value="aleppo">حلب</option>
+                                            <option value="homs">حمص</option>
+                                            <option value="hama">حماة</option>
+                                            <option value="lattakia">اللاذقية</option>
+                                            <option value="tartous">طرطوس</option>
+                                            <option value="deir-ez-zor">دير الزور</option>
+                                            <option value="raqqa">الرقة</option>
+                                            <option value="idlib">إدلب</option>
+                                            <option value="daraa">درعا</option>
+                                            <option value="as-suwayda">السويداء</option>
+                                            <option value="quneitra">القنيطرة</option>
+                                            <option value="hasaka">الحسكة</option>
+                                            <option value="rif-damascus">ريف دمشق</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">نبذة شخصية</label>
+                                        <textarea class="form-input" rows="4" placeholder="اكتب نبذة عن نفسك...">بائع موثوق مع خبرة أكثر من 5 سنوات في بيع الإلكترونيات والسيارات.</textarea>
+                                    </div>
+                                    
+                                    <div class="form-actions" style="display: flex; gap: var(--spacing-md); justify-content: flex-end;">
+                                        <button type="button" class="btn btn-outline">إلغاء</button>
+                                        <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Reviews Tab -->
+                        <div class="tab-content" id="reviews" style="display: none;">
+                            <div class="reviews-section" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                <div class="reviews-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl);">
+                                    <h2 style="color: var(--gray-800);">التقييمات</h2>
+                                    <div class="rating-summary" style="text-align: center;">
+                                        <div style="font-size: 2rem; font-weight: 700; color: var(--warning-500); margin-bottom: var(--spacing-xs);">4.8</div>
+                                        <div class="rating-stars" style="margin-bottom: var(--spacing-xs);">
+                                            <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                        </div>
+                                        <div style="font-size: 0.875rem; color: var(--gray-600);">من 47 تقييم</div>
+                                    </div>
+                                </div>
+
+                                <div class="reviews-list">
+                                    <!-- Review 1 -->
+                                    <div class="review-card" style="border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                                        <div class="review-header" style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="فاطمة علي" style="width: 40px; height: 40px; border-radius: 50%;">
+                                            <div style="flex: 1;">
+                                                <div style="font-weight: 600; color: var(--gray-800);">فاطمة علي</div>
+                                                <div class="rating-stars" style="margin-top: var(--spacing-xs);">
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                </div>
+                                            </div>
+                                            <div style="font-size: 0.875rem; color: var(--gray-500);">منذ أسبوع</div>
+                                        </div>
+                                        <p style="color: var(--gray-700); line-height: 1.6;">بائع ممتاز وصادق. الهاتف كان بالضبط كما وُصف في الإعلان. التسليم كان سريع والتعامل راقي جداً. أنصح بالتعامل معه.</p>
+                                        <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--gray-200); font-size: 0.875rem; color: var(--gray-600);">
+                                            <i class="fas fa-tag"></i>
+                                            iPhone 13 Pro Max
+                                        </div>
+                                    </div>
+
+                                    <!-- Review 2 -->
+                                    <div class="review-card" style="border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                                        <div class="review-header" style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="محمد أحمد" style="width: 40px; height: 40px; border-radius: 50%;">
+                                            <div style="flex: 1;">
+                                                <div style="font-weight: 600; color: var(--gray-800);">محمد أحمد</div>
+                                                <div class="rating-stars" style="margin-top: var(--spacing-xs);">
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-500);"></i>
+                                                    <i class="far fa-star" style="color: var(--gray-300);"></i>
+                                                </div>
+                                            </div>
+                                            <div style="font-size: 0.875rem; color: var(--gray-500);">منذ أسبوعين</div>
+                                        </div>
+                                        <p style="color: var(--gray-700); line-height: 1.6;">تعامل جيد والسيارة كانت نظيفة ومفحوصة. السعر كان مناسب والبائع متعاون. الوحيد أن التسليم تأخر قليلاً عن الموعد المحدد.</p>
+                                        <div style="margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--gray-200); font-size: 0.875rem; color: var(--gray-600);">
+                                            <i class="fas fa-car"></i>
+                                            تويوتا كامري 2019
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Edit Profile Tab -->
+                        <div class="tab-content" id="edit-profile" style="display: none;">
+                            <div style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                <h3 style="margin-bottom: var(--spacing-xl); color: var(--gray-800);">تحرير الملف الشخصي</h3>
+                                
+                                <form id="editProfileForm" onsubmit="handleProfileUpdate(event)">
+                                    <!-- Profile Picture -->
+                                    <div style="text-align: center; margin-bottom: var(--spacing-2xl);">
+                                        <div style="position: relative; display: inline-block;">
+                                            <img id="profilePicture" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face" alt="الصورة الشخصية" style="width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--primary-100);">
+                                            <button type="button" onclick="document.getElementById('profilePictureInput').click()" style="position: absolute; bottom: 0; right: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--primary-600); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-camera"></i>
+                                            </button>
+                                            <input type="file" id="profilePictureInput" accept="image/*" style="display: none;" onchange="handleProfilePictureChange(event)">
+                                        </div>
+                                    </div>
+
+                                    <!-- Personal Information -->
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-lg); margin-bottom: var(--spacing-xl);">
+                                        <div class="form-group">
+                                            <label for="fullName" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">الاسم الكامل</label>
+                                            <input type="text" id="fullName" name="fullName" value="محمد أحمد" style="width: 100%; padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="email" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">البريد الإلكتروني</label>
+                                            <input type="email" id="email" name="email" value="mohammed@example.com" style="width: 100%; padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="phone" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">رقم الهاتف</label>
+                                            <input type="tel" id="phone" name="phone" value="+963 123 456 789" style="width: 100%; padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s;">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="city" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">المدينة</label>
+                                            <select id="city" name="city" style="width: 100%; padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s;">
+                                                <option value="damascus" selected>دمشق</option>
+                                                <option value="aleppo">حلب</option>
+                                                <option value="homs">حمص</option>
+                                                <option value="hama">حماة</option>
+                                                <option value="lattakia">اللاذقية</option>
+                                                <option value="tartus">طرطوس</option>
+                                                <option value="daraa">درعا</option>
+                                                <option value="deir-ez-zor">دير الزور</option>
+                                                <option value="al-hasakah">الحسكة</option>
+                                                <option value="qamishli">القامشلي</option>
+                                                <option value="raqqa">الرقة</option>
+                                                <option value="idlib">إدلب</option>
+                                                <option value="as-suwayda">السويداء</option>
+                                                <option value="quneitra">القنيطرة</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bio -->
+                                    <div class="form-group" style="margin-bottom: var(--spacing-xl);">
+                                        <label for="bio" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">نبذة شخصية</label>
+                                        <textarea id="bio" name="bio" rows="4" placeholder="اكتب نبذة مختصرة عنك..." style="width: 100%; padding: var(--spacing-md); border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s; resize: vertical;">بائع موثوق مع خبرة 5 سنوات في بيع الإلكترونيات والهواتف المحمولة. أقدم أفضل الأسعار وضمان الجودة.</textarea>
+                                    </div>
+
+                                    <!-- Notification Preferences -->
+                                    <div style="margin-bottom: var(--spacing-xl);">
+                                        <h4 style="margin-bottom: var(--spacing-lg); color: var(--gray-800);">تفضيلات الإشعارات</h4>
+                                        <div style="display: grid; gap: var(--spacing-md);">
+                                            <label style="display: flex; align-items: center; gap: var(--spacing-md); cursor: pointer;">
+                                                <input type="checkbox" checked style="width: 18px; height: 18px;">
+                                                <span>إشعارات الرسائل الجديدة</span>
+                                            </label>
+                                            <label style="display: flex; align-items: center; gap: var(--spacing-md); cursor: pointer;">
+                                                <input type="checkbox" checked style="width: 18px; height: 18px;">
+                                                <span>إشعارات العروض الجديدة</span>
+                                            </label>
+                                            <label style="display: flex; align-items: center; gap: var(--spacing-md); cursor: pointer;">
+                                                <input type="checkbox" style="width: 18px; height: 18px;">
+                                                <span>إشعارات التسويق</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Buttons -->
+                                    <div style="display: flex; gap: var(--spacing-md); justify-content: flex-end;">
+                                        <button type="button" onclick="cancelProfileEdit()" style="padding: var(--spacing-md) var(--spacing-xl); border: 2px solid var(--gray-300); background: white; color: var(--gray-700); border-radius: var(--radius-md); cursor: pointer; font-weight: 500;">
+                                            إلغاء
+                                        </button>
+                                        <button type="submit" style="padding: var(--spacing-md) var(--spacing-xl); border: none; background: var(--primary-600); color: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 500;">
+                                            حفظ التغييرات
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div class="tab-content" id="security" style="display: none;">
+                            <div style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-xl); box-shadow: var(--shadow-lg);">
+                                <h3 style="margin-bottom: var(--spacing-xl); color: var(--gray-800);">الأمان والخصوصية</h3>
+                                
+                                <!-- Change Password -->
+                                <div style="border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-xl); margin-bottom: var(--spacing-xl);">
+                                    <h4 style="margin-bottom: var(--spacing-lg); color: var(--gray-800); display: flex; align-items: center; gap: var(--spacing-md);">
+                                        <i class="fas fa-lock" style="color: var(--primary-600);"></i>
+                                        تغيير كلمة المرور
+                                    </h4>
+                                    
+                                    <form id="changePasswordForm" onsubmit="handlePasswordChange(event)">
+                                        <div style="display: grid; gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                                            <div class="form-group">
+                                                <label for="currentPassword" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">كلمة المرور الحالية</label>
+                                                <div style="position: relative;">
+                                                    <input type="password" id="currentPassword" name="currentPassword" style="width: 100%; padding: var(--spacing-md); padding-left: 3rem; border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s;">
+                                                    <button type="button" onclick="togglePasswordVisibility('currentPassword')" style="position: absolute; left: var(--spacing-md); top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray-400); cursor: pointer;">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="newPassword" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">كلمة المرور الجديدة</label>
+                                                <div style="position: relative;">
+                                                    <input type="password" id="newPassword" name="newPassword" style="width: 100%; padding: var(--spacing-md); padding-left: 3rem; border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s;" oninput="checkPasswordStrengthProfile()">
+                                                    <button type="button" onclick="togglePasswordVisibility('newPassword')" style="position: absolute; left: var(--spacing-md); top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray-400); cursor: pointer;">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                                <div id="passwordStrengthProfile" style="margin-top: var(--spacing-sm); padding: var(--spacing-sm); border-radius: var(--radius-sm); font-size: 0.875rem; display: none;"></div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="confirmNewPassword" style="display: block; margin-bottom: var(--spacing-sm); color: var(--gray-700); font-weight: 500;">تأكيد كلمة المرور الجديدة</label>
+                                                <div style="position: relative;">
+                                                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" style="width: 100%; padding: var(--spacing-md); padding-left: 3rem; border: 2px solid var(--gray-200); border-radius: var(--radius-md); font-size: 1rem; transition: all 0.2s;">
+                                                    <button type="button" onclick="togglePasswordVisibility('confirmNewPassword')" style="position: absolute; left: var(--spacing-md); top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray-400); cursor: pointer;">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button type="submit" style="padding: var(--spacing-md) var(--spacing-xl); border: none; background: var(--primary-600); color: white; border-radius: var(--radius-md); cursor: pointer; font-weight: 500;">
+                                            تحديث كلمة المرور
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Two-Factor Authentication -->
+                                <div style="border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-xl); margin-bottom: var(--spacing-xl);">
+                                    <h4 style="margin-bottom: var(--spacing-lg); color: var(--gray-800); display: flex; align-items: center; gap: var(--spacing-md);">
+                                        <i class="fas fa-shield-alt" style="color: var(--success-600);"></i>
+                                        المصادقة الثنائية
+                                    </h4>
+                                    
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--spacing-md);">
+                                        <div>
+                                            <div style="font-weight: 500; color: var(--gray-800); margin-bottom: var(--spacing-xs);">تفعيل المصادقة الثنائية</div>
+                                            <div style="font-size: 0.875rem; color: var(--gray-600);">إضافة طبقة حماية إضافية لحسابك</div>
+                                        </div>
+                                        <label style="position: relative; display: inline-block; width: 60px; height: 34px;">
+                                            <input type="checkbox" id="twoFactorToggle" style="opacity: 0; width: 0; height: 0;">
+                                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--gray-300); transition: .4s; border-radius: 34px; display: block;"></span>
+                                            <span style="position: absolute; content: ''; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; display: block;"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Privacy Settings -->
+                                <div style="border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-xl);">
+                                    <h4 style="margin-bottom: var(--spacing-lg); color: var(--gray-800); display: flex; align-items: center; gap: var(--spacing-md);">
+                                        <i class="fas fa-user-secret" style="color: var(--warning-600);"></i>
+                                        إعدادات الخصوصية
+                                    </h4>
+                                    
+                                    <div style="display: grid; gap: var(--spacing-lg);">
+                                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                                            <div>
+                                                <div style="font-weight: 500; color: var(--gray-800); margin-bottom: var(--spacing-xs);">إظهار رقم الهاتف</div>
+                                                <div style="font-size: 0.875rem; color: var(--gray-600);">السماح للمستخدمين برؤية رقم هاتفك</div>
+                                            </div>
+                                            <label style="position: relative; display: inline-block; width: 60px; height: 34px;">
+                                                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-600); transition: .4s; border-radius: 34px; display: block;"></span>
+                                                <span style="position: absolute; content: ''; height: 26px; width: 26px; right: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; display: block;"></span>
+                                            </label>
+                                        </div>
+
+                                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                                            <div>
+                                                <div style="font-weight: 500; color: var(--gray-800); margin-bottom: var(--spacing-xs);">إظهار آخر ظهور</div>
+                                                <div style="font-size: 0.875rem; color: var(--gray-600);">السماح للآخرين برؤية آخر مرة كنت متصلاً</div>
+                                            </div>
+                                            <label style="position: relative; display: inline-block; width: 60px; height: 34px;">
+                                                <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                                                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--gray-300); transition: .4s; border-radius: 34px; display: block;"></span>
+                                                <span style="position: absolute; content: ''; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; display: block;"></span>
+                                            </label>
+                                        </div>
+
+                                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                                            <div>
+                                                <div style="font-weight: 500; color: var(--gray-800); margin-bottom: var(--spacing-xs);">السماح بالرسائل من الغرباء</div>
+                                                <div style="font-size: 0.875rem; color: var(--gray-600);">استقبال رسائل من أشخاص لا تعرفهم</div>
+                                            </div>
+                                            <label style="position: relative; display: inline-block; width: 60px; height: 34px;">
+                                                <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                                                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-600); transition: .4s; border-radius: 34px; display: block;"></span>
+                                                <span style="position: absolute; content: ''; height: 26px; width: 26px; right: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; display: block;"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>البحث</span>
+        </a>
+        <a href="post-ad.html" class="nav-item add-btn">
+            <i class="fas fa-plus"></i>
+            <span>إضافة</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+            <span class="nav-badge">2</span>
+        </a>
+        <a href="messages.html" class="nav-item">
+            <i class="fas fa-envelope"></i>
+            <span>الرسائل</span>
+            <span class="nav-badge">5</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الفئات</h5>
+                    <ul>
+                        <li><a href="#">هواتف</a></li>
+                        <li><a href="#">سيارات</a></li>
+                        <li><a href="#">عقارات</a></li>
+                        <li><a href="#">أثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/profile-management.js"></script>
+<script src="js/main.js"></script>
+    <script>
+        // Profile page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('.menu-item');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // Tab switching
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all menu items
+                    menuItems.forEach(menuItem => {
+                        menuItem.classList.remove('active');
+                        menuItem.style.background = 'transparent';
+                        menuItem.style.color = 'var(--gray-700)';
+                    });
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    this.style.background = 'var(--primary-50)';
+                    this.style.color = 'var(--primary-600)';
+                    
+                    // Hide all tab contents
+                    tabContents.forEach(content => {
+                        content.style.display = 'none';
+                        content.classList.remove('active');
+                    });
+                    
+                    // Show selected tab content
+                    const targetTab = this.getAttribute('data-tab');
+                    const targetContent = document.getElementById(targetTab);
+                    if (targetContent) {
+                        targetContent.style.display = 'block';
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+            
+            // Initialize first tab as active
+            if (menuItems.length > 0) {
+                menuItems[0].style.background = 'var(--primary-50)';
+                menuItems[0].style.color = 'var(--primary-600)';
+            }
+        }
+
+        // Balance and subscription functions
+        function loadBalanceData() {
+            const userProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+            const subscribers = JSON.parse(localStorage.getItem('subscribers') || '[]');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            
+            // Find current user's subscription
+            const userSubscription = subscribers.find(sub => sub.username === currentUser.username);
+            
+            // Update balance display
+            const balanceElement = document.getElementById('currentBalance');
+            if (balanceElement) {
+                balanceElement.textContent = '$' + (userProfile.balance || 0);
+            }
+            
+            // Update subscription status
+            const statusElement = document.getElementById('subscriptionStatus');
+            const expiryElement = document.getElementById('subscriptionExpiry');
+            
+            if (userSubscription && userSubscription.status === 'active' && new Date(userSubscription.expiryDate) > new Date()) {
+                if (statusElement) statusElement.textContent = 'مشترك مميز';
+                if (expiryElement) expiryElement.textContent = 'ينتهي في: ' + new Date(userSubscription.expiryDate).toLocaleDateString('ar-SA');
+            } else {
+                if (statusElement) statusElement.textContent = 'غير مشترك';
+                if (expiryElement) expiryElement.textContent = '-';
+            }
+            
+            // Load and update package prices
+            loadPackagePrices();
+        }
+
+        // Load package prices from localStorage
+        function loadPackagePrices() {
+            const packagePrices = JSON.parse(localStorage.getItem('packagePrices') || '{}');
+            
+            // Update monthly price
+            if (packagePrices.monthly) {
+                const monthlyPriceElement = document.getElementById('monthlyPrice');
+                if (monthlyPriceElement) {
+                    monthlyPriceElement.textContent = '$' + packagePrices.monthly;
+                }
+            }
+            
+            // Update yearly price
+            if (packagePrices.yearly) {
+                const yearlyPriceElement = document.getElementById('yearlyPrice');
+                if (yearlyPriceElement) {
+                    yearlyPriceElement.textContent = '$' + packagePrices.yearly;
+                    
+                    // Update savings calculation
+                    const monthlyPrice = packagePrices.monthly || 100;
+                    const yearlyPrice = packagePrices.yearly || 1000;
+                    const savings = (monthlyPrice * 12) - yearlyPrice;
+                    
+                    if (savings > 0) {
+                        const savingsElement = yearlyPriceElement.nextElementSibling;
+                        if (savingsElement && savingsElement.textContent.includes('وفر')) {
+                            savingsElement.textContent = `وفر $${savings}!`;
+                        }
+                    }
+                }
+            }
+        }
+
+        function requestSubscription(planType) {
+            const subscriptionSettings = JSON.parse(localStorage.getItem('subscriptionSettings') || '{"enabled": false}');
+            
+            if (!subscriptionSettings.enabled) {
+                alert('نظام الاشتراكات غير متاح حالياً');
+                return;
+            }
+            
+            const planDetails = {
+                monthly: { name: 'الاشتراك الشهري', price: 100, duration: '30 يوم' },
+                yearly: { name: 'الاشتراك السنوي', price: 1000, duration: '365 يوم' }
+            };
+            
+            const plan = planDetails[planType];
+            if (!plan) return;
+            
+            const message = `مرحباً، أرغب في الاشتراك في ${plan.name} بقيمة $${plan.price} لمدة ${plan.duration}.\n\nمعلومات حسابي:\nاسم المستخدم: ${JSON.parse(localStorage.getItem('currentUser') || '{}').username || 'غير محدد'}\nالبريد الإلكتروني: ${JSON.parse(localStorage.getItem('currentUser') || '{}').email || 'غير محدد'}\n\nيرجى التواصل معي لإتمام عملية الدفع.`;
+            
+            // Open WhatsApp or email
+            const contactInfo = JSON.parse(localStorage.getItem('contactInfo') || '{}');
+            if (contactInfo.whatsapp) {
+                window.open(`https://wa.me/${contactInfo.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`, '_blank');
+            } else if (contactInfo.email) {
+                window.open(`mailto:${contactInfo.email}?subject=طلب اشتراك مميز&body=${encodeURIComponent(message)}`, '_blank');
+            } else {
+                alert('معلومات التواصل غير متاحة. يرجى المحاولة لاحقاً.');
+            }
+        }
+
+        // Request balance by email
+        function requestBalanceByEmail() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            const userEmail = currentUser.email || prompt('يرجى إدخال بريدك الإلكتروني:');
+            
+            if (!userEmail) {
+                alert('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            
+            const requestedAmount = prompt('كم المبلغ المطلوب إضافته؟ (بالدولار الأمريكي)');
+            
+            if (!requestedAmount || isNaN(requestedAmount) || requestedAmount <= 0) {
+                alert('يرجى إدخال مبلغ صحيح');
+                return;
+            }
+            
+            const message = `طلب إضافة رصيد\n\nمعلومات الطلب:\nالبريد الإلكتروني: ${userEmail}\nاسم المستخدم: ${currentUser.username || 'غير محدد'}\nالمبلغ المطلوب: $${requestedAmount}\n\nيرجى إضافة الرصيد إلى حسابي بعد تأكيد الدفع.`;
+            
+            // Open email client
+            const contactInfo = JSON.parse(localStorage.getItem('contactInfo') || '{}');
+            const adminEmail = contactInfo.email || 'admin@example.com';
+            
+            window.open(`mailto:${adminEmail}?subject=طلب إضافة رصيد - ${userEmail}&body=${encodeURIComponent(message)}`, '_blank');
+            
+            alert('تم إرسال طلب إضافة الرصيد. سيتم التواصل معك قريباً.');
+        }
+
+        // Profile picture change handler
+        function handleProfilePictureChange(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profilePicture').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Profile update handler
+        function handleProfileUpdate(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const profileData = Object.fromEntries(formData);
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert('تم تحديث الملف الشخصي بنجاح!');
+                // Update local storage
+                localStorage.setItem('userProfile', JSON.stringify(profileData));
+            }, 1000);
+        }
+
+        // Cancel profile edit
+        function cancelProfileEdit() {
+            if (confirm('هل أنت متأكد من إلغاء التغييرات؟')) {
+                // Reset form to original values
+                document.getElementById('editProfileForm').reset();
+                // Switch back to overview tab
+                const overviewMenuItem = document.querySelector('[data-tab="overview"]');
+                if (overviewMenuItem) {
+                    overviewMenuItem.click();
+                }
+            }
+        }
+
+        // Password change handler
+        function handlePasswordChange(event) {
+            event.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            if (newPassword !== confirmPassword) {
+                alert('كلمات المرور الجديدة غير متطابقة');
+                return;
+            }
+            
+            if (newPassword.length < 8) {
+                alert('كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+                return;
+            }
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert('تم تحديث كلمة المرور بنجاح!');
+                event.target.reset();
+            }, 1000);
+        }
+
+        // Password visibility toggle
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Password strength checker for profile
+        function checkPasswordStrengthProfile() {
+            const password = document.getElementById('newPassword').value;
+            const strengthDiv = document.getElementById('passwordStrengthProfile');
+            
+            if (password.length === 0) {
+                strengthDiv.style.display = 'none';
+                return;
+            }
+            
+            let strength = 0;
+            let feedback = [];
+            
+            if (password.length >= 8) strength++;
+            else feedback.push('8 أحرف على الأقل');
+            
+            if (/[a-z]/.test(password)) strength++;
+            else feedback.push('حرف صغير');
+            
+            if (/[A-Z]/.test(password)) strength++;
+            else feedback.push('حرف كبير');
+            
+            if (/[0-9]/.test(password)) strength++;
+            else feedback.push('رقم');
+            
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            else feedback.push('رمز خاص');
+            
+            strengthDiv.style.display = 'block';
+            
+            if (strength < 2) {
+                strengthDiv.style.backgroundColor = '#fee2e2';
+                strengthDiv.style.color = '#dc2626';
+                strengthDiv.textContent = 'ضعيف - يحتاج: ' + feedback.join(', ');
+            } else if (strength < 4) {
+                strengthDiv.style.backgroundColor = '#fef3c7';
+                strengthDiv.style.color = '#d97706';
+                strengthDiv.textContent = 'متوسط - يحتاج: ' + feedback.join(', ');
+            } else {
+                strengthDiv.style.backgroundColor = '#dcfce7';
+                strengthDiv.style.color = '#16a34a';
+                strengthDiv.textContent = 'قوي';
+            }
+        }
+
+        // Load balance data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBalanceData();
+        });
+    </script>
+</body>
+</html>

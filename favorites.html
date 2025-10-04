@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المفضلة - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="ابحث عن أي شيء..." class="search-input" id="searchInput">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-btn">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="المستخدم" class="user-avatar">
+                        </button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-item">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="search.html" class="mobile-menu-item">
+                <i class="fas fa-search"></i>
+                <span>البحث</span>
+            </a>
+            <a href="favorites.html" class="mobile-menu-item">
+                <i class="fas fa-heart"></i>
+                <span>المفضلة</span>
+            </a>
+            <a href="messages.html" class="mobile-menu-item">
+                <i class="fas fa-envelope"></i>
+                <span>الرسائل</span>
+            </a>
+            <a href="profile.html" class="mobile-menu-item">
+                <i class="fas fa-user"></i>
+                <span>الملف الشخصي</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Favorites Section -->
+        <section class="favorites-section" style="padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header" style="text-align: center; margin-bottom: var(--spacing-2xl);">
+                    <h1 style="color: var(--gray-800); margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-heart" style="color: var(--primary-500); margin-left: var(--spacing-sm);"></i>
+                        المفضلة
+                    </h1>
+                    <p style="color: var(--gray-600); font-size: 1.125rem;">الإعلانات التي أضفتها إلى قائمة المفضلة</p>
+                </div>
+
+                <!-- Favorites Controls -->
+                <div class="favorites-controls" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl); flex-wrap: wrap; gap: var(--spacing-md);">
+                    <div class="favorites-info">
+                        <span style="color: var(--gray-600); font-size: 0.875rem;">
+                            <span id="favoritesCount">8</span> إعلانات في المفضلة
+                        </span>
+                    </div>
+                    
+                    <div class="favorites-actions" style="display: flex; gap: var(--spacing-md); align-items: center;">
+                        <button class="btn btn-outline" id="clearAllBtn">
+                            <i class="fas fa-trash"></i>
+                            مسح الكل
+                        </button>
+                        
+                        <div class="sort-control">
+                            <label style="font-size: 0.875rem; color: var(--gray-600); margin-left: var(--spacing-sm);">ترتيب حسب:</label>
+                            <select class="form-select" style="min-width: 150px;">
+                                <option value="newest">الأحدث</option>
+                                <option value="oldest">الأقدم</option>
+                                <option value="price-low">السعر: من الأقل للأعلى</option>
+                                <option value="price-high">السعر: من الأعلى للأقل</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Favorites Grid -->
+                <div class="favorites-grid" id="favoritesGrid">
+                    <!-- Favorite Ad 1 -->
+                    <div class="ad-card favorite-item" data-id="1">
+                        <div class="ad-image">
+                            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400&h=300&fit=crop" alt="iPhone 14 Pro">
+                            <button class="favorite-btn active" data-id="1">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <div class="ad-badge" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--success-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">
+                                متاح
+                            </div>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">iPhone 14 Pro - حالة ممتازة</h4>
+                            <div class="ad-price">4,500 ريال</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>دمشق</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">أُضيف منذ يومين</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    245
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-phone"></i>
+                                    اتصال
+                                </button>
+                                <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-envelope"></i>
+                                    رسالة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorite Ad 2 -->
+                    <div class="ad-card favorite-item" data-id="2">
+                        <div class="ad-image">
+                            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="تويوتا كامري">
+                            <button class="favorite-btn active" data-id="2">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <div class="ad-badge" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--warning-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">
+                                قيد التفاوض
+                            </div>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">تويوتا كامري 2020 - فل أوبشن</h4>
+                            <div class="ad-price">85,000 ريال</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>حلب</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">أُضيف منذ 3 أيام</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    189
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-phone"></i>
+                                    اتصال
+                                </button>
+                                <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-envelope"></i>
+                                    رسالة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorite Ad 3 -->
+                    <div class="ad-card favorite-item" data-id="3">
+                        <div class="ad-image">
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop" alt="شقة للإيجار">
+                            <button class="favorite-btn active" data-id="3">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <div class="ad-badge" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--success-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">
+                                متاح
+                            </div>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">شقة 3 غرف للإيجار - حي الملز</h4>
+                            <div class="ad-price">2,800 ريال/شهرياً</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>دمشق</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">أُضيف منذ أسبوع</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    156
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-phone"></i>
+                                    اتصال
+                                </button>
+                                <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-envelope"></i>
+                                    رسالة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorite Ad 4 -->
+                    <div class="ad-card favorite-item" data-id="4">
+                        <div class="ad-image">
+                            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop" alt="أريكة">
+                            <button class="favorite-btn active" data-id="4">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <div class="ad-badge" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--error-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">
+                                مُباع
+                            </div>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">أريكة جلد طبيعي - حالة جيدة جداً</h4>
+                            <div class="ad-price" style="text-decoration: line-through; color: var(--gray-500);">1,200 ريال</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>حمص</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">أُضيف منذ أسبوعين</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    98
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md);">
+                                <button class="btn btn-outline" disabled style="width: 100%; font-size: 0.875rem; opacity: 0.5;">
+                                    <i class="fas fa-check"></i>
+                                    تم البيع
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- More favorite ads... -->
+                    <div class="ad-card favorite-item" data-id="5">
+                        <div class="ad-image">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="حذاء رياضي">
+                            <button class="favorite-btn active" data-id="5">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <div class="ad-badge" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--success-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">
+                                متاح
+                            </div>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">حذاء رياضي Nike Air Max</h4>
+                            <div class="ad-price">450 ريال</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>دمشق</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">أُضيف منذ يوم</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    12
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-phone"></i>
+                                    اتصال
+                                </button>
+                                <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-envelope"></i>
+                                    رسالة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-card favorite-item" data-id="6">
+                        <div class="ad-image">
+                            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop" alt="لابتوب">
+                            <button class="favorite-btn active" data-id="6">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <div class="ad-badge" style="position: absolute; top: var(--spacing-sm); right: var(--spacing-sm); background: var(--success-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 500;">
+                                متاح
+                            </div>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">لابتوب MacBook Pro 13 inch</h4>
+                            <div class="ad-price">3,800 ريال</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>حلب</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">أُضيف منذ 5 أيام</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    34
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-phone"></i>
+                                    اتصال
+                                </button>
+                                <button class="btn btn-outline" style="flex: 1; font-size: 0.875rem;">
+                                    <i class="fas fa-envelope"></i>
+                                    رسالة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty State (hidden by default) -->
+                <div class="empty-state" id="emptyState" style="display: none; text-align: center; padding: var(--spacing-4xl) var(--spacing-xl); background: white; border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);">
+                    <div style="font-size: 4rem; color: var(--gray-300); margin-bottom: var(--spacing-lg);">
+                        <i class="far fa-heart"></i>
+                    </div>
+                    <h3 style="color: var(--gray-600); margin-bottom: var(--spacing-md);">لا توجد إعلانات في المفضلة</h3>
+                    <p style="color: var(--gray-500); margin-bottom: var(--spacing-xl);">ابدأ بإضافة الإعلانات التي تعجبك إلى قائمة المفضلة</p>
+                    <a href="search.html" class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        تصفح الإعلانات
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>البحث</span>
+        </a>
+        <a href="post-ad.html" class="nav-item add-btn">
+            <i class="fas fa-plus"></i>
+            <span>إضافة</span>
+        </a>
+        <a href="favorites.html" class="nav-item active">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+            <span class="nav-badge">8</span>
+        </a>
+        <a href="messages.html" class="nav-item">
+            <i class="fas fa-envelope"></i>
+            <span>الرسائل</span>
+            <span class="nav-badge">5</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الفئات</h5>
+                    <ul>
+                        <li><a href="#">هواتف</a></li>
+                        <li><a href="#">سيارات</a></li>
+                        <li><a href="#">عقارات</a></li>
+                        <li><a href="#">أثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Favorites page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const favoritesGrid = document.getElementById('favoritesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const favoritesCount = document.getElementById('favoritesCount');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            
+            // Clear all favorites
+            clearAllBtn.addEventListener('click', function() {
+                if (confirm('هل أنت متأكد من حذف جميع الإعلانات من المفضلة؟')) {
+                    const favoriteItems = document.querySelectorAll('.favorite-item');
+                    favoriteItems.forEach(item => {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => item.remove(), 300);
+                    });
+                    
+                    setTimeout(() => {
+                        favoritesGrid.style.display = 'none';
+                        emptyState.style.display = 'block';
+                        favoritesCount.textContent = '0';
+                        document.querySelector('.nav-badge').textContent = '0';
+                    }, 500);
+                }
+            });
+            
+            // Individual favorite removal
+            const favoriteButtons = document.querySelectorAll('.favorite-btn');
+            favoriteButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const adCard = this.closest('.favorite-item');
+                    adCard.style.opacity = '0';
+                    adCard.style.transform = 'scale(0.8)';
+                    
+                    setTimeout(() => {
+                        adCard.remove();
+                        const remainingItems = document.querySelectorAll('.favorite-item');
+                        const count = remainingItems.length;
+                        favoritesCount.textContent = count;
+                        document.querySelector('.nav-badge').textContent = count;
+                        
+                        if (count === 0) {
+                            favoritesGrid.style.display = 'none';
+                            emptyState.style.display = 'block';
+                        }
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>سوق سورية المستعمل - منصة الإعلانات المبوبة</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+    
+    <!-- Enhanced Mobile CSS -->
+    <link rel="stylesheet" href="css/enhanced-mobile.css">
+    
+    <!-- AI Features CSS -->
+    <link rel="stylesheet" href="css/ai-styles.css">
+    
+    <!-- Maps Integration CSS -->
+    <link rel="stylesheet" href="css/maps-styles.css">
+    
+    <!-- Advanced Features CSS -->
+    <link rel="stylesheet" href="css/advanced-styles.css">
+    
+    <!-- External Resources -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#0ea5e9">
+    <meta name="msapplication-TileColor" content="#0ea5e9">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="images/icon-192x192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="إعلانات">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="منصة شاملة للإعلانات المبوبة والتسوق الإلكتروني في سوريا">
+    <meta name="keywords" content="إعلانات, تسوق, سوريا, مستعمل, بيع, شراء">
+    <meta name="author" content="سوق سورية المستعمل">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="سوق سورية المستعمل - منصة الإعلانات المبوبة">
+    <meta property="og:description" content="منصة شاملة للإعلانات المبوبة والتسوق الإلكتروني">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com">
+    <meta property="og:image" content="images/og-image.jpg">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <h1>سوق سورية المستعمل</h1>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="ابحث عن أي شيء..." class="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <!-- Subscription Button -->
+                    <button class="subscription-btn" id="subscriptionBtn" style="display: none;" onclick="openSubscriptionPage()">
+                        <i class="fas fa-crown"></i>
+                        <span>اشتراك مميز</span>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                    <button class="user-btn">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="المستخدم" class="user-avatar">
+                    </button>
+                    <div class="user-dropdown">
+                        <ul>
+                            <li><a href="profile.html">الملف الشخصي</a></li>
+                            <li><a href="favorites.html">المفضلة</a></li>
+                            <li><a href="chat.html">الرسائل</a></li>
+                            <li><a href="post-ad.html">إضافة إعلان</a></li>
+                            <li class="divider"></li>
+                            <li><a href="login.html">تسجيل الدخول</a></li>
+                            <li><a href="register.html">إنشاء حساب</a></li>
+                            <li><a href="#" onclick="logout()">تسجيل الخروج</a></li>
+                        </ul>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-item">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="search.html" class="mobile-menu-item">
+                <i class="fas fa-search"></i>
+                <span>البحث</span>
+            </a>
+            <a href="favorites.html" class="mobile-menu-item">
+                <i class="fas fa-heart"></i>
+                <span>المفضلة</span>
+            </a>
+            <a href="messages.html" class="mobile-menu-item">
+                <i class="fas fa-envelope"></i>
+                <span>الرسائل</span>
+            </a>
+            <a href="profile.html" class="mobile-menu-item">
+                <i class="fas fa-user"></i>
+                <span>الملف الشخصي</span>
+            </a>
+            <div class="mobile-menu-divider"></div>
+            <a href="login.html" class="mobile-menu-item">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>تسجيل الدخول</span>
+            </a>
+            <a href="register.html" class="mobile-menu-item">
+                <i class="fas fa-user-plus"></i>
+                <span>إنشاء حساب</span>
+            </a>
+            <a href="#" onclick="logout()" class="mobile-menu-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">اكتشف أفضل الصفقات في مكان واحد</h2>
+                    <p class="hero-subtitle">منصة سوق سورية المستعمل - المكان الأمثل لبيع وشراء كل ما تحتاجه</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='search.html'">تصفح الإعلانات</button>
+                        <button class="btn btn-secondary" onclick="window.location.href='post-ad.html'">أضف إعلانك</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories">
+            <div class="container">
+                <h3 class="section-title">تصفح حسب الفئة</h3>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="filterByCategory('phones')">
+                        <div class="category-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>هواتف</h4>
+                        <span class="category-count">1,234 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('cars')">
+                        <div class="category-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h4>سيارات</h4>
+                        <span class="category-count">856 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('real-estate')">
+                        <div class="category-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>عقارات</h4>
+                        <span class="category-count">642 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('furniture')">
+                        <div class="category-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h4>أثاث</h4>
+                        <span class="category-count">423 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('electronics')">
+                        <div class="category-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h4>إلكترونيات</h4>
+                        <span class="category-count">789 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('clothing')">
+                        <div class="category-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h4>ملابس</h4>
+                        <span class="category-count">567 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('books')">
+                        <div class="category-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>كتب</h4>
+                        <span class="category-count">234 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('sports')">
+                        <div class="category-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h4>رياضة</h4>
+                        <span class="category-count">189 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('tools')">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4>أدوات</h4>
+                        <span class="category-count">156 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('jewelry')">
+                        <div class="category-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h4>مجوهرات</h4>
+                        <span class="category-count">98 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('services')">
+                        <div class="category-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>خدمات</h4>
+                        <span class="category-count">345 إعلان</span>
+                    </div>
+                    <div class="category-card" onclick="window.location.href='used-internet-parts.html'">
+                         <div class="category-icon">
+                             <i class="fas fa-wifi"></i>
+                         </div>
+                         <h4>قطع الإنترنت</h4>
+                         <span class="category-count">127 إعلان</span>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Ads Section -->
+        <section class="featured-ads">
+            <div class="container">
+                <h3 class="section-title">الإعلانات المميزة</h3>
+                <div class="ads-grid">
+                    <div class="ad-card featured" data-category="phones">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=iphone-14-pro" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400&h=300&fit=crop" alt="iPhone 14 Pro">
+                            </a>
+                            <div class="ad-badge">مميز</div>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">iPhone 14 Pro - 256GB - حالة ممتازة</h4>
+                            <div class="ad-description">
+                                للبيع آيفون 14 برو بحالة ممتازة، استخدام شخصي، مع جميع الملحقات الأصلية والكرتونة. البطارية 95% والجهاز بدون أي خدوش أو عيوب.
+                            </div>
+                            <div class="ad-price-section">
+                                <div class="ad-price">4,500 ل.س</div>
+                                <div class="ad-price-note">قابل للتفاوض</div>
+                            </div>
+                            <div class="ad-location-section">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span class="location-text">دمشق - المزة</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">
+                                    <i class="far fa-clock"></i>
+                                    منذ ساعتين
+                                </span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    245 مشاهدة
+                                </span>
+                                <span class="ad-contact">
+                                    <i class="fas fa-phone"></i>
+                                    أحمد محمد
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary btn-sm" onclick="startChatFromAd('iPhone_14_Pro', 'أحمد_محمد')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-comments"></i>
+                                    تواصل مع البائع
+                                </button>
+                                <button class="btn btn-outline btn-sm" onclick="viewAdDetails('iphone-14-pro')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-info-circle"></i>
+                                    تفاصيل أكثر
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-card" data-category="cars">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=toyota-camry-2020" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop" alt="Toyota Camry 2020">
+                            </a>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <div class="ad-badge">عاجل</div>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">تويوتا كامري 2020 - فل أوبشن</h4>
+                            <div class="ad-description">
+                                سيارة تويوتا كامري موديل 2020، فل أوبشن، ماشية 45,000 كم فقط، صيانة دورية منتظمة، بدون حوادث، جير أوتوماتيك، مكيف بارد، جلد طبيعي.
+                            </div>
+                            <div class="ad-price-section">
+                                <div class="ad-price">85,000 ل.س</div>
+                                <div class="ad-price-note">السعر نهائي</div>
+                            </div>
+                            <div class="ad-location-section">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span class="location-text">حلب - الفرقان</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">
+                                    <i class="far fa-clock"></i>
+                                    منذ 3 ساعات
+                                </span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    892 مشاهدة
+                                </span>
+                                <span class="ad-contact">
+                                    <i class="fas fa-phone"></i>
+                                    محمد علي
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary btn-sm" onclick="startChatFromAd('Toyota_Camry_2020', 'محمد_علي')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-comments"></i>
+                                    تواصل مع البائع
+                                </button>
+                                <button class="btn btn-outline btn-sm" onclick="viewAdDetails('toyota-camry-2020')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-info-circle"></i>
+                                    تفاصيل أكثر
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-card" data-category="real-estate">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=apartment-rent" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop" alt="شقة للإيجار">
+                            </a>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">شقة 3 غرف للإيجار - حي الملز</h4>
+                            <div class="ad-description">
+                                شقة للإيجار في حي الملز، 3 غرف نوم واسعة، صالون كبير، مطبخ مجهز، حمامين، تدفئة مركزية، موقف سيارة، قريبة من المدارس والمواصلات.
+                            </div>
+                            <div class="ad-price-section">
+                                <div class="ad-price">2,800 ل.س/شهرياً</div>
+                                <div class="ad-price-note">شامل الخدمات</div>
+                            </div>
+                            <div class="ad-location-section">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span class="location-text">دمشق - حي الملز</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">
+                                    <i class="far fa-clock"></i>
+                                    منذ يوم
+                                </span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    156 مشاهدة
+                                </span>
+                                <span class="ad-contact">
+                                    <i class="fas fa-phone"></i>
+                                    خالد السوري
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary btn-sm" onclick="startChatFromAd('شقة_الملز', 'خالد_السوري')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-comments"></i>
+                                    تواصل مع المؤجر
+                                </button>
+                                <button class="btn btn-outline btn-sm" onclick="viewAdDetails('apartment-rent')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-info-circle"></i>
+                                    تفاصيل أكثر
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-card" data-category="furniture">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=leather-sofa" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop" alt="أريكة">
+                            </a>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">أريكة جلد طبيعي - حالة جيدة جداً</h4>
+                            <div class="ad-price">1,200 ل.س</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>حمص</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">منذ يومين</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    98
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Ads Section -->
+        <section class="latest-ads">
+            <div class="container">
+                <h3 class="section-title">أحدث الإعلانات</h3>
+                <div class="ads-grid">
+                    <div class="ad-card" data-category="clothing">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=nike-shoes" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="حذاء رياضي">
+                            </a>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">حذاء رياضي Nike Air Max</h4>
+                            <div class="ad-price">450 ل.س</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>دمشق</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">منذ 30 دقيقة</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    12
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-card" data-category="electronics">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=macbook-pro" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop" alt="لابتوب">
+                            </a>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">لابتوب MacBook Pro 13 inch - M1 Chip</h4>
+                            <div class="ad-description">
+                                لابتوب MacBook Pro 13 بوصة بمعالج M1، ذاكرة 8GB، قرص SSD 256GB، بحالة ممتازة مع الشاحن الأصلي والكرتونة. استخدام شخصي خفيف، البطارية تدوم أكثر من 10 ساعات.
+                            </div>
+                            <div class="ad-price-section">
+                                <div class="ad-price">$1,200</div>
+                                <div class="ad-price-note">مع الضمان</div>
+                            </div>
+                            <div class="ad-location-section">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span class="location-text">حلب - الفرقان</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">
+                                    <i class="far fa-clock"></i>
+                                    منذ ساعة
+                                </span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    34 مشاهدة
+                                </span>
+                                <span class="ad-contact">
+                                    <i class="fas fa-phone"></i>
+                                    سارة التقنية
+                                </span>
+                            </div>
+                            <div class="ad-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-primary btn-sm" onclick="startChatFromAd('MacBook_Pro', 'سارة_التقنية')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-comments"></i>
+                                    تواصل مع البائع
+                                </button>
+                                <button class="btn btn-outline btn-sm" onclick="viewAdDetails('macbook-pro')" style="flex: 1; font-size: 0.875rem; padding: var(--spacing-sm);">
+                                    <i class="fas fa-info-circle"></i>
+                                    تفاصيل أكثر
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=mountain-bike" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="دراجة هوائية">
+                            </a>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">دراجة هوائية جبلية - استعمال خفيف</h4>
+                            <div class="ad-price">800 ل.س</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>اللاذقية</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">منذ ساعتين</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    67
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-image">
+                            <a href="ad-details.html?id=sony-headphones" style="display: block;">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="سماعات">
+                            </a>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h4 class="ad-title">سماعات Sony WH-1000XM4</h4>
+                            <div class="ad-price">950 ل.س</div>
+                            <div class="ad-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>دمشق</span>
+                            </div>
+                            <div class="ad-meta">
+                                <span class="ad-time">منذ 3 ساعات</span>
+                                <span class="ad-views">
+                                    <i class="fas fa-eye"></i>
+                                    89
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="load-more">
+                    <button class="btn btn-outline" id="loadMoreBtn" onclick="loadMoreAds()">عرض المزيد</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="statistics">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4 class="stat-number" data-stat="total-ads">15,234</h4>
+                            <p class="stat-label">إعلان نشط</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4 class="stat-number" data-stat="total-users">8,567</h4>
+                            <p class="stat-label">مستخدم مسجل</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4 class="stat-number" data-stat="completed-deals">3,421</h4>
+                            <p class="stat-label">صفقة مكتملة</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4 class="stat-number" data-stat="user-rating">4.8</h4>
+                            <p class="stat-label">تقييم المستخدمين</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-content">
+                    <h3>هل لديك شيء للبيع؟</h3>
+                    <p>انشر إعلانك مجاناً واصل إلى آلاف المشترين المحتملين</p>
+                    <button class="btn btn-primary btn-large" onclick="window.location.href='post-ad.html'">أضف إعلانك الآن</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>البحث</span>
+        </a>
+        <a href="post-ad.html" class="nav-item add-btn">
+            <i class="fas fa-plus"></i>
+            <span>إضافة</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+            <span class="nav-badge">2</span>
+        </a>
+        <a href="messages.html" class="nav-item">
+            <i class="fas fa-envelope"></i>
+            <span>الرسائل</span>
+            <span class="nav-badge">5</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الفئات</h5>
+                    <ul>
+                        <li><a href="#">هواتف</a></li>
+                        <li><a href="#">سيارات</a></li>
+                        <li><a href="#">عقارات</a></li>
+                        <li><a href="#">أثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://linkedin.com/company/syria-market" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // التحقق من حالة نظام الاشتراكات وإظهار/إخفاء الزر
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSubscriptionSystem();
+        });
+
+        function checkSubscriptionSystem() {
+            const subscriptionSettings = JSON.parse(localStorage.getItem('subscriptionSettings') || '{"enabled": false}');
+            const subscriptionBtn = document.getElementById('subscriptionBtn');
+            
+            if (subscriptionSettings.enabled) {
+                subscriptionBtn.style.display = 'flex';
+            } else {
+                subscriptionBtn.style.display = 'none';
+            }
+        }
+
+        function openSubscriptionPage() {
+            window.location.href = 'subscription.html';
+        }
+
+        // Chat functionality for ad cards
+        function startChatFromAd(adTitle, sellerName) {
+            // Redirect to chat page with ad and seller info
+            window.location.href = `chat.html?seller=${sellerName}&ad=${adTitle}`;
+        }
+
+        function viewAdDetails(adId) {
+            // Redirect to ad details page
+            window.location.href = `ad-details.html?id=${adId}`;
+        }
+
+        // Logout functionality
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                // Clear user session data
+                localStorage.removeItem('userToken');
+                localStorage.removeItem('userData');
+                sessionStorage.clear();
+                
+                // Redirect to login page
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Category filtering functionality
+        function filterByCategory(category) {
+            // Always redirect to search page with category filter
+            window.location.href = `search.html?category=${category}`;
+        }
+        // Header hide/show functionality on scroll
+        let lastScrollTop = 0;
+        const header = document.querySelector('.header');
+        let isScrolling = false;
+
+        window.addEventListener('scroll', function() {
+            if (!isScrolling) {
+                window.requestAnimationFrame(function() {
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    
+                    if (scrollTop > lastScrollTop && scrollTop > 100) {
+                        // Scrolling down - hide header
+                        header.style.transform = 'translateY(-100%)';
+                        header.style.transition = 'transform 0.3s ease-in-out';
+                    } else if (scrollTop <= 0) {
+                        // Only show header when at the very top of the page
+                        header.style.transform = 'translateY(0)';
+                        header.style.transition = 'transform 0.3s ease-in-out';
+                    }
+                    // If scrolling up but not at top, keep header hidden
+                    
+                    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+                    isScrolling = false;
+                });
+                isScrolling = true;
+            }
+        });
+
+        // Load more ads functionality
+        let currentPage = 1;
+        const adsPerPage = 6;
+
+        function loadMoreAds() {
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const adsGrid = document.querySelector('.ads-grid');
+            
+            // Show loading state
+            loadMoreBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحميل...';
+            loadMoreBtn.disabled = true;
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                // Generate more ads (this would normally come from a server)
+                const newAds = generateMoreAds();
+                
+                // Add new ads to the grid
+                newAds.forEach(ad => {
+                    adsGrid.appendChild(ad);
+                });
+                
+                currentPage++;
+                
+                // Reset button state
+                loadMoreBtn.innerHTML = 'عرض المزيد';
+                loadMoreBtn.disabled = false;
+                
+                // Hide button after loading 3 pages (18 ads total)
+                if (currentPage >= 4) {
+                    loadMoreBtn.style.display = 'none';
+                    const loadMoreContainer = document.querySelector('.load-more');
+                    loadMoreContainer.innerHTML = '<p style="text-align: center; color: #666; margin: 20px 0;">تم عرض جميع الإعلانات المتاحة</p>';
+                }
+            }, 1500);
+        }
+
+        function generateMoreAds() {
+            const sampleAds = [
+                {
+                    title: 'لابتوب Dell - حالة جيدة جداً',
+                    price: '2,800',
+                    location: 'حلب',
+                    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop',
+                    time: 'منذ ساعة',
+                    views: '45'
+                },
+                {
+                    title: 'سيارة هيونداي 2018',
+                    price: '45,000',
+                    location: 'دمشق',
+                    image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop',
+                    time: 'منذ ساعتين',
+                    views: '123'
+                },
+                {
+                    title: 'شقة للإيجار - غرفتين',
+                    price: '1,200',
+                    location: 'حمص',
+                    image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=300&fit=crop',
+                    time: 'منذ 3 ساعات',
+                    views: '67'
+                },
+                {
+                    title: 'كاميرا Canon احترافية',
+                    price: '3,500',
+                    location: 'اللاذقية',
+                    image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&h=300&fit=crop',
+                    time: 'منذ 4 ساعات',
+                    views: '89'
+                },
+                {
+                    title: 'دراجة هوائية جديدة',
+                    price: '800',
+                    location: 'طرطوس',
+                    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop',
+                    time: 'منذ 5 ساعات',
+                    views: '34'
+                },
+                {
+                    title: 'طاولة طعام خشبية',
+                    price: '1,500',
+                    location: 'دمشق',
+                    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop',
+                    time: 'منذ 6 ساعات',
+                    views: '56'
+                }
+            ];
+            
+            const adElements = [];
+            
+            sampleAds.forEach(ad => {
+                const adElement = document.createElement('div');
+                adElement.className = 'ad-card';
+                adElement.innerHTML = `
+                    <div class="ad-image">
+                        <a href="ad-details.html?id=${ad.title.replace(/\s+/g, '-').toLowerCase()}" style="display: block;">
+                            <img src="${ad.image}" alt="${ad.title}">
+                        </a>
+                        <button class="favorite-btn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="ad-content">
+                        <h4 class="ad-title">${ad.title}</h4>
+                        <div class="ad-price">${ad.price} ل.س</div>
+                        <div class="ad-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${ad.location}</span>
+                        </div>
+                        <div class="ad-actions">
+                            <button class="btn btn-primary btn-small" onclick="startChatFromAd('${ad.title}', 'البائع')">
+                                <i class="fas fa-comment"></i>
+                                محادثة
+                            </button>
+                            <button class="btn btn-outline btn-small" onclick="viewAdDetails('${ad.title.replace(/\s+/g, '-').toLowerCase()}')">
+                                <i class="fas fa-eye"></i>
+                                عرض
+                            </button>
+                        </div>
+                        <div class="ad-meta">
+                            <span class="ad-time">${ad.time}</span>
+                            <span class="ad-views">
+                                <i class="fas fa-eye"></i>
+                                ${ad.views}
+                            </span>
+                        </div>
+                    </div>
+                `;
+                adElements.push(adElement);
+            });
+            
+            return adElements;
+        }
+    </script>
+    
+    <!-- Dashboard Connector Script -->
+    <script src="js/dashboard-connector.js"></script>
+    
+    <!-- Mobile Features Script -->
+    <script src="js/mobile-features.js"></script>
+    
+    <!-- Performance Optimizer -->
+    <script src="js/performance-optimizer.js"></script>
+    
+    <!-- SEO Optimizer -->
+    <script src="js/seo-optimizer.js"></script>
+    
+    <!-- Currency System -->
+    <script src="js/currency-system.js"></script>
+    
+    <!-- Enhanced Mobile Features -->
+    <script src="js/enhanced-mobile.js"></script>
+    
+    <!-- AI Features -->
+    <script src="js/ai-features.js"></script>
+    
+    <!-- Maps Integration -->
+    <script src="js/maps-integration.js"></script>
+    
+    <!-- Advanced Features -->
+    <script src="js/advanced-features.js"></script>
+    <!-- Admin Access Control -->
+    <script src="js/admin-access-control.js"></script>
+    
+    <!-- زر الوصول السريع للوحة التحكم -->
+    <div id="admin-access-button" class="admin-access-btn hidden">
+        <button onclick="adminAccessControl.openAdminPanel()">
+            <i class="fas fa-cogs"></i>
+            <span>لوحة التحكم</span>
+        </button>
+    </div>
+
+    <style>
+        /* زر الوصول السريع */
+        .admin-access-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .admin-access-btn button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-access-btn button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .admin-access-btn i {
+            font-size: 18px;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+
+    <script>
+        // تم نقل الوظائف إلى admin-access-control.js
+        function openAdminPanel() {
+            adminAccessControl.openAdminPanel();
+        }
+    </script>
+</body>
+</html>

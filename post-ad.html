@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نشر إعلان - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="ابحث عن أي شيء..." class="search-input" id="searchInput">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-btn">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="المستخدم" class="user-avatar">
+                        </button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-item">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="search.html" class="mobile-menu-item">
+                <i class="fas fa-search"></i>
+                <span>البحث</span>
+            </a>
+            <a href="favorites.html" class="mobile-menu-item">
+                <i class="fas fa-heart"></i>
+                <span>المفضلة</span>
+            </a>
+            <a href="messages.html" class="mobile-menu-item">
+                <i class="fas fa-envelope"></i>
+                <span>الرسائل</span>
+            </a>
+            <a href="profile.html" class="mobile-menu-item">
+                <i class="fas fa-user"></i>
+                <span>الملف الشخصي</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Post Ad Section -->
+        <section class="post-ad-section" style="padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header" style="text-align: center; margin-bottom: var(--spacing-2xl);">
+                    <h1 style="color: var(--gray-800); margin-bottom: var(--spacing-md);">إضافة إعلان جديد</h1>
+                    <p style="color: var(--gray-600); max-width: 600px; margin: 0 auto;">أضف إعلانك الآن وابدأ في الوصول إلى آلاف المشترين المحتملين</p>
+                </div>
+
+                <!-- Post Ad Form -->
+                <div class="post-ad-form" style="max-width: 800px; margin: 0 auto;">
+                    <form id="postAdForm" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-2xl); box-shadow: var(--shadow-lg);">
+                        <!-- Step Indicator -->
+                        <div class="step-indicator" style="display: flex; justify-content: center; margin-bottom: var(--spacing-2xl);">
+                            <div class="step active" style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                <div class="step-number" style="width: 32px; height: 32px; border-radius: 50%; background: var(--primary-500); color: white; display: flex; align-items: center; justify-content: center; font-weight: 600;">1</div>
+                                <span style="color: var(--primary-600); font-weight: 500;">معلومات أساسية</span>
+                            </div>
+                            <div class="step-divider" style="width: 60px; height: 2px; background: var(--gray-200); margin: 0 var(--spacing-lg); align-self: center;"></div>
+                            <div class="step" style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                <div class="step-number" style="width: 32px; height: 32px; border-radius: 50%; background: var(--gray-200); color: var(--gray-500); display: flex; align-items: center; justify-content: center; font-weight: 600;">2</div>
+                                <span style="color: var(--gray-500); font-weight: 500;">الصور والتفاصيل</span>
+                            </div>
+                            <div class="step-divider" style="width: 60px; height: 2px; background: var(--gray-200); margin: 0 var(--spacing-lg); align-self: center;"></div>
+                            <div class="step" style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                <div class="step-number" style="width: 32px; height: 32px; border-radius: 50%; background: var(--gray-200); color: var(--gray-500); display: flex; align-items: center; justify-content: center; font-weight: 600;">3</div>
+                                <span style="color: var(--gray-500); font-weight: 500;">المراجعة والنشر</span>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Basic Information -->
+                        <div class="form-step active" id="step1">
+                            <h3 style="margin-bottom: var(--spacing-xl); color: var(--gray-800);">المعلومات الأساسية</h3>
+                            
+                            <div class="form-grid" style="display: grid; gap: var(--spacing-lg);">
+                                <div class="form-group">
+                                    <label class="form-label">عنوان الإعلان *</label>
+                                    <input type="text" class="form-input" placeholder="مثال: iPhone 14 Pro - حالة ممتازة" required>
+                                    <small class="form-help">اكتب عنواناً واضحاً وجذاباً لإعلانك</small>
+                                </div>
+
+                                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                                    <div class="form-group">
+                                        <label class="form-label">الفئة *</label>
+                                        <select class="form-select" required>
+                                            <option value="">اختر الفئة</option>
+                                            <option value="phones">هواتف ذكية</option>
+                                            <option value="cars">سيارات</option>
+                                            <option value="real-estate">عقارات</option>
+                                            <option value="furniture">أثاث</option>
+                                            <option value="electronics">إلكترونيات</option>
+                                            <option value="fashion">أزياء</option>
+                                            <option value="sports">رياضة</option>
+                                            <option value="books">كتب</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">الحالة *</label>
+                                        <select class="form-select" required>
+                                            <option value="">اختر الحالة</option>
+                                            <option value="new">جديد</option>
+                                            <option value="like-new">شبه جديد</option>
+                                            <option value="good">جيد</option>
+                                            <option value="fair">مقبول</option>
+                                            <option value="poor">يحتاج إصلاح</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                                    <div class="form-group">
+                                        <label class="form-label">السعر *</label>
+                                        <div class="price-input-group">
+                                            <input type="number" id="price" name="price" class="form-input" placeholder="أدخل السعر" required>
+                                            <select id="currency" name="currency" class="form-select" style="width: 120px; margin-left: 10px;">
+                                                <option value="SYP">ليرة سورية</option>
+                                                <option value="USD">دولار أمريكي</option>
+                                                <option value="SAR">ريال سعودي</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">نوع السعر</label>
+                                        <select class="form-select">
+                                            <option value="fixed">سعر ثابت</option>
+                                            <option value="negotiable">قابل للتفاوض</option>
+                                            <option value="auction">مزاد</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                                    <div class="form-group">
+                                        <label class="form-label">المدينة *</label>
+                                        <select class="form-input" id="city" required>
+                                            <option value="">اختر المدينة</option>
+                                            <option value="damascus">دمشق</option>
+                                            <option value="aleppo">حلب</option>
+                                            <option value="homs">حمص</option>
+                                            <option value="hama">حماة</option>
+                                            <option value="lattakia">اللاذقية</option>
+                                            <option value="tartous">طرطوس</option>
+                                            <option value="deir-ez-zor">دير الزور</option>
+                                            <option value="raqqa">الرقة</option>
+                                            <option value="idlib">إدلب</option>
+                                            <option value="daraa">درعا</option>
+                                            <option value="as-suwayda">السويداء</option>
+                                            <option value="quneitra">القنيطرة</option>
+                                            <option value="hasaka">الحسكة</option>
+                                            <option value="rif-damascus">ريف دمشق</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">الحي</label>
+                                        <input type="text" class="form-input" placeholder="اكتب اسم الحي">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions" style="display: flex; justify-content: flex-end; margin-top: var(--spacing-xl);">
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                    التالي
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Images and Details -->
+                        <div class="form-step" id="step2" style="display: none;">
+                            <h3 style="margin-bottom: var(--spacing-xl); color: var(--gray-800);">الصور والتفاصيل</h3>
+                            
+                            <div class="form-grid" style="display: grid; gap: var(--spacing-lg);">
+                                <!-- Image Upload -->
+                                <div class="form-group">
+                                    <label class="form-label">صور الإعلان *</label>
+                                    <div class="image-upload-area" style="border: 2px dashed var(--gray-300); border-radius: var(--radius-lg); padding: var(--spacing-2xl); text-align: center; background: var(--gray-50); cursor: pointer; transition: all 0.2s ease;">
+                                        <div class="upload-icon" style="font-size: 3rem; color: var(--gray-400); margin-bottom: var(--spacing-md);">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                        </div>
+                                        <h4 style="color: var(--gray-700); margin-bottom: var(--spacing-sm);">اسحب الصور هنا أو انقر للاختيار</h4>
+                                        <p style="color: var(--gray-500); font-size: 0.875rem;">يمكنك رفع حتى 10 صور بحد أقصى 5 ميجابايت لكل صورة</p>
+                                        <input type="file" multiple accept="image/*" style="display: none;" id="imageUpload">
+                                    </div>
+                                    <div class="uploaded-images" id="uploadedImages" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-md);"></div>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="form-group">
+                                    <label class="form-label">وصف مفصل *</label>
+                                    <textarea class="form-input" rows="6" placeholder="اكتب وصفاً مفصلاً عن المنتج، حالته، مميزاته، وأي معلومات مهمة أخرى..." required></textarea>
+                                    <small class="form-help">وصف مفصل يساعد في جذب المشترين المهتمين</small>
+                                </div>
+
+                                <!-- Additional Features -->
+                                <div class="form-group">
+                                    <label class="form-label">مميزات إضافية</label>
+                                    <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md);">
+                                        <label class="checkbox-label" style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                            <input type="checkbox" class="checkbox">
+                                            <span>ضمان ساري</span>
+                                        </label>
+                                        <label class="checkbox-label" style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                            <input type="checkbox" class="checkbox">
+                                            <span>إمكانية التوصيل</span>
+                                        </label>
+                                        <label class="checkbox-label" style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                            <input type="checkbox" class="checkbox">
+                                            <span>قبول الدفع الآجل</span>
+                                        </label>
+                                        <label class="checkbox-label" style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                            <input type="checkbox" class="checkbox">
+                                            <span>إمكانية المعاينة</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Contact Information -->
+                                <div class="form-group">
+                                    <label class="form-label">معلومات التواصل</label>
+                                    <div class="contact-options" style="display: grid; gap: var(--spacing-md);">
+                                        <label class="checkbox-label" style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                            <input type="checkbox" class="checkbox" checked>
+                                            <span>إظهار رقم الهاتف</span>
+                                        </label>
+                                        <label class="checkbox-label" style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                            <input type="checkbox" class="checkbox" checked>
+                                            <span>السماح بالرسائل عبر الموقع</span>
+                                        </label>
+                                        <label class="checkbox-label" style="display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer;">
+                                            <input type="checkbox" class="checkbox">
+                                            <span>إظهار البريد الإلكتروني</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions" style="display: flex; justify-content: space-between; margin-top: var(--spacing-xl);">
+                                <button type="button" class="btn btn-outline" onclick="prevStep()">
+                                    <i class="fas fa-arrow-right"></i>
+                                    السابق
+                                </button>
+                                <button type="button" class="btn btn-primary" onclick="nextStep()">
+                                    التالي
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Review and Publish -->
+                        <div class="form-step" id="step3" style="display: none;">
+                            <h3 style="margin-bottom: var(--spacing-xl); color: var(--gray-800);">مراجعة الإعلان</h3>
+                            
+                            <!-- Ad Preview -->
+                            <div class="ad-preview" style="border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-xl); margin-bottom: var(--spacing-xl); background: var(--gray-50);">
+                                <h4 style="margin-bottom: var(--spacing-lg); color: var(--gray-800);">معاينة الإعلان</h4>
+                                
+                                <div class="preview-card" style="background: white; border-radius: var(--radius-lg); padding: var(--spacing-lg); box-shadow: var(--shadow-md);">
+                                    <div class="preview-image" style="width: 100%; height: 200px; background: var(--gray-200); border-radius: var(--radius-md); margin-bottom: var(--spacing-md); display: flex; align-items: center; justify-content: center; color: var(--gray-500);">
+                                        <i class="fas fa-image" style="font-size: 2rem;"></i>
+                                    </div>
+                                    <h5 style="color: var(--gray-800); margin-bottom: var(--spacing-sm);">عنوان الإعلان سيظهر هنا</h5>
+                                    <div class="preview-price" style="font-size: 1.25rem; font-weight: 700; color: var(--primary-600); margin-bottom: var(--spacing-sm);">0 ل.س</div>
+                                    <div class="preview-location" style="color: var(--gray-600); font-size: 0.875rem; margin-bottom: var(--spacing-md);">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        المدينة، الحي
+                                    </div>
+                                    <div class="preview-description" style="color: var(--gray-700); font-size: 0.875rem; line-height: 1.5;">
+                                        وصف الإعلان سيظهر هنا...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Publishing Options -->
+                            <div class="publishing-options" style="background: white; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-xl); margin-bottom: var(--spacing-xl);">
+                                <h4 style="margin-bottom: var(--spacing-lg); color: var(--gray-800);">خيارات النشر</h4>
+                                
+                                <div class="options-grid" style="display: grid; gap: var(--spacing-lg);">
+                                    <div class="option-card" style="border: 2px solid var(--primary-200); border-radius: var(--radius-lg); padding: var(--spacing-lg); background: var(--primary-50);">
+                                        <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                                            <input type="radio" name="publishOption" value="free" checked style="margin: 0;">
+                                            <h5 style="color: var(--primary-700); margin: 0;">نشر مجاني</h5>
+                                            <span class="badge" style="background: var(--success-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem;">مجاني</span>
+                                        </div>
+                                        <ul style="color: var(--gray-700); font-size: 0.875rem; margin: 0; padding-right: var(--spacing-lg);">
+                                            <li>نشر الإعلان لمدة 30 يوم</li>
+                                            <li>ظهور في نتائج البحث العادية</li>
+                                            <li>إمكانية التعديل والحذف</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="option-card" style="border: 2px solid var(--gray-200); border-radius: var(--radius-lg); padding: var(--spacing-lg);">
+                                        <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                                            <input type="radio" name="publishOption" value="featured" style="margin: 0;">
+                                            <h5 style="color: var(--gray-800); margin: 0;">إعلان مميز</h5>
+                                            <span class="badge" style="background: var(--warning-500); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-full); font-size: 0.75rem;">50 ل.س</span>
+                                        </div>
+                                        <ul style="color: var(--gray-700); font-size: 0.875rem; margin: 0; padding-right: var(--spacing-lg);">
+                                            <li>ظهور في المقدمة لمدة 7 أيام</li>
+                                            <li>زيادة المشاهدات بنسبة 300%</li>
+                                            <li>علامة "مميز" على الإعلان</li>
+                                            <li>إشعارات فورية للمهتمين</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="terms-section" style="margin-bottom: var(--spacing-xl);">
+                                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: var(--spacing-sm); cursor: pointer;">
+                                    <input type="checkbox" class="checkbox" required style="margin-top: 2px;">
+                                    <span style="font-size: 0.875rem; color: var(--gray-700);">
+                                        أوافق على <a href="#" style="color: var(--primary-600);">الشروط والأحكام</a> و <a href="privacy-policy.html" style="color: var(--primary-600);">سياسة الخصوصية</a>، وأؤكد أن جميع المعلومات المقدمة صحيحة ودقيقة.
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div class="form-actions" style="display: flex; justify-content: space-between; margin-top: var(--spacing-xl);">
+                                <button type="button" class="btn btn-outline" onclick="prevStep()">
+                                    <i class="fas fa-arrow-right"></i>
+                                    السابق
+                                </button>
+                                <div style="display: flex; gap: var(--spacing-md);">
+                                    <button type="button" class="btn btn-outline">
+                                        <i class="fas fa-save"></i>
+                                        حفظ كمسودة
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-rocket"></i>
+                                        نشر الإعلان
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>البحث</span>
+        </a>
+        <a href="post-ad.html" class="nav-item add-btn active">
+            <i class="fas fa-plus"></i>
+            <span>إضافة</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+            <span class="nav-badge">2</span>
+        </a>
+        <a href="messages.html" class="nav-item">
+            <i class="fas fa-envelope"></i>
+            <span>الرسائل</span>
+            <span class="nav-badge">5</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الفئات</h5>
+                    <ul>
+                        <li><a href="#">هواتف</a></li>
+                        <li><a href="#">سيارات</a></li>
+                        <li><a href="#">عقارات</a></li>
+                        <li><a href="#">أثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/currency-system.js"></script>
+    <script>
+        // Initialize currency system for post ad page
+        document.addEventListener('DOMContentLoaded', function() {
+            const currencySystem = new CurrencySystem();
+            currencySystem.init();
+            
+            // Add currency selector to price input
+            const priceInput = document.querySelector('#price') || document.querySelector('input[name="price"]');
+            if (priceInput) {
+                const priceContainer = priceInput.parentElement;
+                currencySystem.createCurrencySelector(priceContainer);
+                
+                // Update price formatting on input
+                priceInput.addEventListener('input', function() {
+                    const selectedCurrency = localStorage.getItem('selectedCurrency') || 'SYP';
+                    this.placeholder = selectedCurrency === 'SYP' ? 'السعر بالليرة السورية' : 'السعر بالدولار الأمريكي';
+                });
+            }
+        });
+    </script>
+    <script>
+        // Post Ad page specific functionality
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                // Hide current step
+                document.getElementById(`step${currentStep}`).style.display = 'none';
+                document.querySelector(`.step:nth-child(${currentStep * 2 - 1})`).classList.remove('active');
+                
+                // Show next step
+                currentStep++;
+                document.getElementById(`step${currentStep}`).style.display = 'block';
+                
+                // Update step indicator
+                updateStepIndicator();
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                // Hide current step
+                document.getElementById(`step${currentStep}`).style.display = 'none';
+                document.querySelector(`.step:nth-child(${currentStep * 2 - 1})`).classList.remove('active');
+                
+                // Show previous step
+                currentStep--;
+                document.getElementById(`step${currentStep}`).style.display = 'block';
+                
+                // Update step indicator
+                updateStepIndicator();
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function updateStepIndicator() {
+            const steps = document.querySelectorAll('.step');
+            const stepDividers = document.querySelectorAll('.step-divider');
+            
+            steps.forEach((step, index) => {
+                const stepNumber = index + 1;
+                const stepNumberEl = step.querySelector('.step-number');
+                const stepText = step.querySelector('span');
+                
+                if (stepNumber <= currentStep) {
+                    step.classList.add('active');
+                    stepNumberEl.style.background = 'var(--primary-500)';
+                    stepNumberEl.style.color = 'white';
+                    stepText.style.color = 'var(--primary-600)';
+                    stepText.style.fontWeight = '500';
+                } else {
+                    step.classList.remove('active');
+                    stepNumberEl.style.background = 'var(--gray-200)';
+                    stepNumberEl.style.color = 'var(--gray-500)';
+                    stepText.style.color = 'var(--gray-500)';
+                    stepText.style.fontWeight = '500';
+                }
+            });
+            
+            stepDividers.forEach((divider, index) => {
+                if (index + 1 < currentStep) {
+                    divider.style.background = 'var(--primary-500)';
+                } else {
+                    divider.style.background = 'var(--gray-200)';
+                }
+            });
+        }
+
+        // Image upload functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageUploadArea = document.querySelector('.image-upload-area');
+            const imageUploadInput = document.getElementById('imageUpload');
+            const uploadedImagesContainer = document.getElementById('uploadedImages');
+            let uploadedImages = [];
+
+            // Click to upload
+            imageUploadArea.addEventListener('click', function() {
+                imageUploadInput.click();
+            });
+
+            // Drag and drop
+            imageUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--primary-500)';
+                this.style.background = 'var(--primary-50)';
+            });
+
+            imageUploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--gray-300)';
+                this.style.background = 'var(--gray-50)';
+            });
+
+            imageUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--gray-300)';
+                this.style.background = 'var(--gray-50)';
+                
+                const files = Array.from(e.dataTransfer.files);
+                handleImageUpload(files);
+            });
+
+            // File input change
+            imageUploadInput.addEventListener('change', function(e) {
+                const files = Array.from(e.target.files);
+                handleImageUpload(files);
+            });
+
+            function handleImageUpload(files) {
+                files.forEach(file => {
+                    if (file.type.startsWith('image/') && uploadedImages.length < 10) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const imageData = {
+                                file: file,
+                                url: e.target.result,
+                                id: Date.now() + Math.random()
+                            };
+                            
+                            uploadedImages.push(imageData);
+                            displayUploadedImage(imageData);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            function displayUploadedImage(imageData) {
+                const imageContainer = document.createElement('div');
+                imageContainer.style.cssText = `
+                    position: relative;
+                    border-radius: var(--radius-md);
+                    overflow: hidden;
+                    aspect-ratio: 1;
+                    background: var(--gray-100);
+                `;
+
+                imageContainer.innerHTML = `
+                    <img src="${imageData.url}" alt="Uploaded image" style="width: 100%; height: 100%; object-fit: cover;">
+                    <button type="button" class="remove-image" data-id="${imageData.id}" style="
+                        position: absolute;
+                        top: 4px;
+                        right: 4px;
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                        background: var(--error-500);
+                        color: white;
+                        border: none;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                    ">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+
+                uploadedImagesContainer.appendChild(imageContainer);
+
+                // Add remove functionality
+                imageContainer.querySelector('.remove-image').addEventListener('click', function() {
+                    const imageId = this.getAttribute('data-id');
+                    uploadedImages = uploadedImages.filter(img => img.id != imageId);
+                    imageContainer.remove();
+                });
+            }
+
+            // Form submission
+            document.getElementById('postAdForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري النشر...';
+                submitBtn.disabled = true;
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    alert('تم نشر الإعلان بنجاح!');
+                    window.location.href = 'profile.html';
+                }, 2000);
+            });
+
+            // Update preview when form data changes
+            const titleInput = document.querySelector('input[placeholder*="عنوان الإعلان"]');
+            const priceInput = document.querySelector('input[type="number"]');
+            const currencySelect = document.getElementById('currency');
+            const citySelect = document.getElementById('city');
+            const descriptionTextarea = document.querySelector('textarea');
+
+            function updatePreview() {
+                const previewTitle = document.querySelector('.preview-card h5');
+                const previewPrice = document.querySelector('.preview-price');
+                const previewLocation = document.querySelector('.preview-location');
+                const previewDescription = document.querySelector('.preview-description');
+
+                if (titleInput.value) {
+                    previewTitle.textContent = titleInput.value;
+                }
+                
+                if (priceInput.value && currencySelect.value) {
+                    const currencySymbols = {
+                        'SYP': 'ل.س',
+                        'USD': '$',
+                        'SAR': 'ريال'
+                    };
+                    const symbol = currencySymbols[currencySelect.value];
+                    if (currencySelect.value === 'USD') {
+                        previewPrice.textContent = `${symbol}${priceInput.value}`;
+                    } else {
+                        previewPrice.textContent = `${priceInput.value} ${symbol}`;
+                    }
+                }
+                
+                if (citySelect.value) {
+                    const cityText = citySelect.options[citySelect.selectedIndex].text;
+                    previewLocation.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${cityText}`;
+                }
+                
+                if (descriptionTextarea.value) {
+                    previewDescription.textContent = descriptionTextarea.value;
+                }
+            }
+
+            // Add event listeners for preview updates
+            if (titleInput) titleInput.addEventListener('input', updatePreview);
+            if (priceInput) priceInput.addEventListener('input', updatePreview);
+            if (currencySelect) currencySelect.addEventListener('change', updatePreview);
+            if (citySelect) citySelect.addEventListener('change', updatePreview);
+            if (descriptionTextarea) descriptionTextarea.addEventListener('input', updatePreview);
+        });
+    </script>
+</body>
+</html>

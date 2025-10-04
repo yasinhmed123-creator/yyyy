@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات معلومات الاتصال - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .settings-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl);
+            background: var(--gray-50);
+            min-height: 100vh;
+        }
+
+        .settings-header {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .settings-header h1 {
+            color: var(--gray-800);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .card-header h3 {
+            color: var(--gray-800);
+            margin: 0;
+        }
+
+        .card-header i {
+            color: var(--primary-600);
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+
+        .input-group .form-control {
+            padding-right: 40px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: flex-end;
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .social-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .working-hours {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: var(--success-100);
+            color: var(--success-700);
+        }
+
+        .status-inactive {
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        .preview-section {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .preview-section h4 {
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .working-hours {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1>
+                <i class="fas fa-address-book"></i>
+                إعدادات معلومات الاتصال
+            </h1>
+            <p class="text-gray-600">إدارة وتحديث معلومات الاتصال الخاصة بالموقع</p>
+        </div>
+
+        <div class="settings-grid">
+            <!-- Basic Contact Information -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>المعلومات الأساسية</h3>
+                </div>
+
+                <form id="basicContactForm">
+                    <div class="form-group">
+                        <label for="companyName">اسم الشركة/الموقع:</label>
+                        <div class="input-group">
+                            <input type="text" id="companyName" class="form-control" placeholder="اسم الشركة">
+                            <i class="fas fa-building"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="primaryPhone">رقم الهاتف الأساسي:</label>
+                        <div class="input-group">
+                            <input type="tel" id="primaryPhone" class="form-control" placeholder="+966 50 123 4567">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="secondaryPhone">رقم الهاتف الثانوي:</label>
+                        <div class="input-group">
+                            <input type="tel" id="secondaryPhone" class="form-control" placeholder="+966 50 123 4567">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="primaryEmail">البريد الإلكتروني الأساسي:</label>
+                        <div class="input-group">
+                            <input type="email" id="primaryEmail" class="form-control" placeholder="info@example.com">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supportEmail">بريد الدعم الفني:</label>
+                        <div class="input-group">
+                            <input type="email" id="supportEmail" class="form-control" placeholder="support@example.com">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-success" onclick="saveBasicContact()">
+                            <i class="fas fa-save"></i>
+                            حفظ المعلومات الأساسية
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Address Information -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>معلومات العنوان</h3>
+                </div>
+
+                <form id="addressForm">
+                    <div class="form-group">
+                        <label for="country">الدولة:</label>
+                        <div class="input-group">
+                            <input type="text" id="country" class="form-control" placeholder="المملكة العربية السعودية">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">المدينة:</label>
+                        <div class="input-group">
+                            <input type="text" id="city" class="form-control" placeholder="الرياض">
+                            <i class="fas fa-city"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="district">الحي:</label>
+                        <div class="input-group">
+                            <input type="text" id="district" class="form-control" placeholder="العليا">
+                            <i class="fas fa-map"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="street">الشارع:</label>
+                        <div class="input-group">
+                            <input type="text" id="street" class="form-control" placeholder="شارع الملك فهد">
+                            <i class="fas fa-road"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postalCode">الرمز البريدي:</label>
+                        <div class="input-group">
+                            <input type="text" id="postalCode" class="form-control" placeholder="12345">
+                            <i class="fas fa-mail-bulk"></i>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-success" onclick="saveAddress()">
+                            <i class="fas fa-save"></i>
+                            حفظ معلومات العنوان
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <i class="fas fa-share-alt"></i>
+                    <h3>روابط وسائل التواصل الاجتماعي</h3>
+                </div>
+
+                <form id="socialForm">
+                    <div class="social-links">
+                        <div class="form-group">
+                            <label for="facebook">فيسبوك:</label>
+                            <div class="input-group">
+                                <input type="url" id="facebook" class="form-control" placeholder="https://facebook.com/yourpage">
+                                <i class="fab fa-facebook"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="twitter">تويتر:</label>
+                            <div class="input-group">
+                                <input type="url" id="twitter" class="form-control" placeholder="https://twitter.com/yourhandle">
+                                <i class="fab fa-twitter"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="instagram">إنستغرام:</label>
+                            <div class="input-group">
+                                <input type="url" id="instagram" class="form-control" placeholder="https://instagram.com/yourhandle">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="linkedin">لينكد إن:</label>
+                            <div class="input-group">
+                                <input type="url" id="linkedin" class="form-control" placeholder="https://linkedin.com/company/yourcompany">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">واتساب:</label>
+                            <div class="input-group">
+                                <input type="tel" id="whatsapp" class="form-control" placeholder="+966501234567">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telegram">تليجرام:</label>
+                            <div class="input-group">
+                                <input type="text" id="telegram" class="form-control" placeholder="@yourusername">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-success" onclick="saveSocialMedia()">
+                            <i class="fas fa-save"></i>
+                            حفظ روابط التواصل
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Working Hours -->
+            <div class="settings-card">
+                <div class="card-header">
+                    <i class="fas fa-clock"></i>
+                    <h3>ساعات العمل</h3>
+                </div>
+
+                <form id="workingHoursForm">
+                    <div class="working-hours">
+                        <div class="form-group">
+                            <label for="workingDays">أيام العمل:</label>
+                            <select id="workingDays" class="form-control">
+                                <option value="sunday-thursday">الأحد - الخميس</option>
+                                <option value="monday-friday">الاثنين - الجمعة</option>
+                                <option value="saturday-thursday">السبت - الخميس</option>
+                                <option value="daily">يومياً</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="workingHours">ساعات العمل:</label>
+                            <input type="text" id="workingHours" class="form-control" placeholder="9:00 ص - 5:00 م">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timezone">المنطقة الزمنية:</label>
+                        <select id="timezone" class="form-control">
+                            <option value="Asia/Riyadh">توقيت الرياض (GMT+3)</option>
+                            <option value="Asia/Dubai">توقيت دبي (GMT+4)</option>
+                            <option value="Asia/Kuwait">توقيت الكويت (GMT+3)</option>
+                            <option value="Africa/Cairo">توقيت القاهرة (GMT+2)</option>
+                        </select>
+                    </div>
+
+                    <div class="preview-section">
+                        <h4>معاينة ساعات العمل</h4>
+                        <div id="workingHoursPreview">
+                            <span class="status-indicator status-active">
+                                <i class="fas fa-circle"></i>
+                                مفتوح الآن
+                            </span>
+                            <p class="mt-2 text-sm text-gray-600">الأحد - الخميس: 9:00 ص - 5:00 م</p>
+                        </div>
+                    </div>
+
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-success" onclick="saveWorkingHours()">
+                            <i class="fas fa-save"></i>
+                            حفظ ساعات العمل
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load existing contact settings
+        document.addEventListener('DOMContentLoaded', function() {
+            loadContactSettings();
+        });
+
+        function loadContactSettings() {
+            // Load basic contact info
+            const basicContact = JSON.parse(localStorage.getItem('basicContact') || '{}');
+            document.getElementById('companyName').value = basicContact.companyName || '';
+            document.getElementById('primaryPhone').value = basicContact.primaryPhone || '';
+            document.getElementById('secondaryPhone').value = basicContact.secondaryPhone || '';
+            document.getElementById('primaryEmail').value = basicContact.primaryEmail || '';
+            document.getElementById('supportEmail').value = basicContact.supportEmail || '';
+
+            // Load address info
+            const address = JSON.parse(localStorage.getItem('address') || '{}');
+            document.getElementById('country').value = address.country || '';
+            document.getElementById('city').value = address.city || '';
+            document.getElementById('district').value = address.district || '';
+            document.getElementById('street').value = address.street || '';
+            document.getElementById('postalCode').value = address.postalCode || '';
+
+            // Load social media
+            const socialMedia = JSON.parse(localStorage.getItem('socialMedia') || '{}');
+            document.getElementById('facebook').value = socialMedia.facebook || '';
+            document.getElementById('twitter').value = socialMedia.twitter || '';
+            document.getElementById('instagram').value = socialMedia.instagram || '';
+            document.getElementById('linkedin').value = socialMedia.linkedin || '';
+            document.getElementById('whatsapp').value = socialMedia.whatsapp || '';
+            document.getElementById('telegram').value = socialMedia.telegram || '';
+
+            // Load working hours
+            const workingHours = JSON.parse(localStorage.getItem('workingHours') || '{}');
+            document.getElementById('workingDays').value = workingHours.workingDays || 'sunday-thursday';
+            document.getElementById('workingHours').value = workingHours.workingHours || '9:00 ص - 5:00 م';
+            document.getElementById('timezone').value = workingHours.timezone || 'Asia/Riyadh';
+
+            updateWorkingHoursPreview();
+        }
+
+        function saveBasicContact() {
+            const basicContact = {
+                companyName: document.getElementById('companyName').value,
+                primaryPhone: document.getElementById('primaryPhone').value,
+                secondaryPhone: document.getElementById('secondaryPhone').value,
+                primaryEmail: document.getElementById('primaryEmail').value,
+                supportEmail: document.getElementById('supportEmail').value,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('basicContact', JSON.stringify(basicContact));
+            alert('تم حفظ المعلومات الأساسية بنجاح');
+        }
+
+        function saveAddress() {
+            const address = {
+                country: document.getElementById('country').value,
+                city: document.getElementById('city').value,
+                district: document.getElementById('district').value,
+                street: document.getElementById('street').value,
+                postalCode: document.getElementById('postalCode').value,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('address', JSON.stringify(address));
+            alert('تم حفظ معلومات العنوان بنجاح');
+        }
+
+        function saveSocialMedia() {
+            const socialMedia = {
+                facebook: document.getElementById('facebook').value,
+                twitter: document.getElementById('twitter').value,
+                instagram: document.getElementById('instagram').value,
+                linkedin: document.getElementById('linkedin').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                telegram: document.getElementById('telegram').value,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('socialMedia', JSON.stringify(socialMedia));
+            alert('تم حفظ روابط التواصل الاجتماعي بنجاح');
+        }
+
+        function saveWorkingHours() {
+            const workingHours = {
+                workingDays: document.getElementById('workingDays').value,
+                workingHours: document.getElementById('workingHours').value,
+                timezone: document.getElementById('timezone').value,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('workingHours', JSON.stringify(workingHours));
+            updateWorkingHoursPreview();
+            alert('تم حفظ ساعات العمل بنجاح');
+        }
+
+        function updateWorkingHoursPreview() {
+            const workingDays = document.getElementById('workingDays').value;
+            const workingHours = document.getElementById('workingHours').value;
+            
+            const daysText = {
+                'sunday-thursday': 'الأحد - الخميس',
+                'monday-friday': 'الاثنين - الجمعة',
+                'saturday-thursday': 'السبت - الخميس',
+                'daily': 'يومياً'
+            };
+
+            const previewHTML = `
+                <span class="status-indicator status-active">
+                    <i class="fas fa-circle"></i>
+                    مفتوح الآن
+                </span>
+                <p class="mt-2 text-sm text-gray-600">${daysText[workingDays]}: ${workingHours}</p>
+            `;
+
+            document.getElementById('workingHoursPreview').innerHTML = previewHTML;
+        }
+
+        // Update preview when working hours change
+        document.getElementById('workingDays').addEventListener('change', updateWorkingHoursPreview);
+        document.getElementById('workingHours').addEventListener('input', updateWorkingHoursPreview);
+    </script>
+</body>
+</html>

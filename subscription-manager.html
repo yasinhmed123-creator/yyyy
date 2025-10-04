@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الاشتراكات - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .subscription-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .control-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #4CAF50;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .subscription-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .plan-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .plan-card.popular {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+        }
+
+        .plan-price {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 15px 0;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .plan-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .subscribers-table {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        .table-content {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .subscriber-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 120px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .subscriber-row:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-expired {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .filter-select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            min-width: 150px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .subscription-container {
+                padding: 10px;
+            }
+            
+            .subscriber-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="subscription-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1><i class="fas fa-crown"></i> إدارة الاشتراكات</h1>
+            <p>إدارة شاملة لنظام الاشتراكات والرصيد</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalSubscribers">0</div>
+                <div>إجمالي المشتركين</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeSubscribers">0</div>
+                <div>المشتركين النشطين</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="monthlyRevenue">0</div>
+                <div>الإيرادات الشهرية</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="expiredSubscriptions">0</div>
+                <div>الاشتراكات المنتهية</div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <h2><i class="fas fa-cogs"></i> لوحة التحكم</h2>
+            <div style="display: flex; align-items: center; gap: 20px; margin: 20px 0;">
+                <label for="subscriptionToggle" style="font-weight: bold;">تفعيل نظام الاشتراكات:</label>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="subscriptionToggle" onchange="toggleSubscriptionSystem()">
+                    <span class="slider"></span>
+                </label>
+                <span id="systemStatus" style="font-weight: bold; color: #dc3545;">معطل</span>
+            </div>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="openAddSubscriberModal()">
+                    <i class="fas fa-user-plus"></i> إضافة مشترك جديد
+                </button>
+                <button class="btn btn-secondary" onclick="exportSubscribers()">
+                    <i class="fas fa-download"></i> تصدير البيانات
+                </button>
+                <button class="btn btn-info" onclick="sendNotifications()">
+                    <i class="fas fa-bell"></i> إرسال إشعارات
+                </button>
+            </div>
+        </div>
+
+        <!-- Subscription Plans -->
+        <div class="control-panel">
+            <h2><i class="fas fa-tags"></i> خطط الاشتراك</h2>
+            <div class="subscription-plans">
+                <div class="plan-card">
+                    <h3>الخطة الأساسية</h3>
+                    <div class="plan-price">$10<span style="font-size: 0.5em;">/شهر</span></div>
+                    <ul class="plan-features">
+                        <li>إظهار الإعلانات في المقدمة</li>
+                        <li>دعم فني أساسي</li>
+                        <li>إحصائيات بسيطة</li>
+                    </ul>
+                </div>
+                
+                <div class="plan-card popular">
+                    <div class="popular-badge">الأكثر شعبية</div>
+                    <h3>الخطة المتقدمة</h3>
+                    <div class="plan-price">$25<span style="font-size: 0.5em;">/شهر</span></div>
+                    <ul class="plan-features">
+                        <li>جميع مميزات الخطة الأساسية</li>
+                        <li>إعلانات مميزة</li>
+                        <li>دعم فني متقدم</li>
+                        <li>إحصائيات مفصلة</li>
+                        <li>أولوية في البحث</li>
+                    </ul>
+                </div>
+                
+                <div class="plan-card">
+                    <h3>الخطة الاحترافية</h3>
+                    <div class="plan-price">$50<span style="font-size: 0.5em;">/شهر</span></div>
+                    <ul class="plan-features">
+                        <li>جميع مميزات الخطة المتقدمة</li>
+                        <li>إعلانات حصرية</li>
+                        <li>دعم فني 24/7</li>
+                        <li>تقارير مخصصة</li>
+                        <li>مدير حساب مخصص</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscribers Management -->
+        <div class="control-panel">
+            <h2><i class="fas fa-users"></i> إدارة المشتركين</h2>
+            
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <input type="text" class="search-input" id="searchInput" placeholder="البحث عن مشترك..." onkeyup="filterSubscribers()">
+                <select class="filter-select" id="statusFilter" onchange="filterSubscribers()">
+                    <option value="">جميع الحالات</option>
+                    <option value="active">نشط</option>
+                    <option value="expired">منتهي</option>
+                </select>
+                <select class="filter-select" id="planFilter" onchange="filterSubscribers()">
+                    <option value="">جميع الخطط</option>
+                    <option value="basic">أساسية</option>
+                    <option value="advanced">متقدمة</option>
+                    <option value="professional">احترافية</option>
+                </select>
+            </div>
+
+            <!-- Subscribers Table -->
+            <div class="subscribers-table">
+                <div class="table-header">
+                    <div class="subscriber-row">
+                        <div>اسم المستخدم</div>
+                        <div>الخطة</div>
+                        <div>تاريخ الانتهاء</div>
+                        <div>الحالة</div>
+                        <div>الإجراءات</div>
+                    </div>
+                </div>
+                <div class="table-content" id="subscribersTableContent">
+                    <!-- سيتم ملء البيانات بواسطة JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Subscriber Modal -->
+    <div id="subscriberModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">إضافة مشترك جديد</h2>
+            <form id="subscriberForm">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم:</label>
+                    <input type="text" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني:</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="plan">الخطة:</label>
+                    <select id="plan" required>
+                        <option value="">اختر الخطة</option>
+                        <option value="basic">أساسية - $10/شهر</option>
+                        <option value="advanced">متقدمة - $25/شهر</option>
+                        <option value="professional">احترافية - $50/شهر</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="startDate">تاريخ البداية:</label>
+                    <input type="date" id="startDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="endDate">تاريخ الانتهاء:</label>
+                    <input type="date" id="endDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="balance">الرصيد:</label>
+                    <input type="number" id="balance" min="0" step="0.01" value="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">ملاحظات:</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeSubscriberModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المشتركين
+        let subscribers = JSON.parse(localStorage.getItem('subscribers') || '[]');
+        let subscriptionSettings = JSON.parse(localStorage.getItem('subscriptionSettings') || '{"enabled": false}');
+        let currentEditingId = null;
+
+        // تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSubscriptionSettings();
+            loadSubscribers();
+            updateStatistics();
+        });
+
+        // تحميل إعدادات الاشتراك
+        function loadSubscriptionSettings() {
+            const toggle = document.getElementById('subscriptionToggle');
+            const status = document.getElementById('systemStatus');
+            
+            toggle.checked = subscriptionSettings.enabled;
+            status.textContent = subscriptionSettings.enabled ? 'مفعل' : 'معطل';
+            status.style.color = subscriptionSettings.enabled ? '#28a745' : '#dc3545';
+        }
+
+        // تبديل حالة نظام الاشتراكات
+        function toggleSubscriptionSystem() {
+            const toggle = document.getElementById('subscriptionToggle');
+            const status = document.getElementById('systemStatus');
+            
+            subscriptionSettings.enabled = toggle.checked;
+            status.textContent = toggle.checked ? 'مفعل' : 'معطل';
+            status.style.color = toggle.checked ? '#28a745' : '#dc3545';
+            
+            localStorage.setItem('subscriptionSettings', JSON.stringify(subscriptionSettings));
+            
+            // إشعار المستخدم
+            alert(toggle.checked ? 'تم تفعيل نظام الاشتراكات' : 'تم إيقاف نظام الاشتراكات');
+        }
+
+        // تحميل المشتركين
+        function loadSubscribers() {
+            const tableContent = document.getElementById('subscribersTableContent');
+            
+            if (subscribers.length === 0) {
+                // إضافة بيانات تجريبية
+                subscribers = [
+                    {
+                        id: 1,
+                        username: 'أحمد محمد',
+                        email: 'ahmed@example.com',
+                        plan: 'advanced',
+                        startDate: '2024-01-01',
+                        endDate: '2024-02-01',
+                        balance: 25,
+                        status: 'active',
+                        notes: 'مشترك نشط'
+                    },
+                    {
+                        id: 2,
+                        username: 'فاطمة علي',
+                        email: 'fatima@example.com',
+                        plan: 'basic',
+                        startDate: '2023-12-01',
+                        endDate: '2024-01-01',
+                        balance: 0,
+                        status: 'expired',
+                        notes: 'انتهى الاشتراك'
+                    }
+                ];
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+            }
+            
+            renderSubscribers(subscribers);
+        }
+
+        // عرض المشتركين
+        function renderSubscribers(subscribersToRender) {
+            const tableContent = document.getElementById('subscribersTableContent');
+            
+            if (subscribersToRender.length === 0) {
+                tableContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #666;">لا توجد بيانات مشتركين</div>';
+                return;
+            }
+            
+            tableContent.innerHTML = subscribersToRender.map(subscriber => {
+                const planNames = {
+                    'basic': 'أساسية',
+                    'advanced': 'متقدمة',
+                    'professional': 'احترافية'
+                };
+                
+                const statusClass = subscriber.status === 'active' ? 'status-active' : 'status-expired';
+                const statusText = subscriber.status === 'active' ? 'نشط' : 'منتهي';
+                
+                return `
+                    <div class="subscriber-row">
+                        <div>${subscriber.username}</div>
+                        <div>${planNames[subscriber.plan] || subscriber.plan}</div>
+                        <div>${new Date(subscriber.endDate).toLocaleDateString('ar-SA')}</div>
+                        <div><span class="status-badge ${statusClass}">${statusText}</span></div>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-edit" onclick="editSubscriber(${subscriber.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deleteSubscriber(${subscriber.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // تحديث الإحصائيات
+        function updateStatistics() {
+            const totalSubscribers = subscribers.length;
+            const activeSubscribers = subscribers.filter(s => s.status === 'active').length;
+            const expiredSubscriptions = subscribers.filter(s => s.status === 'expired').length;
+            
+            const planPrices = { basic: 10, advanced: 25, professional: 50 };
+            const monthlyRevenue = subscribers
+                .filter(s => s.status === 'active')
+                .reduce((total, s) => total + (planPrices[s.plan] || 0), 0);
+            
+            document.getElementById('totalSubscribers').textContent = totalSubscribers;
+            document.getElementById('activeSubscribers').textContent = activeSubscribers;
+            document.getElementById('monthlyRevenue').textContent = '$' + monthlyRevenue;
+            document.getElementById('expiredSubscriptions').textContent = expiredSubscriptions;
+        }
+
+        // فتح نافذة إضافة مشترك
+        function openAddSubscriberModal() {
+            currentEditingId = null;
+            document.getElementById('modalTitle').textContent = 'إضافة مشترك جديد';
+            document.getElementById('subscriberForm').reset();
+            document.getElementById('startDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('subscriberModal').style.display = 'block';
+        }
+
+        // تعديل مشترك
+        function editSubscriber(id) {
+            const subscriber = subscribers.find(s => s.id === id);
+            if (!subscriber) return;
+            
+            currentEditingId = id;
+            document.getElementById('modalTitle').textContent = 'تعديل بيانات المشترك';
+            document.getElementById('username').value = subscriber.username;
+            document.getElementById('email').value = subscriber.email;
+            document.getElementById('plan').value = subscriber.plan;
+            document.getElementById('startDate').value = subscriber.startDate;
+            document.getElementById('endDate').value = subscriber.endDate;
+            document.getElementById('balance').value = subscriber.balance;
+            document.getElementById('notes').value = subscriber.notes || '';
+            
+            document.getElementById('subscriberModal').style.display = 'block';
+        }
+
+        // حذف مشترك
+        function deleteSubscriber(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المشترك؟')) {
+                subscribers = subscribers.filter(s => s.id !== id);
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+                loadSubscribers();
+                updateStatistics();
+            }
+        }
+
+        // إغلاق النافذة المنبثقة
+        function closeSubscriberModal() {
+            document.getElementById('subscriberModal').style.display = 'none';
+        }
+
+        // حفظ بيانات المشترك
+        document.getElementById('subscriberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                plan: document.getElementById('plan').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                balance: parseFloat(document.getElementById('balance').value) || 0,
+                notes: document.getElementById('notes').value,
+                status: new Date(document.getElementById('endDate').value) > new Date() ? 'active' : 'expired'
+            };
+            
+            if (currentEditingId) {
+                // تعديل مشترك موجود
+                const index = subscribers.findIndex(s => s.id === currentEditingId);
+                subscribers[index] = { ...subscribers[index], ...formData };
+            } else {
+                // إضافة مشترك جديد
+                formData.id = Date.now();
+                subscribers.push(formData);
+            }
+            
+            localStorage.setItem('subscribers', JSON.stringify(subscribers));
+            closeSubscriberModal();
+            loadSubscribers();
+            updateStatistics();
+            
+            alert('تم حفظ البيانات بنجاح');
+        });
+
+        // تصفية المشتركين
+        function filterSubscribers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const planFilter = document.getElementById('planFilter').value;
+            
+            let filteredSubscribers = subscribers.filter(subscriber => {
+                const matchesSearch = subscriber.username.toLowerCase().includes(searchTerm) ||
+                                    subscriber.email.toLowerCase().includes(searchTerm);
+                const matchesStatus = !statusFilter || subscriber.status === statusFilter;
+                const matchesPlan = !planFilter || subscriber.plan === planFilter;
+                
+                return matchesSearch && matchesStatus && matchesPlan;
+            });
+            
+            renderSubscribers(filteredSubscribers);
+        }
+
+        // تصدير البيانات
+        function exportSubscribers() {
+            const dataStr = JSON.stringify(subscribers, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'subscribers_' + new Date().toISOString().split('T')[0] + '.json';
+            link.click();
+        }
+
+        // إرسال إشعارات
+        function sendNotifications() {
+            const expiringSoon = subscribers.filter(s => {
+                const endDate = new Date(s.endDate);
+                const today = new Date();
+                const diffTime = endDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays <= 7 && diffDays > 0;
+            });
+            
+            if (expiringSoon.length > 0) {
+                alert(`تم العثور على ${expiringSoon.length} اشتراك سينتهي خلال أسبوع. سيتم إرسال إشعارات للمشتركين.`);
+            } else {
+                alert('لا توجد اشتراكات تنتهي قريباً.');
+            }
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        window.onclick = function(event) {
+            const modal = document.getElementById('subscriberModal');
+            if (event.target === modal) {
+                closeSubscriberModal();
+            }
+        }
+    </script>
+</body>
+</html>

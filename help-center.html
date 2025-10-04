@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز المساعدة - موقع الإعلانات المبوبة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .help-hero {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-800) 100%);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .help-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .help-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .help-search {
+            background: white;
+            padding: var(--spacing-lg) 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-lg) 50px;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-lg);
+            font-size: 1.1rem;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: 1.2rem;
+        }
+
+        .help-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: var(--spacing-xl);
+        }
+
+        .main-content {
+            display: grid;
+            gap: var(--spacing-xl);
+        }
+
+        .help-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .category-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .category-card:nth-child(1) .category-icon { background: var(--primary-500); }
+        .category-card:nth-child(2) .category-icon { background: var(--success-500); }
+        .category-card:nth-child(3) .category-icon { background: var(--warning-500); }
+        .category-card:nth-child(4) .category-icon { background: var(--info-500); }
+
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin: 0;
+        }
+
+        .category-description {
+            color: var(--gray-600);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.6;
+        }
+
+        .category-articles {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .category-articles li {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .category-articles li:last-child {
+            border-bottom: none;
+        }
+
+        .category-articles a {
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .category-articles a:hover {
+            color: var(--primary-700);
+        }
+
+        .sidebar {
+            display: grid;
+            gap: var(--spacing-lg);
+            align-content: start;
+        }
+
+        .sidebar-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .sidebar-card h3 {
+            margin: 0 0 var(--spacing-md) 0;
+            color: var(--gray-800);
+            font-size: 1.2rem;
+        }
+
+        .contact-options {
+            display: grid;
+            gap: var(--spacing-sm);
+        }
+
+        .contact-option {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: var(--gray-700);
+            transition: all 0.2s;
+        }
+
+        .contact-option:hover {
+            background: var(--gray-50);
+            border-color: var(--primary-300);
+        }
+
+        .contact-option i {
+            color: var(--primary-600);
+        }
+
+        .popular-articles {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .popular-articles li {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .popular-articles li:last-child {
+            border-bottom: none;
+        }
+
+        .popular-articles a {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            transition: color 0.2s;
+        }
+
+        .popular-articles a:hover {
+            color: var(--primary-600);
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-600);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+        }
+
+        .chat-toggle:hover {
+            background: var(--primary-700);
+            transform: scale(1.05);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 80px;
+            left: 0;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: var(--primary-600);
+            color: white;
+            padding: var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: var(--spacing-md);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .message {
+            max-width: 80%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.bot {
+            background: var(--gray-100);
+            color: var(--gray-800);
+            align-self: flex-start;
+        }
+
+        .message.user {
+            background: var(--primary-600);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chat-input {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+        }
+
+        .chat-input button {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--primary-600);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .chat-input button:hover {
+            background: var(--primary-700);
+        }
+
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--gray-100);
+            border-radius: var(--radius-md);
+            align-self: flex-start;
+            max-width: 80%;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .typing-dots span {
+            width: 6px;
+            height: 6px;
+            background: var(--gray-400);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .help-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .help-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .chat-window {
+                width: calc(100vw - 40px);
+                height: calc(100vh - 120px);
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .help-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>موقع الإعلانات</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="search.html">البحث</a>
+                    <a href="post-ad.html">نشر إعلان</a>
+                    <a href="faq.html">الأسئلة الشائعة</a>
+                    <a href="help-center.html" class="active">مركز المساعدة</a>
+                </nav>
+                <div class="header-actions">
+                    <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+                    <a href="register.html" class="btn btn-primary">إنشاء حساب</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="help-hero">
+        <div class="container">
+            <h1>مركز المساعدة</h1>
+            <p>نحن هنا لمساعدتك في كل خطوة. ابحث عن الإجابات أو تواصل معنا مباشرة</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="help-search">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="helpSearch" placeholder="ابحث في مركز المساعدة..." onkeyup="searchHelp()">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="help-content">
+        <div class="main-content">
+            <!-- Help Categories -->
+            <section class="help-categories" id="helpCategories">
+                <div class="category-card" onclick="showCategory('getting-started')">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="category-title">البدء السريع</h3>
+                    </div>
+                    <p class="category-description">تعلم كيفية استخدام الموقع وإنشاء أول إعلان لك</p>
+                    <ul class="category-articles">
+                        <li><a href="#article1">كيفية إنشاء حساب جديد</a></li>
+                        <li><a href="#article2">نشر إعلانك الأول</a></li>
+                        <li><a href="#article3">إعداد الملف الشخصي</a></li>
+                    </ul>
+                </div>
+
+                <div class="category-card" onclick="showCategory('account-management')">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h3 class="category-title">إدارة الحساب</h3>
+                    </div>
+                    <p class="category-description">إدارة حسابك وإعداداتك الشخصية</p>
+                    <ul class="category-articles">
+                        <li><a href="#article4">تحديث معلومات الحساب</a></li>
+                        <li><a href="#article5">إعدادات الخصوصية</a></li>
+                        <li><a href="#article6">إدارة كلمة المرور</a></li>
+                    </ul>
+                </div>
+
+                <div class="category-card" onclick="showCategory('ads-management')">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="category-title">إدارة الإعلانات</h3>
+                    </div>
+                    <p class="category-description">كل ما تحتاج معرفته عن إنشاء وإدارة إعلاناتك</p>
+                    <ul class="category-articles">
+                        <li><a href="#article7">إرشادات نشر الإعلانات</a></li>
+                        <li><a href="#article8">تحرير الإعلانات المنشورة</a></li>
+                        <li><a href="#article9">إحصائيات الإعلانات</a></li>
+                    </ul>
+                </div>
+
+                <div class="category-card" onclick="showCategory('technical-support')">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3 class="category-title">الدعم الفني</h3>
+                    </div>
+                    <p class="category-description">حلول للمشاكل التقنية والأخطاء الشائعة</p>
+                    <ul class="category-articles">
+                        <li><a href="#article10">مشاكل تسجيل الدخول</a></li>
+                        <li><a href="#article11">مشاكل رفع الصور</a></li>
+                        <li><a href="#article12">بطء الموقع</a></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3>تواصل معنا</h3>
+                <div class="contact-options">
+                    <a href="mailto:support@example.com" class="contact-option">
+                        <i class="fas fa-envelope"></i>
+                        <span>البريد الإلكتروني</span>
+                    </a>
+                    <a href="tel:+966501234567" class="contact-option">
+                        <i class="fas fa-phone"></i>
+                        <span>الهاتف</span>
+                    </a>
+                    <button class="contact-option" onclick="openChat()">
+                        <i class="fas fa-comments"></i>
+                        <span>الدردشة المباشرة</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>المقالات الأكثر شعبية</h3>
+                <ul class="popular-articles">
+                    <li><a href="#popular1">كيفية نشر إعلان فعال</a></li>
+                    <li><a href="#popular2">نصائح لزيادة مشاهدات الإعلان</a></li>
+                    <li><a href="#popular3">كيفية التواصل مع المشترين</a></li>
+                    <li><a href="#popular4">إرشادات الأمان عند البيع</a></li>
+                    <li><a href="#popular5">استخدام البحث المتقدم</a></li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-toggle" onclick="toggleChat()">
+            <i class="fas fa-comments"></i>
+        </button>
+        
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h4>الدعم الفني</h4>
+                <button class="chat-close" onclick="closeChat()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    مرحباً! كيف يمكنني مساعدتك اليوم؟
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <span>يكتب...</span>
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="اكتب رسالتك..." onkeypress="handleChatKeyPress(event)">
+                <button onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>موقع الإعلانات</h3>
+                    <p>منصة شاملة للإعلانات المبوبة في المملكة العربية السعودية</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="search.html">البحث</a></li>
+                        <li><a href="post-ad.html">نشر إعلان</a></li>
+                        <li><a href="help-center.html">مركز المساعدة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="mailto:support@example.com">الدعم الفني</a></li>
+                        <li><a href="tel:+966501234567">اتصل بنا</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 موقع الإعلانات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let chatHistory = [];
+        let isTyping = false;
+
+        // Chat functionality
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('active');
+            if (chatWindow.classList.contains('active')) {
+                document.getElementById('chatInput').focus();
+            }
+        }
+
+        function openChat() {
+            document.getElementById('chatWindow').classList.add('active');
+            document.getElementById('chatInput').focus();
+        }
+
+        function closeChat() {
+            document.getElementById('chatWindow').classList.remove('active');
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message && !isTyping) {
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // Simulate bot response
+                showTypingIndicator();
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const response = getBotResponse(message);
+                    addMessage(response, 'bot');
+                }, 1500);
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            chatHistory.push({ text, sender, timestamp: new Date() });
+        }
+
+        function showTypingIndicator() {
+            isTyping = true;
+            document.getElementById('typingIndicator').style.display = 'flex';
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            isTyping = false;
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('حساب') || lowerMessage.includes('تسجيل')) {
+                return 'يمكنك إنشاء حساب جديد بالنقر على "إنشاء حساب" في أعلى الصفحة. ستحتاج إلى بريد إلكتروني صالح وكلمة مرور قوية.';
+            } else if (lowerMessage.includes('إعلان') || lowerMessage.includes('نشر')) {
+                return 'لنشر إعلان، تحتاج أولاً لتسجيل الدخول، ثم النقر على "نشر إعلان" واتباع الخطوات. تأكد من إضافة صور واضحة ووصف مفصل.';
+            } else if (lowerMessage.includes('دفع') || lowerMessage.includes('سعر')) {
+                return 'نقبل الدفع عبر البطاقات الائتمانية والتحويل البنكي. الأسعار تختلف حسب نوع الإعلان ومدة النشر.';
+            } else if (lowerMessage.includes('مشكلة') || lowerMessage.includes('خطأ')) {
+                return 'أعتذر عن المشكلة. يمكنك إرسال تفاصيل المشكلة عبر البريد الإلكتروني support@example.com أو الاتصال بنا على الرقم المجاني.';
+            } else if (lowerMessage.includes('شكر') || lowerMessage.includes('مساعدة')) {
+                return 'العفو! سعيد لمساعدتك. إذا كان لديك أي أسئلة أخرى، لا تتردد في السؤال.';
+            } else {
+                return 'شكراً لتواصلك معنا. يمكنك تصفح مركز المساعدة للحصول على إجابات مفصلة، أو التواصل مع فريق الدعم للحصول على مساعدة شخصية.';
+            }
+        }
+
+        // Search functionality
+        function searchHelp() {
+            const searchTerm = document.getElementById('helpSearch').value.toLowerCase();
+            const categories = document.querySelectorAll('.category-card');
+            
+            categories.forEach(category => {
+                const title = category.querySelector('.category-title').textContent.toLowerCase();
+                const description = category.querySelector('.category-description').textContent.toLowerCase();
+                const articles = Array.from(category.querySelectorAll('.category-articles a'))
+                    .map(a => a.textContent.toLowerCase()).join(' ');
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || articles.includes(searchTerm)) {
+                    category.style.display = 'block';
+                } else {
+                    category.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        }
+
+        function showCategory(categoryId) {
+            // This would typically navigate to a detailed category page
+            console.log('Showing category:', categoryId);
+        }
+
+        // Load help articles from localStorage (for admin management)
+        function loadHelpArticles() {
+            const savedArticles = localStorage.getItem('helpArticles');
+            if (savedArticles) {
+                const articles = JSON.parse(savedArticles);
+                // Update the UI with saved articles
+                console.log('Loaded help articles:', articles);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHelpArticles();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسئلة الشائعة - موقع الإعلانات المبوبة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .faq-hero {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-800) 100%);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .faq-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .faq-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .faq-search {
+            background: white;
+            padding: var(--spacing-lg) 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-lg) 50px;
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-lg);
+            font-size: 1.1rem;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: 1.2rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--gray-100);
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        .faq-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-lg);
+        }
+
+        .faq-section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+            color: var(--gray-800);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-title i {
+            color: var(--primary-600);
+        }
+
+        .faq-list {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--gray-50);
+            transition: background-color 0.2s;
+        }
+
+        .faq-question:hover {
+            background: var(--gray-100);
+        }
+
+        .faq-question h3 {
+            margin: 0;
+            color: var(--gray-800);
+            font-weight: 600;
+        }
+
+        .faq-toggle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-100);
+            color: var(--primary-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .faq-item.active .faq-toggle {
+            background: var(--primary-600);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 var(--spacing-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: var(--spacing-lg);
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            margin: 0;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .contact-section {
+            background: var(--gray-50);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        .contact-section h2 {
+            color: var(--gray-800);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-section p {
+            color: var(--gray-600);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--gray-500);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--gray-300);
+        }
+
+        @media (max-width: 768px) {
+            .faq-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: var(--spacing-sm);
+            }
+            
+            .category-tab {
+                white-space: nowrap;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>موقع الإعلانات</span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="search.html">البحث</a>
+                    <a href="post-ad.html">نشر إعلان</a>
+                    <a href="faq.html" class="active">الأسئلة الشائعة</a>
+                </nav>
+                <div class="header-actions">
+                    <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+                    <a href="register.html" class="btn btn-primary">إنشاء حساب</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="faq-hero">
+        <div class="container">
+            <h1>الأسئلة الشائعة</h1>
+            <p>نجيب على أكثر الأسئلة شيوعاً لمساعدتك في استخدام الموقع بأفضل طريقة</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="faq-search">
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="faqSearch" placeholder="ابحث في الأسئلة الشائعة..." onkeyup="searchFAQs()">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="category-tabs">
+                <button class="category-tab active" onclick="filterFAQs('all')">الكل</button>
+                <button class="category-tab" onclick="filterFAQs('general')">عام</button>
+                <button class="category-tab" onclick="filterFAQs('account')">الحساب</button>
+                <button class="category-tab" onclick="filterFAQs('ads')">الإعلانات</button>
+                <button class="category-tab" onclick="filterFAQs('payment')">الدفع</button>
+                <button class="category-tab" onclick="filterFAQs('technical')">تقني</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <main class="faq-content">
+        <div id="faqSections">
+            <!-- FAQ sections will be inserted here -->
+        </div>
+
+        <div id="noResults" class="no-results" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>لم نجد نتائج</h3>
+            <p>لم نجد أي أسئلة تطابق بحثك. جرب كلمات مختلفة أو تصفح الأقسام المختلفة.</p>
+        </div>
+    </main>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-content">
+            <h2>لم تجد إجابة لسؤالك؟</h2>
+            <p>فريق الدعم الفني متاح لمساعدتك في أي وقت</p>
+            <div class="contact-buttons">
+                <a href="mailto:support@example.com" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    راسلنا
+                </a>
+                <a href="tel:+966501234567" class="btn btn-outline">
+                    <i class="fas fa-phone"></i>
+                    اتصل بنا
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>موقع الإعلانات</h3>
+                    <p>منصة شاملة للإعلانات المبوبة في المملكة العربية السعودية</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="search.html">البحث</a></li>
+                        <li><a href="post-ad.html">نشر إعلان</a></li>
+                        <li><a href="faq.html">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>الدعم</h4>
+                    <ul>
+                        <li><a href="mailto:support@example.com">الدعم الفني</a></li>
+                        <li><a href="tel:+966501234567">اتصل بنا</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 موقع الإعلانات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let faqs = [];
+        let currentFilter = 'all';
+
+        // Load FAQs on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFAQs();
+        });
+
+        function loadFAQs() {
+            const savedFAQs = localStorage.getItem('faqs');
+            if (savedFAQs) {
+                faqs = JSON.parse(savedFAQs);
+            } else {
+                // Default FAQs if none saved
+                faqs = [
+                    {
+                        id: 1,
+                        question: "كيف يمكنني إنشاء حساب جديد؟",
+                        answer: "يمكنك إنشاء حساب جديد بالنقر على زر 'تسجيل' في أعلى الصفحة، ثم ملء النموذج بالمعلومات المطلوبة مثل الاسم والبريد الإلكتروني وكلمة المرور.",
+                        category: "account",
+                        order: 1,
+                        active: true
+                    },
+                    {
+                        id: 2,
+                        question: "كيف يمكنني نشر إعلان؟",
+                        answer: "بعد تسجيل الدخول، انقر على 'نشر إعلان' واملأ تفاصيل الإعلان مع إضافة الصور المناسبة. تأكد من اختيار التصنيف المناسب وكتابة وصف واضح.",
+                        category: "ads",
+                        order: 2,
+                        active: true
+                    },
+                    {
+                        id: 3,
+                        question: "ما هي طرق الدفع المتاحة؟",
+                        answer: "نقبل الدفع عبر البطاقات الائتمانية (فيزا، ماستركارد)، التحويل البنكي، والدفع عند الاستلام في بعض المناطق المحددة.",
+                        category: "payment",
+                        order: 3,
+                        active: true
+                    },
+                    {
+                        id: 4,
+                        question: "كيف يمكنني تعديل معلومات حسابي؟",
+                        answer: "اذهب إلى 'الملف الشخصي' من القائمة الرئيسية، ثم انقر على 'تعديل الملف الشخصي' لتحديث معلوماتك الشخصية وإعدادات الحساب.",
+                        category: "account",
+                        order: 4,
+                        active: true
+                    },
+                    {
+                        id: 5,
+                        question: "ماذا أفعل إذا واجهت مشكلة تقنية؟",
+                        answer: "يمكنك التواصل مع فريق الدعم الفني عبر صفحة 'اتصل بنا' أو إرسال بريد إلكتروني إلى support@example.com. نحن متاحون على مدار الساعة لمساعدتك.",
+                        category: "technical",
+                        order: 5,
+                        active: true
+                    },
+                    {
+                        id: 6,
+                        question: "كيف يمكنني البحث عن إعلان معين؟",
+                        answer: "استخدم شريط البحث في أعلى الصفحة أو اذهب إلى صفحة البحث المتقدم حيث يمكنك تصفية النتائج حسب التصنيف، المنطقة، السعر، وغيرها من المعايير.",
+                        category: "general",
+                        order: 6,
+                        active: true
+                    }
+                ];
+            }
+            renderFAQs();
+        }
+
+        function renderFAQs() {
+            const faqSections = document.getElementById('faqSections');
+            const filteredFAQs = faqs.filter(faq => 
+                faq.active && (currentFilter === 'all' || faq.category === currentFilter)
+            );
+
+            if (filteredFAQs.length === 0) {
+                faqSections.innerHTML = '';
+                document.getElementById('noResults').style.display = 'block';
+                return;
+            }
+
+            document.getElementById('noResults').style.display = 'none';
+
+            // Group FAQs by category
+            const categories = {
+                general: { title: 'أسئلة عامة', icon: 'fas fa-info-circle', faqs: [] },
+                account: { title: 'الحساب والملف الشخصي', icon: 'fas fa-user-circle', faqs: [] },
+                ads: { title: 'الإعلانات', icon: 'fas fa-bullhorn', faqs: [] },
+                payment: { title: 'الدفع والفواتير', icon: 'fas fa-credit-card', faqs: [] },
+                technical: { title: 'الدعم الفني', icon: 'fas fa-cog', faqs: [] }
+            };
+
+            filteredFAQs.forEach(faq => {
+                if (categories[faq.category]) {
+                    categories[faq.category].faqs.push(faq);
+                }
+            });
+
+            let sectionsHTML = '';
+            Object.keys(categories).forEach(categoryKey => {
+                const category = categories[categoryKey];
+                if (category.faqs.length > 0) {
+                    sectionsHTML += `
+                        <div class="faq-section">
+                            <h2 class="section-title">
+                                <i class="${category.icon}"></i>
+                                ${category.title}
+                            </h2>
+                            <div class="faq-list">
+                                ${category.faqs
+                                    .sort((a, b) => a.order - b.order)
+                                    .map(faq => `
+                                        <div class="faq-item" data-id="${faq.id}">
+                                            <div class="faq-question" onclick="toggleFAQ(${faq.id})">
+                                                <h3>${faq.question}</h3>
+                                                <div class="faq-toggle">
+                                                    <i class="fas fa-chevron-down"></i>
+                                                </div>
+                                            </div>
+                                            <div class="faq-answer">
+                                                <p>${faq.answer}</p>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            faqSections.innerHTML = sectionsHTML;
+        }
+
+        function toggleFAQ(id) {
+            const faqItem = document.querySelector(`[data-id="${id}"]`);
+            faqItem.classList.toggle('active');
+        }
+
+        function filterFAQs(category) {
+            currentFilter = category;
+            
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderFAQs();
+        }
+
+        function searchFAQs() {
+            const searchTerm = document.getElementById('faqSearch').value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            let hasVisibleItems = false;
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('h3').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    hasVisibleItems = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Hide sections with no visible items
+            document.querySelectorAll('.faq-section').forEach(section => {
+                const visibleItems = section.querySelectorAll('.faq-item[style="display: block;"], .faq-item:not([style])');
+                if (visibleItems.length === 0 && searchTerm) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = 'block';
+                }
+            });
+
+            // Show/hide no results message
+            if (!hasVisibleItems && searchTerm) {
+                document.getElementById('noResults').style.display = 'block';
+                document.getElementById('faqSections').style.display = 'none';
+            } else {
+                document.getElementById('noResults').style.display = 'none';
+                document.getElementById('faqSections').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

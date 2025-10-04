@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة البلاغات - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .reports-manager {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+
+        .manager-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .manager-title {
+            color: var(--gray-800);
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .manager-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-md) auto;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.pending { background: var(--yellow-500); }
+        .stat-icon.resolved { background: var(--green-500); }
+        .stat-icon.rejected { background: var(--red-500); }
+        .stat-icon.total { background: var(--blue-500); }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .filters-section {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            align-items: end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+        }
+
+        .reports-table {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: var(--gray-50);
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h3 {
+            margin: 0;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .reports-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .report-item {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-100);
+            display: grid;
+            grid-template-columns: auto 1fr auto auto;
+            gap: var(--spacing-lg);
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+
+        .report-item:hover {
+            background: var(--gray-50);
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-priority {
+            width: 4px;
+            height: 60px;
+            border-radius: 2px;
+        }
+
+        .report-priority.high { background: var(--red-500); }
+        .report-priority.medium { background: var(--yellow-500); }
+        .report-priority.low { background: var(--green-500); }
+
+        .report-content {
+            flex: 1;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .report-title {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .report-id {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            font-family: monospace;
+        }
+
+        .report-meta {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .report-meta span {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .report-description {
+            color: var(--gray-700);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .report-status {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .status-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .status-badge.pending {
+            background: var(--yellow-100);
+            color: var(--yellow-800);
+        }
+
+        .status-badge.investigating {
+            background: var(--blue-100);
+            color: var(--blue-800);
+        }
+
+        .status-badge.resolved {
+            background: var(--green-100);
+            color: var(--green-800);
+        }
+
+        .status-badge.rejected {
+            background: var(--red-100);
+            color: var(--red-800);
+        }
+
+        .report-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .action-btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-xs);
+        }
+
+        .action-btn:hover {
+            background: var(--gray-50);
+        }
+
+        .action-btn.primary {
+            background: var(--primary-600);
+            color: white;
+            border-color: var(--primary-600);
+        }
+
+        .action-btn.primary:hover {
+            background: var(--primary-700);
+        }
+
+        .action-btn.success {
+            background: var(--green-600);
+            color: white;
+            border-color: var(--green-600);
+        }
+
+        .action-btn.success:hover {
+            background: var(--green-700);
+        }
+
+        .action-btn.danger {
+            background: var(--red-600);
+            color: white;
+            border-color: var(--red-600);
+        }
+
+        .action-btn.danger:hover {
+            background: var(--red-700);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-title {
+            margin: 0;
+            color: var(--gray-800);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray-500);
+            padding: var(--spacing-sm);
+        }
+
+        .close-btn:hover {
+            color: var(--gray-700);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-lg);
+        }
+
+        .pagination button {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            background: white;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--gray-50);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination button.active {
+            background: var(--primary-600);
+            color: white;
+            border-color: var(--primary-600);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--gray-500);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-lg);
+            color: var(--gray-300);
+        }
+
+        @media (max-width: 768px) {
+            .manager-header {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .manager-actions {
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .report-item {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+            
+            .report-priority {
+                width: 100%;
+                height: 4px;
+            }
+            
+            .report-actions {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="reports-manager">
+        <!-- Header -->
+        <div class="manager-header">
+            <h1 class="manager-title">إدارة البلاغات</h1>
+            <div class="manager-actions">
+                <button class="btn btn-outline" onclick="goBack()">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة
+                </button>
+                <button class="btn btn-primary" onclick="exportReports()">
+                    <i class="fas fa-download"></i>
+                    تصدير البلاغات
+                </button>
+                <button class="btn btn-success" onclick="openReportTypesModal()">
+                    <i class="fas fa-cog"></i>
+                    إعدادات أنواع البلاغات
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-number" id="pendingCount">0</div>
+                <div class="stat-label">بلاغات معلقة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon resolved">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="stat-number" id="resolvedCount">0</div>
+                <div class="stat-label">بلاغات محلولة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon rejected">
+                    <i class="fas fa-times"></i>
+                </div>
+                <div class="stat-number" id="rejectedCount">0</div>
+                <div class="stat-label">بلاغات مرفوضة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="stat-number" id="totalCount">0</div>
+                <div class="stat-label">إجمالي البلاغات</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>الحالة</label>
+                    <select id="statusFilter" onchange="applyFilters()">
+                        <option value="">جميع الحالات</option>
+                        <option value="pending">معلق</option>
+                        <option value="investigating">قيد التحقيق</option>
+                        <option value="resolved">محلول</option>
+                        <option value="rejected">مرفوض</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>نوع البلاغ</label>
+                    <select id="typeFilter" onchange="applyFilters()">
+                        <option value="">جميع الأنواع</option>
+                        <option value="spam">محتوى غير مرغوب</option>
+                        <option value="inappropriate">محتوى غير مناسب</option>
+                        <option value="fraud">احتيال</option>
+                        <option value="copyright">انتهاك حقوق النشر</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>الأولوية</label>
+                    <select id="priorityFilter" onchange="applyFilters()">
+                        <option value="">جميع الأولويات</option>
+                        <option value="high">عالية</option>
+                        <option value="medium">متوسطة</option>
+                        <option value="low">منخفضة</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>من تاريخ</label>
+                    <input type="date" id="dateFromFilter" onchange="applyFilters()">
+                </div>
+                <div class="filter-group">
+                    <label>إلى تاريخ</label>
+                    <input type="date" id="dateToFilter" onchange="applyFilters()">
+                </div>
+                <div class="filter-group">
+                    <button class="btn btn-outline" onclick="clearFilters()">
+                        <i class="fas fa-times"></i>
+                        مسح الفلاتر
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Table -->
+        <div class="reports-table">
+            <div class="table-header">
+                <h3><i class="fas fa-list"></i> قائمة البلاغات</h3>
+                <div class="table-actions">
+                    <button class="btn btn-sm btn-outline" onclick="refreshReports()">
+                        <i class="fas fa-sync"></i>
+                        تحديث
+                    </button>
+                    <button class="btn btn-sm btn-primary" onclick="bulkAction()">
+                        <i class="fas fa-tasks"></i>
+                        إجراء جماعي
+                    </button>
+                </div>
+            </div>
+            <div class="reports-list" id="reportsList">
+                <!-- Reports will be loaded here -->
+            </div>
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Details Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">تفاصيل البلاغ</h3>
+                <button class="close-btn" onclick="closeModal('reportModal')">&times;</button>
+            </div>
+            <div id="reportDetails">
+                <!-- Report details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Modal -->
+    <div id="actionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="actionModalTitle">اتخاذ إجراء</h3>
+                <button class="close-btn" onclick="closeModal('actionModal')">&times;</button>
+            </div>
+            <form id="actionForm">
+                <div class="form-group">
+                    <label>الإجراء</label>
+                    <select id="actionType" required>
+                        <option value="">اختر الإجراء</option>
+                        <option value="investigate">بدء التحقيق</option>
+                        <option value="resolve">حل البلاغ</option>
+                        <option value="reject">رفض البلاغ</option>
+                        <option value="escalate">تصعيد البلاغ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات الإجراء</label>
+                    <textarea id="actionNotes" placeholder="أدخل ملاحظات حول الإجراء المتخذ..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('actionModal')">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">تنفيذ الإجراء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Report Types Modal -->
+    <div id="reportTypesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">إعدادات أنواع البلاغات</h3>
+                <button class="close-btn" onclick="closeModal('reportTypesModal')">&times;</button>
+            </div>
+            <div id="reportTypesContent">
+                <!-- Report types settings will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let reports = [];
+        let filteredReports = [];
+        let currentPage = 1;
+        let reportsPerPage = 10;
+        let currentReportId = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReports();
+            updateStatistics();
+            renderReports();
+        });
+
+        function loadReports() {
+            // Load reports from localStorage or create sample data
+            const savedReports = localStorage.getItem('reports');
+            if (savedReports) {
+                reports = JSON.parse(savedReports);
+            } else {
+                createSampleReports();
+            }
+            filteredReports = [...reports];
+        }
+
+        function createSampleReports() {
+            const sampleReports = [
+                {
+                    id: 'RPT-001',
+                    title: 'إعلان مشبوه للبيع',
+                    description: 'يحتوي الإعلان على معلومات مضللة وأسعار غير واقعية',
+                    type: 'fraud',
+                    priority: 'high',
+                    status: 'pending',
+                    reporterName: 'أحمد محمد',
+                    reporterEmail: 'ahmed@example.com',
+                    reportedContent: 'إعلان رقم #12345',
+                    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                    updatedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                    actions: []
+                },
+                {
+                    id: 'RPT-002',
+                    title: 'محتوى غير مناسب',
+                    description: 'يحتوي الإعلان على صور غير مناسبة',
+                    type: 'inappropriate',
+                    priority: 'medium',
+                    status: 'investigating',
+                    reporterName: 'فاطمة علي',
+                    reporterEmail: 'fatima@example.com',
+                    reportedContent: 'إعلان رقم #12346',
+                    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+                    updatedAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+                    actions: [
+                        {
+                            type: 'investigate',
+                            notes: 'تم بدء التحقيق في البلاغ',
+                            timestamp: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+                            adminName: 'مدير النظام'
+                        }
+                    ]
+                },
+                {
+                    id: 'RPT-003',
+                    title: 'رسائل غير مرغوب فيها',
+                    description: 'المستخدم يرسل رسائل غير مرغوب فيها للمستخدمين الآخرين',
+                    type: 'spam',
+                    priority: 'low',
+                    status: 'resolved',
+                    reporterName: 'محمد سالم',
+                    reporterEmail: 'mohammed@example.com',
+                    reportedContent: 'مستخدم: user123',
+                    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                    updatedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+                    actions: [
+                        {
+                            type: 'investigate',
+                            notes: 'تم بدء التحقيق',
+                            timestamp: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
+                            adminName: 'مدير النظام'
+                        },
+                        {
+                            type: 'resolve',
+                            notes: 'تم تحذير المستخدم وحل المشكلة',
+                            timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+                            adminName: 'مدير النظام'
+                        }
+                    ]
+                }
+            ];
+            
+            reports = sampleReports;
+            localStorage.setItem('reports', JSON.stringify(reports));
+        }
+
+        function updateStatistics() {
+            const stats = {
+                pending: reports.filter(r => r.status === 'pending').length,
+                investigating: reports.filter(r => r.status === 'investigating').length,
+                resolved: reports.filter(r => r.status === 'resolved').length,
+                rejected: reports.filter(r => r.status === 'rejected').length,
+                total: reports.length
+            };
+
+            document.getElementById('pendingCount').textContent = stats.pending;
+            document.getElementById('resolvedCount').textContent = stats.resolved;
+            document.getElementById('rejectedCount').textContent = stats.rejected;
+            document.getElementById('totalCount').textContent = stats.total;
+        }
+
+        function renderReports() {
+            const reportsList = document.getElementById('reportsList');
+            
+            if (filteredReports.length === 0) {
+                reportsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>لا توجد بلاغات</h3>
+                        <p>لم يتم العثور على بلاغات تطابق المعايير المحددة</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const startIndex = (currentPage - 1) * reportsPerPage;
+            const endIndex = startIndex + reportsPerPage;
+            const pageReports = filteredReports.slice(startIndex, endIndex);
+
+            reportsList.innerHTML = pageReports.map(report => `
+                <div class="report-item">
+                    <div class="report-priority ${report.priority}"></div>
+                    <div class="report-content">
+                        <div class="report-header">
+                            <h4 class="report-title">${report.title}</h4>
+                            <span class="report-id">${report.id}</span>
+                        </div>
+                        <div class="report-meta">
+                            <span><i class="fas fa-user"></i> ${report.reporterName}</span>
+                            <span><i class="fas fa-tag"></i> ${getTypeLabel(report.type)}</span>
+                            <span><i class="fas fa-calendar"></i> ${formatDate(report.createdAt)}</span>
+                        </div>
+                        <p class="report-description">${report.description}</p>
+                    </div>
+                    <div class="report-status">
+                        <span class="status-badge ${report.status}">${getStatusLabel(report.status)}</span>
+                        <span class="priority-badge ${report.priority}">${getPriorityLabel(report.priority)}</span>
+                    </div>
+                    <div class="report-actions">
+                        <button class="action-btn primary" onclick="viewReport('${report.id}')">
+                            <i class="fas fa-eye"></i>
+                            عرض
+                        </button>
+                        ${report.status === 'pending' ? `
+                            <button class="action-btn success" onclick="takeAction('${report.id}', 'investigate')">
+                                <i class="fas fa-search"></i>
+                                تحقيق
+                            </button>
+                        ` : ''}
+                        ${report.status === 'investigating' ? `
+                            <button class="action-btn success" onclick="takeAction('${report.id}', 'resolve')">
+                                <i class="fas fa-check"></i>
+                                حل
+                            </button>
+                            <button class="action-btn danger" onclick="takeAction('${report.id}', 'reject')">
+                                <i class="fas fa-times"></i>
+                                رفض
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredReports.length / reportsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+
+            let paginationHTML = `
+                <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentPage || i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    paginationHTML += `
+                        <button onclick="changePage(${i})" ${i === currentPage ? 'class="active"' : ''}>
+                            ${i}
+                        </button>
+                    `;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    paginationHTML += '<span>...</span>';
+                }
+            }
+
+            paginationHTML += `
+                <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+
+            pagination.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredReports.length / reportsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderReports();
+            }
+        }
+
+        function applyFilters() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            const priorityFilter = document.getElementById('priorityFilter').value;
+            const dateFromFilter = document.getElementById('dateFromFilter').value;
+            const dateToFilter = document.getElementById('dateToFilter').value;
+
+            filteredReports = reports.filter(report => {
+                if (statusFilter && report.status !== statusFilter) return false;
+                if (typeFilter && report.type !== typeFilter) return false;
+                if (priorityFilter && report.priority !== priorityFilter) return false;
+                
+                if (dateFromFilter) {
+                    const reportDate = new Date(report.createdAt);
+                    const fromDate = new Date(dateFromFilter);
+                    if (reportDate < fromDate) return false;
+                }
+                
+                if (dateToFilter) {
+                    const reportDate = new Date(report.createdAt);
+                    const toDate = new Date(dateToFilter);
+                    toDate.setHours(23, 59, 59, 999);
+                    if (reportDate > toDate) return false;
+                }
+                
+                return true;
+            });
+
+            currentPage = 1;
+            renderReports();
+        }
+
+        function clearFilters() {
+            document.getElementById('statusFilter').value = '';
+            document.getElementById('typeFilter').value = '';
+            document.getElementById('priorityFilter').value = '';
+            document.getElementById('dateFromFilter').value = '';
+            document.getElementById('dateToFilter').value = '';
+            
+            filteredReports = [...reports];
+            currentPage = 1;
+            renderReports();
+        }
+
+        function viewReport(reportId) {
+            const report = reports.find(r => r.id === reportId);
+            if (!report) return;
+
+            const reportDetails = document.getElementById('reportDetails');
+            reportDetails.innerHTML = `
+                <div class="form-group">
+                    <label>رقم البلاغ</label>
+                    <input type="text" value="${report.id}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>العنوان</label>
+                    <input type="text" value="${report.title}" readonly>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea readonly>${report.description}</textarea>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>نوع البلاغ</label>
+                        <input type="text" value="${getTypeLabel(report.type)}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>الأولوية</label>
+                        <input type="text" value="${getPriorityLabel(report.priority)}" readonly>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>الحالة</label>
+                        <input type="text" value="${getStatusLabel(report.status)}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الإنشاء</label>
+                        <input type="text" value="${formatDateTime(report.createdAt)}" readonly>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label>اسم المبلغ</label>
+                        <input type="text" value="${report.reporterName}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>بريد المبلغ</label>
+                        <input type="email" value="${report.reporterEmail}" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>المحتوى المبلغ عنه</label>
+                    <input type="text" value="${report.reportedContent}" readonly>
+                </div>
+                ${report.actions.length > 0 ? `
+                    <div class="form-group">
+                        <label>سجل الإجراءات</label>
+                        <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; max-height: 200px; overflow-y: auto;">
+                            ${report.actions.map(action => `
+                                <div style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e5e7eb;">
+                                    <div style="font-weight: 600; color: #374151; margin-bottom: 0.5rem;">
+                                        ${getActionLabel(action.type)} - ${action.adminName}
+                                    </div>
+                                    <div style="font-size: 0.9rem; color: #6b7280; margin-bottom: 0.5rem;">
+                                        ${formatDateTime(action.timestamp)}
+                                    </div>
+                                    <div style="color: #374151;">
+                                        ${action.notes}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('reportModal')">إغلاق</button>
+                    ${report.status !== 'resolved' && report.status !== 'rejected' ? `
+                        <button type="button" class="btn btn-primary" onclick="closeModal('reportModal'); takeAction('${report.id}')">
+                            اتخاذ إجراء
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+
+            openModal('reportModal');
+        }
+
+        function takeAction(reportId, actionType = null) {
+            currentReportId = reportId;
+            const report = reports.find(r => r.id === reportId);
+            
+            if (actionType) {
+                document.getElementById('actionType').value = actionType;
+            }
+            
+            document.getElementById('actionModalTitle').textContent = `اتخاذ إجراء - ${report.title}`;
+            openModal('actionModal');
+        }
+
+        document.getElementById('actionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const actionType = document.getElementById('actionType').value;
+            const actionNotes = document.getElementById('actionNotes').value;
+            
+            if (!actionType || !actionNotes) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            const report = reports.find(r => r.id === currentReportId);
+            if (!report) return;
+
+            // Add action to report
+            const action = {
+                type: actionType,
+                notes: actionNotes,
+                timestamp: new Date().toISOString(),
+                adminName: 'مدير النظام' // In real app, get from current user
+            };
+
+            report.actions.push(action);
+            report.updatedAt = new Date().toISOString();
+
+            // Update status based on action
+            switch (actionType) {
+                case 'investigate':
+                    report.status = 'investigating';
+                    break;
+                case 'resolve':
+                    report.status = 'resolved';
+                    break;
+                case 'reject':
+                    report.status = 'rejected';
+                    break;
+                case 'escalate':
+                    report.priority = 'high';
+                    break;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('reports', JSON.stringify(reports));
+            
+            // Update UI
+            updateStatistics();
+            applyFilters();
+            
+            // Close modal and reset form
+            closeModal('actionModal');
+            document.getElementById('actionForm').reset();
+            
+            alert('تم تنفيذ الإجراء بنجاح!');
+        });
+
+        function refreshReports() {
+            loadReports();
+            updateStatistics();
+            applyFilters();
+            alert('تم تحديث البلاغات بنجاح!');
+        }
+
+        function exportReports() {
+            const dataStr = JSON.stringify(filteredReports, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `reports_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function bulkAction() {
+            alert('ميزة الإجراء الجماعي قيد التطوير');
+        }
+
+        function openReportTypesModal() {
+            const reportTypesContent = document.getElementById('reportTypesContent');
+            reportTypesContent.innerHTML = `
+                <div class="form-group">
+                    <label>أنواع البلاغات المتاحة</label>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                            <span>محتوى غير مرغوب (سبام)</span>
+                            <button class="btn btn-sm btn-outline">تعديل</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                            <span>محتوى غير مناسب</span>
+                            <button class="btn btn-sm btn-outline">تعديل</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                            <span>احتيال</span>
+                            <button class="btn btn-sm btn-outline">تعديل</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                            <span>انتهاك حقوق النشر</span>
+                            <button class="btn btn-sm btn-outline">تعديل</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 8px;">
+                            <span>أخرى</span>
+                            <button class="btn btn-sm btn-outline">تعديل</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('reportTypesModal')">إغلاق</button>
+                    <button type="button" class="btn btn-success">إضافة نوع جديد</button>
+                </div>
+            `;
+            openModal('reportTypesModal');
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Utility functions
+        function getTypeLabel(type) {
+            const labels = {
+                'spam': 'محتوى غير مرغوب',
+                'inappropriate': 'محتوى غير مناسب',
+                'fraud': 'احتيال',
+                'copyright': 'انتهاك حقوق النشر',
+                'other': 'أخرى'
+            };
+            return labels[type] || type;
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'pending': 'معلق',
+                'investigating': 'قيد التحقيق',
+                'resolved': 'محلول',
+                'rejected': 'مرفوض'
+            };
+            return labels[status] || status;
+        }
+
+        function getPriorityLabel(priority) {
+            const labels = {
+                'high': 'عالية',
+                'medium': 'متوسطة',
+                'low': 'منخفضة'
+            };
+            return labels[priority] || priority;
+        }
+
+        function getActionLabel(action) {
+            const labels = {
+                'investigate': 'بدء التحقيق',
+                'resolve': 'حل البلاغ',
+                'reject': 'رفض البلاغ',
+                'escalate': 'تصعيد البلاغ'
+            };
+            return labels[action] || action;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA');
+        }
+
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('ar-SA');
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

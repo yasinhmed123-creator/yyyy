@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قطع الإنترنت المستعملة - NH للإعلانات المبوبة</title>
+    <meta name="description" content="اكتشف أفضل العروض على قطع الإنترنت المستعملة - راوترات، مودمات، كابلات، وأجهزة شبكات بأسعار مناسبة">
+    <meta name="keywords" content="قطع إنترنت مستعملة, راوتر مستعمل, مودم مستعمل, أجهزة شبكات, كابلات إنترنت">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+    <link rel="stylesheet" href="css/enhanced-mobile.css">
+    
+    <!-- AI Features CSS -->
+    <link rel="stylesheet" href="css/ai-styles.css">
+    
+    <!-- Maps Integration CSS -->
+    <link rel="stylesheet" href="css/maps-styles.css">
+    
+    <link rel="stylesheet" href="css/advanced-styles.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="قطع الإنترنت المستعملة - NH للإعلانات المبوبة">
+    <meta property="og:description" content="اكتشف أفضل العروض على قطع الإنترنت المستعملة بأسعار مناسبة">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nh-ads.com/used-internet-parts">
+    <meta property="og:image" content="https://nh-ads.com/images/og-internet-parts.jpg">
+    
+    <style>
+        .internet-parts-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .internet-parts-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .category-filters {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: -2rem auto 3rem;
+            max-width: 1200px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .filter-tab {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--primary-200);
+            border-radius: 25px;
+            background: white;
+            color: var(--primary-600);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-tab:hover {
+            background: var(--primary-50);
+            transform: translateY(-2px);
+        }
+
+        .filter-tab.active {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-500);
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .part-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .part-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .part-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--gradient-primary);
+        }
+
+        .part-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--success-500);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .part-content {
+            padding: 1.5rem;
+        }
+
+        .part-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--neutral-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .part-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .spec-tag {
+            background: var(--primary-50);
+            color: var(--primary-600);
+            padding: 0.25rem 0.5rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .part-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .price-current {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--success-600);
+        }
+
+        .price-original {
+            font-size: 1rem;
+            color: var(--neutral-500);
+            text-decoration: line-through;
+        }
+
+        .condition-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+
+        .condition-excellent { color: var(--success-600); }
+        .condition-good { color: var(--warning-600); }
+        .condition-fair { color: var(--error-600); }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--neutral-200);
+            margin-top: 1rem;
+        }
+
+        .seller-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+        }
+
+        .seller-details h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            color: var(--warning-600);
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .featured-section {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 3rem 0;
+            margin: 4rem 0;
+            border-radius: 20px;
+        }
+
+        .tips-section {
+            background: var(--neutral-50);
+            padding: 3rem 0;
+            margin: 4rem 0;
+            border-radius: 20px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .internet-parts-hero {
+                padding: 2rem 0;
+            }
+
+            .category-filters {
+                margin: -1rem 1rem 2rem;
+                padding: 1.5rem;
+            }
+
+            .filter-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            .filter-tab {
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+
+            .parts-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .part-card {
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>NH</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="#categories">الفئات</a>
+                    <a href="used-internet-parts.html" class="active">قطع الإنترنت</a>
+                    <a href="#about">حولنا</a>
+                    <a href="#contact">اتصل بنا</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="search-btn" onclick="toggleSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </button>
+                    <button class="profile-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="internet-parts-hero">
+        <div class="hero-content">
+            <div class="container">
+                <h1>قطع الإنترنت المستعملة</h1>
+                <p>اكتشف أفضل العروض على أجهزة الشبكات والإنترنت المستعملة بأسعار لا تُقاوم</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">قطعة متاحة</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">رضا العملاء</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">دعم فني</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="container">
+        <div class="category-filters">
+            <h2>تصفح حسب الفئة</h2>
+            <div class="filter-tabs">
+                <div class="filter-tab active" data-category="all">
+                    <i class="fas fa-th-large"></i>
+                    جميع القطع
+                </div>
+                <div class="filter-tab" data-category="routers">
+                    <i class="fas fa-wifi"></i>
+                    راوترات
+                </div>
+                <div class="filter-tab" data-category="modems">
+                    <i class="fas fa-broadcast-tower"></i>
+                    مودمات
+                </div>
+                <div class="filter-tab" data-category="switches">
+                    <i class="fas fa-network-wired"></i>
+                    سويتشات
+                </div>
+                <div class="filter-tab" data-category="cables">
+                    <i class="fas fa-plug"></i>
+                    كابلات
+                </div>
+                <div class="filter-tab" data-category="accessories">
+                    <i class="fas fa-tools"></i>
+                    إكسسوارات
+                </div>
+            </div>
+            
+            <div class="search-filters">
+                <input type="text" placeholder="ابحث عن قطعة معينة..." class="search-input">
+                <select class="price-filter">
+                    <option value="">جميع الأسعار</option>
+                    <option value="0-50">أقل من 50 ريال</option>
+                    <option value="50-100">50 - 100 ريال</option>
+                    <option value="100-200">100 - 200 ريال</option>
+                    <option value="200+">أكثر من 200 ريال</option>
+                </select>
+                <select class="condition-filter">
+                    <option value="">جميع الحالات</option>
+                    <option value="excellent">ممتازة</option>
+                    <option value="good">جيدة</option>
+                    <option value="fair">مقبولة</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parts Grid -->
+    <main class="main-content">
+        <div class="container">
+            <div class="parts-grid" id="partsGrid">
+                <!-- Router Cards -->
+                <div class="part-card" data-category="routers">
+                    <div class="part-badge">مضمون</div>
+                    <img src="https://via.placeholder.com/300x200/3b82f6/ffffff?text=TP-Link+Router" alt="راوتر TP-Link" class="part-image">
+                    <div class="part-content">
+                        <h3 class="part-title">راوتر TP-Link AC1200 مستعمل</h3>
+                        <div class="condition-indicator condition-excellent">
+                            <i class="fas fa-star"></i>
+                            <span>حالة ممتازة</span>
+                        </div>
+                        <div class="part-specs">
+                            <span class="spec-tag">WiFi 5</span>
+                            <span class="spec-tag">1200 Mbps</span>
+                            <span class="spec-tag">4 منافذ</span>
+                        </div>
+                        <div class="part-price">
+                            <span class="price-current">120 ريال</span>
+                            <span class="price-original">180 ريال</span>
+                        </div>
+                        <div class="seller-info">
+                            <div class="seller-avatar"></div>
+                            <div class="seller-details">
+                                <h4>أحمد التقني</h4>
+                                <div class="seller-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.8 (45 تقييم)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                اشتري الآن
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modem Card -->
+                <div class="part-card" data-category="modems">
+                    <div class="part-badge">سريع البيع</div>
+                    <img src="https://via.placeholder.com/300x200/10b981/ffffff?text=ADSL+Modem" alt="مودم ADSL" class="part-image">
+                    <div class="part-content">
+                        <h3 class="part-title">مودم ADSL عالي السرعة</h3>
+                        <div class="condition-indicator condition-good">
+                            <i class="fas fa-star"></i>
+                            <span>حالة جيدة</span>
+                        </div>
+                        <div class="part-specs">
+                            <span class="spec-tag">ADSL2+</span>
+                            <span class="spec-tag">24 Mbps</span>
+                            <span class="spec-tag">مدمج WiFi</span>
+                        </div>
+                        <div class="part-price">
+                            <span class="price-current">80 ريال</span>
+                            <span class="price-original">130 ريال</span>
+                        </div>
+                        <div class="seller-info">
+                            <div class="seller-avatar"></div>
+                            <div class="seller-details">
+                                <h4>محل الشبكات</h4>
+                                <div class="seller-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.6 (32 تقييم)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                اشتري الآن
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Switch Card -->
+                <div class="part-card" data-category="switches">
+                    <img src="https://via.placeholder.com/300x200/8b5cf6/ffffff?text=Network+Switch" alt="سويتش شبكة" class="part-image">
+                    <div class="part-content">
+                        <h3 class="part-title">سويتش 8 منافذ جيجابت</h3>
+                        <div class="condition-indicator condition-excellent">
+                            <i class="fas fa-star"></i>
+                            <span>حالة ممتازة</span>
+                        </div>
+                        <div class="part-specs">
+                            <span class="spec-tag">8 منافذ</span>
+                            <span class="spec-tag">Gigabit</span>
+                            <span class="spec-tag">معدني</span>
+                        </div>
+                        <div class="part-price">
+                            <span class="price-current">95 ريال</span>
+                            <span class="price-original">150 ريال</span>
+                        </div>
+                        <div class="seller-info">
+                            <div class="seller-avatar"></div>
+                            <div class="seller-details">
+                                <h4>تقنية المستقبل</h4>
+                                <div class="seller-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9 (67 تقييم)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                اشتري الآن
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cable Card -->
+                <div class="part-card" data-category="cables">
+                    <img src="https://via.placeholder.com/300x200/f59e0b/ffffff?text=Ethernet+Cable" alt="كابل إيثرنت" class="part-image">
+                    <div class="part-content">
+                        <h3 class="part-title">كابل إيثرنت Cat6 - 10 متر</h3>
+                        <div class="condition-indicator condition-excellent">
+                            <i class="fas fa-star"></i>
+                            <span>جديد</span>
+                        </div>
+                        <div class="part-specs">
+                            <span class="spec-tag">Cat6</span>
+                            <span class="spec-tag">10 متر</span>
+                            <span class="spec-tag">مقاوم</span>
+                        </div>
+                        <div class="part-price">
+                            <span class="price-current">25 ريال</span>
+                            <span class="price-original">40 ريال</span>
+                        </div>
+                        <div class="seller-info">
+                            <div class="seller-avatar"></div>
+                            <div class="seller-details">
+                                <h4>كابلات الخليج</h4>
+                                <div class="seller-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.7 (28 تقييم)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                اشتري الآن
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessories Card -->
+                <div class="part-card" data-category="accessories">
+                    <img src="https://via.placeholder.com/300x200/ef4444/ffffff?text=WiFi+Extender" alt="مقوي واي فاي" class="part-image">
+                    <div class="part-content">
+                        <h3 class="part-title">مقوي إشارة WiFi مستعمل</h3>
+                        <div class="condition-indicator condition-good">
+                            <i class="fas fa-star"></i>
+                            <span>حالة جيدة</span>
+                        </div>
+                        <div class="part-specs">
+                            <span class="spec-tag">300 Mbps</span>
+                            <span class="spec-tag">مدمج</span>
+                            <span class="spec-tag">سهل التركيب</span>
+                        </div>
+                        <div class="part-price">
+                            <span class="price-current">60 ريال</span>
+                            <span class="price-original">90 ريال</span>
+                        </div>
+                        <div class="seller-info">
+                            <div class="seller-avatar"></div>
+                            <div class="seller-details">
+                                <h4>سالم الشبكات</h4>
+                                <div class="seller-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.5 (19 تقييم)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                اشتري الآن
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More Router Card -->
+                <div class="part-card" data-category="routers">
+                    <div class="part-badge">عرض خاص</div>
+                    <img src="https://via.placeholder.com/300x200/06b6d4/ffffff?text=Gaming+Router" alt="راوتر ألعاب" class="part-image">
+                    <div class="part-content">
+                        <h3 class="part-title">راوتر ألعاب عالي الأداء</h3>
+                        <div class="condition-indicator condition-excellent">
+                            <i class="fas fa-star"></i>
+                            <span>حالة ممتازة</span>
+                        </div>
+                        <div class="part-specs">
+                            <span class="spec-tag">WiFi 6</span>
+                            <span class="spec-tag">3000 Mbps</span>
+                            <span class="spec-tag">Gaming</span>
+                        </div>
+                        <div class="part-price">
+                            <span class="price-current">350 ريال</span>
+                            <span class="price-original">500 ريال</span>
+                        </div>
+                        <div class="seller-info">
+                            <div class="seller-avatar"></div>
+                            <div class="seller-details">
+                                <h4>عالم الألعاب</h4>
+                                <div class="seller-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9 (89 تقييم)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                اشتري الآن
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="action-btn btn-secondary">
+                                <i class="fas fa-share"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center" style="margin-top: 3rem;">
+                <button class="btn btn-primary" onclick="loadMoreParts()">
+                    <i class="fas fa-plus"></i>
+                    عرض المزيد
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Featured Section -->
+    <section class="featured-section">
+        <div class="container text-center">
+            <h2>عروض مميزة على قطع الإنترنت</h2>
+            <p>اكتشف أحدث العروض والخصومات على أجهزة الشبكات المستعملة</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">30%</span>
+                    <span class="stat-label">خصم إضافي</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">7 أيام</span>
+                    <span class="stat-label">ضمان الاستبدال</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">مجاني</span>
+                    <span class="stat-label">التوصيل</span>
+                </div>
+            </div>
+            <button class="btn btn-light" style="margin-top: 2rem;">
+                <i class="fas fa-tags"></i>
+                تصفح العروض
+            </button>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>نصائح لشراء قطع الإنترنت المستعملة</h2>
+                <p>دليلك الشامل لاختيار أفضل قطع الشبكات المستعملة</p>
+            </div>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>فحص الجهاز</h3>
+                    <p>تأكد من فحص الجهاز جيداً قبل الشراء والتأكد من عمل جميع المنافذ</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>الضمان</h3>
+                    <p>اختر البائعين الذين يقدمون ضمان على القطع المستعملة</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>التقييمات</h3>
+                    <p>اقرأ تقييمات المشترين السابقين قبل اتخاذ قرار الشراء</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>التجربة</h3>
+                    <p>اطلب تجربة الجهاز قبل الشراء للتأكد من أدائه</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>NH</span>
+                    </div>
+                    <p>منصة الإعلانات المبوبة الرائدة في المملكة العربية السعودية</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="#categories">الفئات</a></li>
+                        <li><a href="used-internet-parts.html">قطع الإنترنت</a></li>
+                        <li><a href="#about">حولنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#">نشر إعلان</a></li>
+                        <li><a href="#">الباقات المميزة</a></li>
+                        <li><a href="#">الدعم الفني</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> +966 50 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@nh-ads.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 NH للإعلانات المبوبة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/mobile-features.js"></script>
+    
+    <!-- Performance Optimizer -->
+    <script src="js/performance-optimizer.js"></script>
+    
+    <!-- SEO Optimizer -->
+    <script src="js/seo-optimizer.js"></script>
+    
+    <!-- Currency System -->
+    <script src="js/currency-system.js"></script>
+    
+    <!-- Enhanced Mobile Features -->
+    <script src="js/enhanced-mobile.js"></script>
+    
+    <!-- AI Features -->
+    <script src="js/ai-features.js"></script>
+    
+    <!-- Maps Integration -->
+    <script src="js/maps-integration.js"></script>
+    
+    <!-- Advanced Features -->
+    <script src="js/advanced-features.js"></script>
+    
+    <script>
+        // Internet Parts Page Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFilters();
+            initializeSearch();
+            initializePriceFilter();
+            initializeConditionFilter();
+        });
+
+        function initializeFilters() {
+            const filterTabs = document.querySelectorAll('.filter-tab');
+            const partCards = document.querySelectorAll('.part-card');
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+
+                    const category = this.dataset.category;
+                    
+                    // Filter cards
+                    partCards.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                            card.classList.add('mobile-fade-in');
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        function initializeSearch() {
+            const searchInput = document.querySelector('.search-input');
+            const partCards = document.querySelectorAll('.part-card');
+
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                partCards.forEach(card => {
+                    const title = card.querySelector('.part-title').textContent.toLowerCase();
+                    const specs = Array.from(card.querySelectorAll('.spec-tag'))
+                        .map(tag => tag.textContent.toLowerCase()).join(' ');
+                    
+                    if (title.includes(searchTerm) || specs.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function initializePriceFilter() {
+            const priceFilter = document.querySelector('.price-filter');
+            const partCards = document.querySelectorAll('.part-card');
+
+            priceFilter.addEventListener('change', function() {
+                const priceRange = this.value;
+                
+                partCards.forEach(card => {
+                    const priceText = card.querySelector('.price-current').textContent;
+                    const price = parseInt(priceText.replace(/[^\d]/g, ''));
+                    
+                    let showCard = true;
+                    
+                    if (priceRange === '0-50' && price > 50) showCard = false;
+                    if (priceRange === '50-100' && (price < 50 || price > 100)) showCard = false;
+                    if (priceRange === '100-200' && (price < 100 || price > 200)) showCard = false;
+                    if (priceRange === '200+' && price < 200) showCard = false;
+                    
+                    card.style.display = showCard ? 'block' : 'none';
+                });
+            });
+        }
+
+        function initializeConditionFilter() {
+            const conditionFilter = document.querySelector('.condition-filter');
+            const partCards = document.querySelectorAll('.part-card');
+
+            conditionFilter.addEventListener('change', function() {
+                const condition = this.value;
+                
+                partCards.forEach(card => {
+                    const conditionElement = card.querySelector('.condition-indicator');
+                    const cardCondition = conditionElement.classList.contains('condition-excellent') ? 'excellent' :
+                                        conditionElement.classList.contains('condition-good') ? 'good' : 'fair';
+                    
+                    if (condition === '' || cardCondition === condition) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function loadMoreParts() {
+            // Simulate loading more parts
+            const partsGrid = document.getElementById('partsGrid');
+            const loadingIndicator = document.createElement('div');
+            loadingIndicator.className = 'text-center';
+            loadingIndicator.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحميل...';
+            
+            partsGrid.appendChild(loadingIndicator);
+            
+            setTimeout(() => {
+                loadingIndicator.remove();
+                // Add more parts here
+                showNotification('تم تحميل المزيد من القطع!', 'success');
+            }, 1500);
+        }
+
+        // Add to cart functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.btn-primary')) {
+                const card = e.target.closest('.part-card');
+                const title = card.querySelector('.part-title').textContent;
+                const price = card.querySelector('.price-current').textContent;
+                
+                showNotification(`تم إضافة "${title}" إلى السلة بسعر ${price}`, 'success');
+                
+                // Haptic feedback
+                if (navigator.vibrate) {
+                    navigator.vibrate([50, 25, 50]);
+                }
+            }
+        });
+
+        // Wishlist functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.btn-secondary') && e.target.closest('.btn-secondary').querySelector('.fa-heart')) {
+                const heartIcon = e.target.closest('.btn-secondary').querySelector('.fa-heart');
+                heartIcon.classList.toggle('fas');
+                heartIcon.classList.toggle('far');
+                
+                const isAdded = heartIcon.classList.contains('fas');
+                showNotification(isAdded ? 'تم إضافة القطعة للمفضلة' : 'تم إزالة القطعة من المفضلة', 'info');
+            }
+        });
+
+        // Share functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.btn-secondary') && e.target.closest('.btn-secondary').querySelector('.fa-share')) {
+                const card = e.target.closest('.part-card');
+                const title = card.querySelector('.part-title').textContent;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: title,
+                        text: 'شاهد هذه القطعة المميزة',
+                        url: window.location.href
+                    });
+                } else {
+                    // Fallback for browsers that don't support Web Share API
+                    navigator.clipboard.writeText(window.location.href);
+                    showNotification('تم نسخ الرابط', 'success');
+                }
+            }
+        });
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

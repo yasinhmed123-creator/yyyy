@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البحث - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="ابحث عن أي شيء..." class="search-input" id="searchInput">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-btn">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="المستخدم" class="user-avatar">
+                        </button>
+                        <div class="user-dropdown">
+                            <ul>
+                                <li><a href="profile.html">الملف الشخصي</a></li>
+                                <li><a href="favorites.html">المفضلة</a></li>
+                                <li><a href="chat.html">الرسائل</a></li>
+                                <li><a href="post-ad.html">إضافة إعلان</a></li>
+                                <li class="divider"></li>
+                                <li><a href="login.html">تسجيل الدخول</a></li>
+                                <li><a href="register.html">إنشاء حساب</a></li>
+                                <li><a href="#" onclick="logout()">تسجيل الخروج</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-item">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="search.html" class="mobile-menu-item">
+                <i class="fas fa-search"></i>
+                <span>البحث</span>
+            </a>
+            <a href="favorites.html" class="mobile-menu-item">
+                <i class="fas fa-heart"></i>
+                <span>المفضلة</span>
+            </a>
+            <a href="messages.html" class="mobile-menu-item">
+                <i class="fas fa-envelope"></i>
+                <span>الرسائل</span>
+            </a>
+            <a href="profile.html" class="mobile-menu-item">
+                <i class="fas fa-user"></i>
+                <span>الملف الشخصي</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Search Section -->
+        <section class="search-section" style="padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <!-- Advanced Search Form -->
+                <div class="search-form-container" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-2xl); box-shadow: var(--shadow-lg); margin-bottom: var(--spacing-2xl);">
+                    <h2 style="text-align: center; margin-bottom: var(--spacing-xl); color: var(--gray-800);">البحث المتقدم</h2>
+                    
+                    <form class="advanced-search-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                        <div class="form-group">
+                            <label class="form-label">الكلمات المفتاحية</label>
+                            <input type="text" class="form-input" placeholder="ابحث عن...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الفئة</label>
+                            <select id="categorySelect" class="form-select">
+                                <option value="">جميع الفئات</option>
+                                <option value="phones">هواتف</option>
+                                <option value="cars">سيارات</option>
+                                <option value="real-estate">عقارات</option>
+                                <option value="furniture">أثاث</option>
+                                <option value="electronics">إلكترونيات</option>
+                                <option value="clothing">ملابس</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">المدينة</label>
+                            <select class="form-input">
+                                <option value="">جميع المدن</option>
+                                <option value="damascus">دمشق</option>
+                                <option value="aleppo">حلب</option>
+                                <option value="homs">حمص</option>
+                                <option value="hama">حماة</option>
+                                <option value="lattakia">اللاذقية</option>
+                                <option value="tartous">طرطوس</option>
+                                <option value="deir-ez-zor">دير الزور</option>
+                                <option value="raqqa">الرقة</option>
+                                <option value="idlib">إدلب</option>
+                                <option value="daraa">درعا</option>
+                                <option value="as-suwayda">السويداء</option>
+                                <option value="quneitra">القنيطرة</option>
+                                <option value="hasaka">الحسكة</option>
+                                <option value="rif-damascus">ريف دمشق</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">نطاق السعر</label>
+                            <div style="display: flex; gap: var(--spacing-sm);">
+                                <input type="number" class="form-input" placeholder="من" style="flex: 1;">
+                                <input type="number" class="form-input" placeholder="إلى" style="flex: 1;">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="display: flex; align-items: end;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-search"></i>
+                                بحث
+                            </button>
+                        </div>
+                        
+                        <div class="form-group" style="display: flex; align-items: end;">
+                            <button type="reset" class="btn btn-outline" style="width: 100%;">
+                                <i class="fas fa-undo"></i>
+                                إعادة تعيين
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Search Results Header -->
+                <div class="search-results-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xl); flex-wrap: wrap; gap: var(--spacing-md);">
+                    <div class="results-info">
+                        <h3 style="margin: 0; color: var(--gray-800);">نتائج البحث</h3>
+                        <p style="margin: 0; color: var(--gray-600); font-size: 0.875rem;">تم العثور على 1,234 إعلان</p>
+                    </div>
+                    
+                    <div class="search-controls" style="display: flex; gap: var(--spacing-md); align-items: center;">
+                        <div class="sort-control">
+                            <label style="font-size: 0.875rem; color: var(--gray-600); margin-left: var(--spacing-sm);">ترتيب حسب:</label>
+                            <select class="form-select" style="min-width: 150px;">
+                                <option value="newest">الأحدث</option>
+                                <option value="oldest">الأقدم</option>
+                                <option value="price-low">السعر: من الأقل للأعلى</option>
+                                <option value="price-high">السعر: من الأعلى للأقل</option>
+                                <option value="popular">الأكثر مشاهدة</option>
+                            </select>
+                        </div>
+                        
+                        <div class="view-toggle" style="display: flex; border: 1px solid var(--gray-300); border-radius: var(--radius-md); overflow: hidden;">
+                            <button class="view-btn active" data-view="grid" style="padding: var(--spacing-sm); border: none; background: var(--primary-500); color: white; cursor: pointer;">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list" style="padding: var(--spacing-sm); border: none; background: white; color: var(--gray-600); cursor: pointer;">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div class="search-results">
+                    <div class="ads-grid" id="searchResults">
+                        <!-- Ad Card 1 -->
+                        <div class="ad-card" data-category="phones">
+                            <div class="ad-image">
+                                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=400&h=300&fit=crop" alt="iPhone 14 Pro">
+                                <button class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="ad-content">
+                                <h4 class="ad-title">iPhone 14 Pro - حالة ممتازة</h4>
+                                <div class="ad-price">4,500 ريال</div>
+                                <div class="ad-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>دمشق</span>
+                                </div>
+                                <div class="ad-meta">
+                                    <span class="ad-time">منذ ساعتين</span>
+                                    <span class="ad-views">
+                                        <i class="fas fa-eye"></i>
+                                        245
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ad Card 2 -->
+                        <div class="ad-card" data-category="cars">
+                            <div class="ad-image">
+                                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="تويوتا كامري">
+                                <button class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="ad-content">
+                                <h4 class="ad-title">تويوتا كامري 2020 - فل أوبشن</h4>
+                                <div class="ad-price">85,000 ريال</div>
+                                <div class="ad-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>حلب</span>
+                                </div>
+                                <div class="ad-meta">
+                                    <span class="ad-time">منذ 4 ساعات</span>
+                                    <span class="ad-views">
+                                        <i class="fas fa-eye"></i>
+                                        189
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ad Card 3 -->
+                        <div class="ad-card" data-category="real-estate">
+                            <div class="ad-image">
+                                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=300&fit=crop" alt="شقة للإيجار">
+                                <button class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="ad-content">
+                                <h4 class="ad-title">شقة 3 غرف للإيجار - حي الملز</h4>
+                                <div class="ad-price">2,800 ريال/شهرياً</div>
+                                <div class="ad-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>دمشق</span>
+                                </div>
+                                <div class="ad-meta">
+                                    <span class="ad-time">منذ يوم</span>
+                                    <span class="ad-views">
+                                        <i class="fas fa-eye"></i>
+                                        156
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ad Card 4 -->
+                        <div class="ad-card" data-category="furniture">
+                            <div class="ad-image">
+                                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop" alt="أريكة">
+                                <button class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="ad-content">
+                                <h4 class="ad-title">أريكة جلد طبيعي - حالة جيدة جداً</h4>
+                                <div class="ad-price">1,200 ريال</div>
+                                <div class="ad-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>حمص</span>
+                                </div>
+                                <div class="ad-meta">
+                                    <span class="ad-time">منذ يومين</span>
+                                    <span class="ad-views">
+                                        <i class="fas fa-eye"></i>
+                                        98
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ad Card 5 -->
+                        <div class="ad-card" data-category="clothing">
+                            <div class="ad-image">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="حذاء رياضي">
+                                <button class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="ad-content">
+                                <h4 class="ad-title">حذاء رياضي Nike Air Max</h4>
+                                <div class="ad-price">450 ريال</div>
+                                <div class="ad-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>دمشق</span>
+                                </div>
+                                <div class="ad-meta">
+                                    <span class="ad-time">منذ 30 دقيقة</span>
+                                    <span class="ad-views">
+                                        <i class="fas fa-eye"></i>
+                                        12
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ad Card 6 -->
+                        <div class="ad-card" data-category="electronics">
+                            <div class="ad-image">
+                                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop" alt="لابتوب">
+                                <button class="favorite-btn">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="ad-content">
+                                <h4 class="ad-title">لابتوب MacBook Pro 13 inch</h4>
+                                <div class="ad-price">3,800 ريال</div>
+                                <div class="ad-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>حلب</span>
+                                </div>
+                                <div class="ad-meta">
+                                    <span class="ad-time">منذ ساعة</span>
+                                    <span class="ad-views">
+                                        <i class="fas fa-eye"></i>
+                                        34
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <a href="#" class="pagination-item disabled">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="#" class="pagination-item active">1</a>
+                        <a href="#" class="pagination-item">2</a>
+                        <a href="#" class="pagination-item">3</a>
+                        <span class="pagination-item">...</span>
+                        <a href="#" class="pagination-item">15</a>
+                        <a href="#" class="pagination-item">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="search.html" class="nav-item active">
+            <i class="fas fa-search"></i>
+            <span>البحث</span>
+        </a>
+        <a href="post-ad.html" class="nav-item add-btn">
+            <i class="fas fa-plus"></i>
+            <span>إضافة</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+            <span class="nav-badge">2</span>
+        </a>
+        <a href="messages.html" class="nav-item">
+            <i class="fas fa-envelope"></i>
+            <span>الرسائل</span>
+            <span class="nav-badge">5</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الفئات</h5>
+                    <ul>
+                        <li><a href="#">هواتف</a></li>
+                        <li><a href="#">سيارات</a></li>
+                        <li><a href="#">عقارات</a></li>
+                        <li><a href="#">أثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/currency-system.js"></script>
+    <script>
+        // Initialize currency system
+        document.addEventListener('DOMContentLoaded', function() {
+            const currencySystem = new CurrencySystem();
+            currencySystem.init();
+            
+            // Update price displays with currency system
+            const priceElements = document.querySelectorAll('.ad-price');
+            priceElements.forEach(element => {
+                const priceText = element.textContent;
+                const price = parseFloat(priceText.replace(/[^\d.]/g, ''));
+                if (!isNaN(price)) {
+                    element.innerHTML = currencySystem.formatPrice(price, 'SYP');
+                }
+            });
+        });
+    </script>
+    <script>
+        // Search page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // View toggle functionality
+            const viewButtons = document.querySelectorAll('.view-btn');
+            const searchResults = document.getElementById('searchResults');
+            
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    viewButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.style.background = 'white';
+                        btn.style.color = 'var(--gray-600)';
+                    });
+                    
+                    this.classList.add('active');
+                    this.style.background = 'var(--primary-500)';
+                    this.style.color = 'white';
+                    
+                    const view = this.getAttribute('data-view');
+                    if (view === 'list') {
+                        searchResults.style.gridTemplateColumns = '1fr';
+                        searchResults.style.gap = 'var(--spacing-md)';
+                    } else {
+                        searchResults.style.gridTemplateColumns = 'repeat(auto-fill, minmax(280px, 1fr))';
+                        searchResults.style.gap = 'var(--spacing-lg)';
+                    }
+                });
+            });
+        });
+
+        // Check for category parameter in URL and set the select value
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            
+            if (category) {
+                const categorySelect = document.getElementById('categorySelect');
+                if (categorySelect) {
+                    categorySelect.value = category;
+                    
+                    // Filter ads based on selected category
+                    filterAdsByCategory(category);
+                    
+                    // Show notification about the selected category
+                    const categoryNames = {
+                        'phones': 'هواتف',
+                        'cars': 'سيارات',
+                        'real-estate': 'عقارات',
+                        'furniture': 'أثاث',
+                        'electronics': 'إلكترونيات',
+                        'clothing': 'ملابس'
+                    };
+                    
+                    if (categoryNames[category]) {
+                        // Update results info
+                        updateResultsInfo(category, categoryNames[category]);
+                    }
+                }
+            }
+            
+            // Add event listener to category select for manual filtering
+            const categorySelect = document.getElementById('categorySelect');
+            if (categorySelect) {
+                categorySelect.addEventListener('change', function() {
+                    const selectedCategory = this.value;
+                    if (selectedCategory) {
+                        filterAdsByCategory(selectedCategory);
+                        const categoryNames = {
+                            'phones': 'هواتف',
+                            'cars': 'سيارات',
+                            'real-estate': 'عقارات',
+                            'furniture': 'أثاث',
+                            'electronics': 'إلكترونيات',
+                            'clothing': 'ملابس'
+                        };
+                        updateResultsInfo(selectedCategory, categoryNames[selectedCategory]);
+                    } else {
+                        // Show all ads
+                        showAllAds();
+                        updateResultsInfo('', 'جميع الفئات');
+                    }
+                });
+            }
+        });
+
+        // Function to filter ads by category
+        function filterAdsByCategory(category) {
+            const adCards = document.querySelectorAll('.ad-card');
+            let visibleCount = 0;
+            
+            adCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (cardCategory === category) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            return visibleCount;
+        }
+
+        // Function to show all ads
+        function showAllAds() {
+            const adCards = document.querySelectorAll('.ad-card');
+            adCards.forEach(card => {
+                card.style.display = 'block';
+            });
+            return adCards.length;
+        }
+
+        // Function to update results info
+        function updateResultsInfo(category, categoryName) {
+            const resultsInfo = document.querySelector('.results-info p');
+            if (resultsInfo) {
+                const adCards = document.querySelectorAll('.ad-card[style*="block"], .ad-card:not([style*="none"])');
+                const visibleCount = category ? 
+                    document.querySelectorAll(`.ad-card[data-category="${category}"]`).length :
+                    document.querySelectorAll('.ad-card').length;
+                
+                if (category) {
+                    resultsInfo.textContent = `تم العثور على ${visibleCount} إعلان في فئة ${categoryName}`;
+                } else {
+                    resultsInfo.textContent = `تم العثور على ${visibleCount} إعلان`;
+                }
+            }
+        }
+
+        // Logout functionality
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                // Clear user session data
+                localStorage.removeItem('userToken');
+                localStorage.removeItem('userData');
+                sessionStorage.clear();
+                
+                // Redirect to login page
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

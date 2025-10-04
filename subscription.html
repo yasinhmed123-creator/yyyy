@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاشتراك المميز - موقع الإعلانات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .subscription-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscription-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .benefits-section {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .benefit-icon {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .benefit-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .benefit-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .plans-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .plan-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .plan-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+        }
+
+        .plan-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .plan-header {
+            margin-bottom: 20px;
+        }
+
+        .plan-icon {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .plan-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .plan-pricing {
+            margin-bottom: 30px;
+        }
+
+        .plan-price {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .plan-period {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .plan-savings {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 0.9em;
+            background: rgba(40, 167, 69, 0.1);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            color: #28a745;
+            margin-left: 10px;
+            font-size: 1.1em;
+        }
+
+        .plan-button {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .plan-button.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .plan-button.primary:hover {
+            background: linear-gradient(135deg, #5a6fd8, #6a42a0);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .plan-button.secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .plan-button.secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .plan-actions {
+            margin-top: 30px;
+        }
+
+        .admin-only {
+            display: none !important;
+        }
+
+        .admin-mode .admin-only {
+            display: flex !important;
+        }
+
+        .contact-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-method {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .contact-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            opacity: 0.9;
+        }
+
+        .faq-section {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            display: none;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            color: #667eea;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-button:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5em;
+            }
+            
+            .benefits-grid,
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .plan-card.featured {
+                transform: none;
+            }
+            
+            .contact-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()">
+        <i class="fas fa-arrow-right"></i> العودة
+    </button>
+
+    <!-- Hero Section -->
+    <section class="subscription-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <i class="fas fa-crown"></i>
+                اشتراك مميز
+            </h1>
+            <p class="hero-subtitle">
+                اجعل إعلاناتك تظهر في المقدمة واحصل على المزيد من العملاء
+            </p>
+            <div style="margin-top: 40px;">
+                <i class="fas fa-star" style="font-size: 2em; margin: 0 10px; opacity: 0.8;"></i>
+                <i class="fas fa-star" style="font-size: 2em; margin: 0 10px; opacity: 0.8;"></i>
+                <i class="fas fa-star" style="font-size: 2em; margin: 0 10px; opacity: 0.8;"></i>
+                <i class="fas fa-star" style="font-size: 2em; margin: 0 10px; opacity: 0.8;"></i>
+                <i class="fas fa-star" style="font-size: 2em; margin: 0 10px; opacity: 0.8;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">لماذا الاشتراك المميز؟</h2>
+            <p class="section-subtitle">احصل على مميزات حصرية تجعل إعلاناتك تتفوق على المنافسين</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="benefit-title">أولوية في العرض</h3>
+                    <p class="benefit-description">
+                        إعلاناتك ستظهر في المقدمة دائماً، مما يزيد من فرص مشاهدتها والتفاعل معها
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="benefit-title">زيادة المشاهدات</h3>
+                    <p class="benefit-description">
+                        احصل على 5 أضعاف المشاهدات مقارنة بالإعلانات العادية
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="benefit-title">إحصائيات مفصلة</h3>
+                    <p class="benefit-description">
+                        تتبع أداء إعلاناتك بتقارير مفصلة عن المشاهدات والنقرات
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="benefit-title">دعم فني مميز</h3>
+                    <p class="benefit-description">
+                        احصل على دعم فني سريع ومخصص لحل جميع استفساراتك
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 class="benefit-title">شارة مميز</h3>
+                    <p class="benefit-description">
+                        حسابك سيحصل على شارة "مميز" تزيد من ثقة العملاء
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3 class="benefit-title">أولوية في البحث</h3>
+                    <p class="benefit-description">
+                        إعلاناتك ستظهر في المقدمة عند البحث في الفئات المختلفة
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section class="plans-section">
+        <div class="container">
+            <h2 class="section-title">خطط الاشتراك</h2>
+            <p class="section-subtitle">اختر الخطة التي تناسب احتياجاتك</p>
+            
+            <div class="plans-grid">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <i class="fas fa-star plan-icon"></i>
+                        <h3 class="plan-name">الخطة الأساسية</h3>
+                    </div>
+                    <div class="plan-pricing">
+                        <div class="plan-price" id="basicPrice">$10</div>
+                        <div class="plan-period">شهرياً</div>
+                        <div class="plan-savings">وفر 20% مع الاشتراك السنوي</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> إظهار الإعلانات في المقدمة</li>
+                        <li><i class="fas fa-check"></i> شارة "مميز" على الحساب</li>
+                        <li><i class="fas fa-check"></i> دعم فني أساسي</li>
+                        <li><i class="fas fa-check"></i> إحصائيات بسيطة</li>
+                        <li><i class="fas fa-check"></i> حتى 10 إعلانات مميزة</li>
+                    </ul>
+                    <div class="plan-actions">
+                        <button class="plan-button primary" onclick="selectPlan('basic')">
+                            <i class="fas fa-crown"></i>
+                            اختيار الخطة
+                        </button>
+                        <button class="plan-button secondary admin-only" onclick="editPlanPrice('basic')" style="display: none;">
+                            <i class="fas fa-edit"></i>
+                            تعديل السعر
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="plan-card featured">
+                    <div class="plan-badge">الأكثر شعبية</div>
+                    <div class="plan-header">
+                        <i class="fas fa-crown plan-icon"></i>
+                        <h3 class="plan-name">الخطة المتقدمة</h3>
+                    </div>
+                    <div class="plan-pricing">
+                        <div class="plan-price" id="advancedPrice">$25</div>
+                        <div class="plan-period">شهرياً</div>
+                        <div class="plan-savings">وفر 25% مع الاشتراك السنوي</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> جميع مميزات الخطة الأساسية</li>
+                        <li><i class="fas fa-check"></i> إعلانات مميزة بتصميم خاص</li>
+                        <li><i class="fas fa-check"></i> دعم فني متقدم</li>
+                        <li><i class="fas fa-check"></i> إحصائيات مفصلة</li>
+                        <li><i class="fas fa-check"></i> أولوية في البحث</li>
+                        <li><i class="fas fa-check"></i> حتى 25 إعلان مميز</li>
+                    </ul>
+                    <div class="plan-actions">
+                        <button class="plan-button primary" onclick="selectPlan('advanced')">
+                            <i class="fas fa-crown"></i>
+                            اختيار الخطة
+                        </button>
+                        <button class="plan-button secondary admin-only" onclick="editPlanPrice('advanced')" style="display: none;">
+                            <i class="fas fa-edit"></i>
+                            تعديل السعر
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <i class="fas fa-gem plan-icon"></i>
+                        <h3 class="plan-name">الخطة الاحترافية</h3>
+                    </div>
+                    <div class="plan-pricing">
+                        <div class="plan-price" id="professionalPrice">$50</div>
+                        <div class="plan-period">شهرياً</div>
+                        <div class="plan-savings">وفر 30% مع الاشتراك السنوي</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> جميع مميزات الخطة المتقدمة</li>
+                        <li><i class="fas fa-check"></i> إعلانات حصرية</li>
+                        <li><i class="fas fa-check"></i> دعم فني 24/7</li>
+                        <li><i class="fas fa-check"></i> تقارير مخصصة</li>
+                        <li><i class="fas fa-check"></i> مدير حساب مخصص</li>
+                        <li><i class="fas fa-check"></i> إعلانات غير محدودة</li>
+                    </ul>
+                    <div class="plan-actions">
+                        <button class="plan-button primary" onclick="selectPlan('professional')">
+                            <i class="fas fa-crown"></i>
+                            اختيار الخطة
+                        </button>
+                        <button class="plan-button secondary admin-only" onclick="editPlanPrice('professional')" style="display: none;">
+                            <i class="fas fa-edit"></i>
+                            تعديل السعر
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">كيفية الاشتراك</h2>
+            <p class="section-subtitle">تواصل معنا لتفعيل اشتراكك المميز</p>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 class="contact-title">اتصل بنا</h3>
+                    <div class="contact-info">
+                        <p>+966 50 123 4567</p>
+                        <p>متاح من 9 صباحاً إلى 6 مساءً</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="contact-title">راسلنا</h3>
+                    <div class="contact-info">
+                        <p>subscription@example.com</p>
+                        <p>سنرد خلال 24 ساعة</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="contact-title">واتساب</h3>
+                    <div class="contact-info">
+                        <p>+966 50 123 4567</p>
+                        <p>رد فوري على استفساراتك</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 30px; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                <h3 style="margin-bottom: 15px;">خطوات الاشتراك:</h3>
+                <ol style="text-align: right; max-width: 600px; margin: 0 auto;">
+                    <li style="margin-bottom: 10px;">اختر الخطة المناسبة لك</li>
+                    <li style="margin-bottom: 10px;">تواصل معنا عبر إحدى الطرق أعلاه</li>
+                    <li style="margin-bottom: 10px;">أرسل معلومات حسابك (اسم المستخدم والبريد الإلكتروني)</li>
+                    <li style="margin-bottom: 10px;">ادفع قيمة الاشتراك</li>
+                    <li>سنقوم بتفعيل اشتراكك خلال ساعة واحدة</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>كيف يتم الدفع؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    الدفع يتم يدوياً عن طريق التواصل مع إدارة الموقع. يمكنك الدفع عبر التحويل البنكي أو أي طريقة دفع متفق عليها.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>متى يتم تفعيل الاشتراك؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    يتم تفعيل الاشتراك خلال ساعة واحدة من تأكيد الدفع، وستحصل على إشعار بالتفعيل.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>هل يمكن إلغاء الاشتراك؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، يمكنك إلغاء الاشتراك في أي وقت. سيستمر الاشتراك حتى نهاية الفترة المدفوعة.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>ماذا يحدث عند انتهاء الاشتراك؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    عند انتهاء الاشتراك، ستعود إعلاناتك للعرض العادي. يمكنك تجديد الاشتراك في أي وقت.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>هل توجد خصومات للاشتراكات الطويلة؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    نعم، نقدم خصومات للاشتراكات السنوية. تواصل معنا لمعرفة العروض المتاحة.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // التحقق من حالة نظام الاشتراكات
+        document.addEventListener('DOMContentLoaded', function() {
+            const subscriptionSettings = JSON.parse(localStorage.getItem('subscriptionSettings') || '{"enabled": false}');
+            
+            if (!subscriptionSettings.enabled) {
+                // إذا كان النظام معطل، إعادة توجيه للصفحة الرئيسية
+                alert('نظام الاشتراكات غير متاح حالياً');
+                window.location.href = 'index.html';
+            }
+        });
+
+        // اختيار خطة
+        function selectPlan(planType) {
+            const plans = {
+                'basic': 'الخطة الأساسية - $10/شهر',
+                'advanced': 'الخطة المتقدمة - $25/شهر',
+                'professional': 'الخطة الاحترافية - $50/شهر'
+            };
+            
+            const selectedPlan = plans[planType];
+            const message = `تم اختيار: ${selectedPlan}\n\nللمتابعة، يرجى التواصل معنا عبر:\n- الهاتف: +966 50 123 4567\n- البريد الإلكتروني: subscription@example.com\n- واتساب: +966 50 123 4567\n\nلا تنس ذكر الخطة المختارة ومعلومات حسابك.`;
+            
+            alert(message);
+            
+            // حفظ الخطة المختارة
+            localStorage.setItem('selectedPlan', JSON.stringify({
+                type: planType,
+                name: selectedPlan,
+                selectedAt: new Date().toISOString()
+            }));
+        }
+
+        // تبديل الأسئلة الشائعة
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // إغلاق جميع الأسئلة الأخرى
+                document.querySelectorAll('.faq-answer.active').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelectorAll('.faq-question i').forEach(item => {
+                    item.style.transform = 'rotate(0deg)';
+                });
+                
+                // فتح السؤال المحدد
+                answer.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // العودة للصفحة السابقة
+        function goBack() {
+            if (document.referrer) {
+                window.history.back();
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        // تأثيرات التمرير
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.subscription-hero');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+
+        // تحريك العناصر عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // مراقبة العناصر
+        document.querySelectorAll('.benefit-card, .plan-card, .contact-method, .faq-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Admin mode functionality
+        function toggleAdminMode() {
+            const isAdmin = localStorage.getItem('isAdmin') === 'true';
+            if (isAdmin) {
+                document.body.classList.add('admin-mode');
+            }
+        }
+
+        // Edit plan price function
+        function editPlanPrice(planType) {
+            const planNames = {
+                'basic': 'الخطة الأساسية',
+                'advanced': 'الخطة المتقدمة', 
+                'professional': 'الخطة الاحترافية'
+            };
+
+            const currentPriceElement = document.getElementById(planType + 'Price');
+            const currentPrice = currentPriceElement ? currentPriceElement.textContent.replace('$', '') : '0';
+            
+            const planName = planNames[planType];
+            const newPrice = prompt(`أدخل السعر الجديد لـ ${planName}:\n(السعر الحالي: $${currentPrice})`);
+            
+            if (newPrice && !isNaN(newPrice) && parseFloat(newPrice) > 0) {
+                const price = parseFloat(newPrice);
+                
+                // Save to localStorage
+                const planPrices = JSON.parse(localStorage.getItem('planPrices') || '{}');
+                planPrices[planType] = price;
+                localStorage.setItem('planPrices', JSON.stringify(planPrices));
+                
+                // Update the display
+                if (currentPriceElement) {
+                    currentPriceElement.textContent = `$${price}`;
+                }
+                
+                alert(`تم تحديث سعر ${planName} إلى $${price} بنجاح!`);
+            } else {
+                alert('يرجى إدخال سعر صحيح');
+            }
+        }
+
+        // Load saved prices on page load
+        function loadSavedPrices() {
+            const planPrices = JSON.parse(localStorage.getItem('planPrices') || '{}');
+            
+            Object.keys(planPrices).forEach(planType => {
+                const priceElement = document.getElementById(planType + 'Price');
+                if (priceElement) {
+                    priceElement.textContent = `$${planPrices[planType]}`;
+                }
+            });
+        }
+
+        // Initialize admin mode and load prices on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleAdminMode();
+            loadSavedPrices();
+        });
+    </script>
+</body>
+</html>

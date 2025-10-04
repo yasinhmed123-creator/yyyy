@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة مركز المساعدة - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .help-manager {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+
+        .manager-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .manager-title {
+            color: var(--gray-800);
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .manager-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-xl);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .tab {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: all 0.2s;
+        }
+
+        .tab:hover,
+        .tab.active {
+            color: var(--primary-600);
+            border-bottom-color: var(--primary-600);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .articles-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .article-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.2s;
+        }
+
+        .article-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .article-info h3 {
+            margin: 0 0 var(--spacing-sm) 0;
+            color: var(--gray-800);
+            font-size: 1.3rem;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .article-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .article-content {
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .article-stats {
+            display: flex;
+            gap: var(--spacing-lg);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--gray-100);
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .form-section {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-section h3 {
+            margin: 0 0 var(--spacing-lg) 0;
+            color: var(--gray-800);
+            font-size: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-500);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .chat-settings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .setting-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+        }
+
+        .setting-card h4 {
+            margin: 0 0 var(--spacing-md) 0;
+            color: var(--gray-800);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-300);
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-600);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 40px;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+
+        .filter-select {
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            background: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--gray-500);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--gray-300);
+        }
+
+        @media (max-width: 768px) {
+            .manager-header {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .manager-actions {
+                justify-content: center;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .search-filters {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="help-manager">
+        <!-- Header -->
+        <div class="manager-header">
+            <h1 class="manager-title">إدارة مركز المساعدة</h1>
+            <div class="manager-actions">
+                <button class="btn btn-outline" onclick="goBack()">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة
+                </button>
+                <button class="btn btn-primary" onclick="showAddArticleForm()">
+                    <i class="fas fa-plus"></i>
+                    إضافة مقال
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('articles')">المقالات</button>
+            <button class="tab" onclick="showTab('categories')">التصنيفات</button>
+            <button class="tab" onclick="showTab('chat-settings')">إعدادات الدردشة</button>
+            <button class="tab" onclick="showTab('analytics')">الإحصائيات</button>
+        </div>
+
+        <!-- Articles Tab -->
+        <div id="articles" class="tab-content active">
+            <div class="search-filters">
+                <div class="search-box">
+                    <input type="text" id="articleSearch" placeholder="البحث في المقالات..." onkeyup="searchArticles()">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select class="filter-select" id="categoryFilter" onchange="filterArticles()">
+                    <option value="">جميع التصنيفات</option>
+                    <option value="getting-started">البدء السريع</option>
+                    <option value="account-management">إدارة الحساب</option>
+                    <option value="ads-management">إدارة الإعلانات</option>
+                    <option value="technical-support">الدعم الفني</option>
+                </select>
+                <select class="filter-select" id="statusFilter" onchange="filterArticles()">
+                    <option value="">جميع الحالات</option>
+                    <option value="published">منشور</option>
+                    <option value="draft">مسودة</option>
+                    <option value="archived">مؤرشف</option>
+                </select>
+            </div>
+
+            <div class="articles-grid" id="articlesGrid">
+                <!-- Articles will be loaded here -->
+            </div>
+
+            <div id="noArticles" class="empty-state" style="display: none;">
+                <i class="fas fa-file-alt"></i>
+                <h3>لا توجد مقالات</h3>
+                <p>ابدأ بإضافة مقال جديد لمركز المساعدة</p>
+            </div>
+        </div>
+
+        <!-- Categories Tab -->
+        <div id="categories" class="tab-content">
+            <div class="form-section">
+                <h3>إدارة التصنيفات</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم التصنيف</label>
+                        <input type="text" id="categoryName" placeholder="أدخل اسم التصنيف">
+                    </div>
+                    <div class="form-group">
+                        <label>الأيقونة</label>
+                        <input type="text" id="categoryIcon" placeholder="fas fa-icon-name">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>الوصف</label>
+                        <textarea id="categoryDescription" placeholder="وصف التصنيف"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="saveCategory()">حفظ التصنيف</button>
+                    <button class="btn btn-outline" onclick="clearCategoryForm()">مسح</button>
+                </div>
+            </div>
+
+            <div class="articles-grid" id="categoriesGrid">
+                <!-- Categories will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Chat Settings Tab -->
+        <div id="chat-settings" class="tab-content">
+            <div class="form-section">
+                <h3>إعدادات الدردشة المباشرة</h3>
+                <div class="chat-settings">
+                    <div class="setting-card">
+                        <h4>تفعيل الدردشة</h4>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="chatEnabled" onchange="saveChatSettings()">
+                            <span class="slider"></span>
+                        </label>
+                        <p>تفعيل أو إلغاء تفعيل نظام الدردشة المباشرة</p>
+                    </div>
+
+                    <div class="setting-card">
+                        <h4>الرد التلقائي</h4>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoReply" onchange="saveChatSettings()">
+                            <span class="slider"></span>
+                        </label>
+                        <p>تفعيل الردود التلقائية للرسائل الشائعة</p>
+                    </div>
+
+                    <div class="setting-card">
+                        <h4>ساعات العمل</h4>
+                        <div class="form-group">
+                            <label>من</label>
+                            <input type="time" id="workHoursStart" onchange="saveChatSettings()">
+                        </div>
+                        <div class="form-group">
+                            <label>إلى</label>
+                            <input type="time" id="workHoursEnd" onchange="saveChatSettings()">
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h4>رسالة الترحيب</h4>
+                        <textarea id="welcomeMessage" placeholder="مرحباً! كيف يمكنني مساعدتك؟" onchange="saveChatSettings()"></textarea>
+                    </div>
+
+                    <div class="setting-card">
+                        <h4>رسالة خارج ساعات العمل</h4>
+                        <textarea id="offlineMessage" placeholder="نحن غير متاحين حالياً. سنرد عليك قريباً." onchange="saveChatSettings()"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="form-section">
+                <h3>إحصائيات مركز المساعدة</h3>
+                <div class="chat-settings">
+                    <div class="setting-card">
+                        <h4>المقالات الأكثر مشاهدة</h4>
+                        <div id="topArticles">
+                            <!-- Top articles will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h4>الاستفسارات الشائعة</h4>
+                        <div id="commonQueries">
+                            <!-- Common queries will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h4>إحصائيات الدردشة</h4>
+                        <div id="chatStats">
+                            <!-- Chat statistics will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Article Modal -->
+    <div id="articleModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة مقال جديد</h3>
+                <button class="modal-close" onclick="closeArticleModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="articleForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>عنوان المقال</label>
+                            <input type="text" id="articleTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>التصنيف</label>
+                            <select id="articleCategory" required>
+                                <option value="">اختر التصنيف</option>
+                                <option value="getting-started">البدء السريع</option>
+                                <option value="account-management">إدارة الحساب</option>
+                                <option value="ads-management">إدارة الإعلانات</option>
+                                <option value="technical-support">الدعم الفني</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>الحالة</label>
+                            <select id="articleStatus">
+                                <option value="draft">مسودة</option>
+                                <option value="published">منشور</option>
+                                <option value="archived">مؤرشف</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>ترتيب العرض</label>
+                            <input type="number" id="articleOrder" min="1" value="1">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>المحتوى</label>
+                            <textarea id="articleContent" rows="10" required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>الكلمات المفتاحية</label>
+                            <input type="text" id="articleTags" placeholder="كلمة1, كلمة2, كلمة3">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeArticleModal()">إلغاء</button>
+                <button class="btn btn-primary" onclick="saveArticle()">حفظ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let articles = [];
+        let categories = [];
+        let editingArticleId = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            loadArticles();
+            loadCategories();
+            loadChatSettings();
+            loadAnalytics();
+        });
+
+        function loadData() {
+            // Load articles from localStorage
+            const savedArticles = localStorage.getItem('helpArticles');
+            if (savedArticles) {
+                articles = JSON.parse(savedArticles);
+            } else {
+                // Default articles
+                articles = [
+                    {
+                        id: 1,
+                        title: 'كيفية إنشاء حساب جديد',
+                        content: 'شرح مفصل لكيفية إنشاء حساب جديد على الموقع...',
+                        category: 'getting-started',
+                        status: 'published',
+                        order: 1,
+                        views: 150,
+                        helpful: 45,
+                        tags: ['حساب', 'تسجيل', 'بداية'],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        title: 'نشر إعلانك الأول',
+                        content: 'دليل شامل لنشر أول إعلان لك على الموقع...',
+                        category: 'ads-management',
+                        status: 'published',
+                        order: 2,
+                        views: 200,
+                        helpful: 60,
+                        tags: ['إعلان', 'نشر', 'بيع'],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    }
+                ];
+            }
+
+            // Load categories
+            const savedCategories = localStorage.getItem('helpCategories');
+            if (savedCategories) {
+                categories = JSON.parse(savedCategories);
+            } else {
+                categories = [
+                    { id: 1, name: 'البدء السريع', icon: 'fas fa-rocket', description: 'مقالات للمبتدئين' },
+                    { id: 2, name: 'إدارة الحساب', icon: 'fas fa-user-cog', description: 'إدارة الحساب والإعدادات' },
+                    { id: 3, name: 'إدارة الإعلانات', icon: 'fas fa-bullhorn', description: 'نشر وإدارة الإعلانات' },
+                    { id: 4, name: 'الدعم الفني', icon: 'fas fa-tools', description: 'حل المشاكل التقنية' }
+                ];
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('helpArticles', JSON.stringify(articles));
+            localStorage.setItem('helpCategories', JSON.stringify(categories));
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Articles management
+        function loadArticles() {
+            const grid = document.getElementById('articlesGrid');
+            const noArticles = document.getElementById('noArticles');
+
+            if (articles.length === 0) {
+                grid.style.display = 'none';
+                noArticles.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            noArticles.style.display = 'none';
+
+            grid.innerHTML = articles.map(article => `
+                <div class="article-card" data-id="${article.id}">
+                    <div class="article-header">
+                        <div class="article-info">
+                            <h3>${article.title}</h3>
+                            <div class="article-meta">
+                                <span><i class="fas fa-folder"></i> ${getCategoryName(article.category)}</span>
+                                <span><i class="fas fa-circle" style="color: ${getStatusColor(article.status)}"></i> ${getStatusText(article.status)}</span>
+                                <span><i class="fas fa-calendar"></i> ${formatDate(article.updatedAt)}</span>
+                            </div>
+                        </div>
+                        <div class="article-actions">
+                            <button class="btn btn-sm btn-outline" onclick="editArticle(${article.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteArticle(${article.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        ${article.content.substring(0, 150)}...
+                    </div>
+                    <div class="article-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span>${article.views || 0} مشاهدة</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>${article.helpful || 0} مفيد</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-tags"></i>
+                            <span>${article.tags ? article.tags.join(', ') : 'لا توجد'}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showAddArticleForm() {
+            editingArticleId = null;
+            document.getElementById('modalTitle').textContent = 'إضافة مقال جديد';
+            document.getElementById('articleForm').reset();
+            document.getElementById('articleModal').style.display = 'flex';
+        }
+
+        function editArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (!article) return;
+
+            editingArticleId = id;
+            document.getElementById('modalTitle').textContent = 'تعديل المقال';
+            document.getElementById('articleTitle').value = article.title;
+            document.getElementById('articleCategory').value = article.category;
+            document.getElementById('articleStatus').value = article.status;
+            document.getElementById('articleOrder').value = article.order;
+            document.getElementById('articleContent').value = article.content;
+            document.getElementById('articleTags').value = article.tags ? article.tags.join(', ') : '';
+            document.getElementById('articleModal').style.display = 'flex';
+        }
+
+        function saveArticle() {
+            const title = document.getElementById('articleTitle').value;
+            const category = document.getElementById('articleCategory').value;
+            const status = document.getElementById('articleStatus').value;
+            const order = parseInt(document.getElementById('articleOrder').value);
+            const content = document.getElementById('articleContent').value;
+            const tags = document.getElementById('articleTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
+
+            if (!title || !category || !content) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            if (editingArticleId) {
+                // Update existing article
+                const index = articles.findIndex(a => a.id === editingArticleId);
+                if (index !== -1) {
+                    articles[index] = {
+                        ...articles[index],
+                        title,
+                        category,
+                        status,
+                        order,
+                        content,
+                        tags,
+                        updatedAt: new Date().toISOString()
+                    };
+                }
+            } else {
+                // Add new article
+                const newArticle = {
+                    id: Date.now(),
+                    title,
+                    category,
+                    status,
+                    order,
+                    content,
+                    tags,
+                    views: 0,
+                    helpful: 0,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                articles.push(newArticle);
+            }
+
+            saveData();
+            loadArticles();
+            closeArticleModal();
+        }
+
+        function deleteArticle(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المقال؟')) {
+                articles = articles.filter(a => a.id !== id);
+                saveData();
+                loadArticles();
+            }
+        }
+
+        function closeArticleModal() {
+            document.getElementById('articleModal').style.display = 'none';
+            editingArticleId = null;
+        }
+
+        // Categories management
+        function loadCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = categories.map(category => `
+                <div class="article-card">
+                    <div class="article-header">
+                        <div class="article-info">
+                            <h3><i class="${category.icon}"></i> ${category.name}</h3>
+                        </div>
+                        <div class="article-actions">
+                            <button class="btn btn-sm btn-outline" onclick="editCategory(${category.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteCategory(${category.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        ${category.description}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveCategory() {
+            const name = document.getElementById('categoryName').value;
+            const icon = document.getElementById('categoryIcon').value;
+            const description = document.getElementById('categoryDescription').value;
+
+            if (!name || !icon || !description) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+
+            const newCategory = {
+                id: Date.now(),
+                name,
+                icon,
+                description
+            };
+
+            categories.push(newCategory);
+            saveData();
+            loadCategories();
+            clearCategoryForm();
+        }
+
+        function clearCategoryForm() {
+            document.getElementById('categoryName').value = '';
+            document.getElementById('categoryIcon').value = '';
+            document.getElementById('categoryDescription').value = '';
+        }
+
+        // Chat settings
+        function loadChatSettings() {
+            const settings = JSON.parse(localStorage.getItem('chatSettings') || '{}');
+            
+            document.getElementById('chatEnabled').checked = settings.enabled !== false;
+            document.getElementById('autoReply').checked = settings.autoReply === true;
+            document.getElementById('workHoursStart').value = settings.workHoursStart || '09:00';
+            document.getElementById('workHoursEnd').value = settings.workHoursEnd || '17:00';
+            document.getElementById('welcomeMessage').value = settings.welcomeMessage || 'مرحباً! كيف يمكنني مساعدتك؟';
+            document.getElementById('offlineMessage').value = settings.offlineMessage || 'نحن غير متاحين حالياً. سنرد عليك قريباً.';
+        }
+
+        function saveChatSettings() {
+            const settings = {
+                enabled: document.getElementById('chatEnabled').checked,
+                autoReply: document.getElementById('autoReply').checked,
+                workHoursStart: document.getElementById('workHoursStart').value,
+                workHoursEnd: document.getElementById('workHoursEnd').value,
+                welcomeMessage: document.getElementById('welcomeMessage').value,
+                offlineMessage: document.getElementById('offlineMessage').value
+            };
+
+            localStorage.setItem('chatSettings', JSON.stringify(settings));
+        }
+
+        // Analytics
+        function loadAnalytics() {
+            // Load top articles
+            const topArticles = articles
+                .sort((a, b) => (b.views || 0) - (a.views || 0))
+                .slice(0, 5);
+
+            document.getElementById('topArticles').innerHTML = topArticles.map(article => `
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <span>${article.title}</span>
+                    <span>${article.views || 0} مشاهدة</span>
+                </div>
+            `).join('');
+
+            // Mock common queries
+            document.getElementById('commonQueries').innerHTML = `
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <span>كيف أنشر إعلان؟</span>
+                    <span>45 مرة</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <span>مشكلة في تسجيل الدخول</span>
+                    <span>32 مرة</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                    <span>كيف أحذف حسابي؟</span>
+                    <span>28 مرة</span>
+                </div>
+            `;
+
+            // Mock chat stats
+            document.getElementById('chatStats').innerHTML = `
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <span>إجمالي المحادثات</span>
+                    <span>156</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                    <span>متوسط وقت الرد</span>
+                    <span>2.5 دقيقة</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                    <span>معدل الرضا</span>
+                    <span>94%</span>
+                </div>
+            `;
+        }
+
+        // Search and filter
+        function searchArticles() {
+            const searchTerm = document.getElementById('articleSearch').value.toLowerCase();
+            const articles = document.querySelectorAll('.article-card');
+            
+            articles.forEach(article => {
+                const title = article.querySelector('h3').textContent.toLowerCase();
+                const content = article.querySelector('.article-content').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        }
+
+        function filterArticles() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            loadArticles(); // Reload with filters applied
+        }
+
+        // Utility functions
+        function getCategoryName(categoryKey) {
+            const categoryNames = {
+                'getting-started': 'البدء السريع',
+                'account-management': 'إدارة الحساب',
+                'ads-management': 'إدارة الإعلانات',
+                'technical-support': 'الدعم الفني'
+            };
+            return categoryNames[categoryKey] || categoryKey;
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'published': '#10b981',
+                'draft': '#f59e0b',
+                'archived': '#6b7280'
+            };
+            return colors[status] || '#6b7280';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                'published': 'منشور',
+                'draft': 'مسودة',
+                'archived': 'مؤرشف'
+            };
+            return texts[status] || status;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA');
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

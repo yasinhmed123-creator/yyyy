@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Register Section -->
+        <section class="auth-section" style="min-height: calc(100vh - 200px); display: flex; align-items: center; padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <div class="auth-container" style="max-width: 500px; margin: 0 auto;">
+                    <!-- Auth Header -->
+                    <div class="auth-header" style="text-align: center; margin-bottom: var(--spacing-2xl);">
+                        <div class="auth-logo" style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-500), var(--primary-600)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-lg); color: white; font-size: 2rem;">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h1 style="color: var(--gray-800); margin-bottom: var(--spacing-sm);">إنشاء حساب جديد</h1>
+                        <p style="color: var(--gray-600);">انضم إلى سوق سورية المستعمل واستمتع بتجربة إعلانات مميزة</p>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div class="auth-form" style="background: white; border-radius: var(--radius-xl); padding: var(--spacing-2xl); box-shadow: var(--shadow-lg);">
+                        <form id="registerForm">
+                            <!-- Personal Information -->
+                            <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                                <h3 style="color: var(--gray-800); margin-bottom: var(--spacing-lg); font-size: 1.125rem;">المعلومات الشخصية</h3>
+                                
+                                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                                    <div class="form-group">
+                                        <label class="form-label">الاسم الأول</label>
+                                        <div class="input-group" style="position: relative;">
+                                            <input type="text" class="form-input" placeholder="أدخل اسمك الأول" required style="padding-right: 3rem;">
+                                            <div class="input-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray-400);">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">الاسم الأخير</label>
+                                        <div class="input-group" style="position: relative;">
+                                            <input type="text" class="form-input" placeholder="أدخل اسمك الأخير" required style="padding-right: 3rem;">
+                                            <div class="input-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray-400);">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                    <label class="form-label">البريد الإلكتروني</label>
+                                    <div class="input-group" style="position: relative;">
+                                        <input type="email" class="form-input" placeholder="أدخل بريدك الإلكتروني" required style="padding-right: 3rem;">
+                                        <div class="input-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray-400);">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                    <label class="form-label">رقم الهاتف</label>
+                                    <div class="input-group" style="position: relative;">
+                                        <input type="tel" class="form-input" placeholder="05xxxxxxxx" required style="padding-right: 3rem;">
+                                        <div class="input-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray-400);">
+                                            <i class="fas fa-phone"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Account Security -->
+                            <div class="form-section" style="margin-bottom: var(--spacing-xl);">
+                                <h3 style="color: var(--gray-800); margin-bottom: var(--spacing-lg); font-size: 1.125rem;">أمان الحساب</h3>
+                                
+                                <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                    <label class="form-label">كلمة المرور</label>
+                                    <div class="input-group" style="position: relative;">
+                                        <input type="password" class="form-input" placeholder="أدخل كلمة مرور قوية" required style="padding-right: 3rem; padding-left: 3rem;" id="passwordInput">
+                                        <div class="input-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray-400);">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                        <button type="button" class="password-toggle" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray-400); cursor: pointer;" onclick="togglePassword('passwordInput', 'passwordToggleIcon')">
+                                            <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength" style="margin-top: var(--spacing-sm);">
+                                        <div class="strength-bar" style="height: 4px; background: var(--gray-200); border-radius: 2px; overflow: hidden;">
+                                            <div class="strength-fill" style="height: 100%; width: 0%; background: var(--error-500); transition: all 0.3s ease;"></div>
+                                        </div>
+                                        <p class="strength-text" style="font-size: 0.75rem; color: var(--gray-500); margin-top: var(--spacing-xs);">قوة كلمة المرور: ضعيفة</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+                                    <label class="form-label">تأكيد كلمة المرور</label>
+                                    <div class="input-group" style="position: relative;">
+                                        <input type="password" class="form-input" placeholder="أعد إدخال كلمة المرور" required style="padding-right: 3rem; padding-left: 3rem;" id="confirmPasswordInput">
+                                        <div class="input-icon" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--gray-400);">
+                                            <i class="fas fa-lock"></i>
+                                        </div>
+                                        <button type="button" class="password-toggle" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--gray-400); cursor: pointer;" onclick="togglePassword('confirmPasswordInput', 'confirmPasswordToggleIcon')">
+                                            <i class="fas fa-eye" id="confirmPasswordToggleIcon"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="form-group" style="margin-bottom: var(--spacing-xl);">
+                                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: var(--spacing-sm); cursor: pointer;">
+                                    <input type="checkbox" class="checkbox" required>
+                                    <span style="font-size: 0.875rem; color: var(--gray-600); line-height: 1.5;">
+                                        أوافق على 
+                                        <a href="#" style="color: var(--primary-600); text-decoration: none;">الشروط والأحكام</a>
+                                        و
+                                        <a href="privacy-policy.html" style="color: var(--primary-600); text-decoration: none;">سياسة الخصوصية</a>
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: var(--spacing-xl);">
+                                <label class="checkbox-label" style="display: flex; align-items: flex-start; gap: var(--spacing-sm); cursor: pointer;">
+                                    <input type="checkbox" class="checkbox">
+                                    <span style="font-size: 0.875rem; color: var(--gray-600); line-height: 1.5;">
+                                        أرغب في تلقي العروض والتحديثات عبر البريد الإلكتروني
+                                    </span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: var(--spacing-lg);">
+                                <i class="fas fa-user-plus"></i>
+                                إنشاء الحساب
+                            </button>
+
+                            <div class="divider" style="position: relative; text-align: center; margin: var(--spacing-xl) 0;">
+                                <div style="height: 1px; background: var(--gray-200);"></div>
+                                <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 0 var(--spacing-md); color: var(--gray-500); font-size: 0.875rem;">أو</span>
+                            </div>
+
+                            <!-- Social Register -->
+                            <div class="social-login" style="display: grid; gap: var(--spacing-md);">
+                                <button type="button" class="btn btn-outline social-btn" style="display: flex; align-items: center; justify-content: center; gap: var(--spacing-md);">
+                                    <i class="fab fa-google" style="color: #DB4437;"></i>
+                                    التسجيل بـ Google
+                                </button>
+                                <button type="button" class="btn btn-outline social-btn" style="display: flex; align-items: center; justify-content: center; gap: var(--spacing-md);">
+                                    <i class="fab fa-apple" style="color: #000;"></i>
+                                    التسجيل بـ Apple
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Auth Footer -->
+                    <div class="auth-footer" style="text-align: center; margin-top: var(--spacing-xl);">
+                        <p style="color: var(--gray-600);">
+                            لديك حساب بالفعل؟ 
+                            <a href="login.html" style="color: var(--primary-600); text-decoration: none; font-weight: 500;">تسجيل الدخول</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الفئات</h5>
+                    <ul>
+                        <li><a href="#">هواتف</a></li>
+                        <li><a href="#">سيارات</a></li>
+                        <li><a href="#">عقارات</a></li>
+                        <li><a href="#">أثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Register page specific functionality
+        function togglePassword(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const passwordToggleIcon = document.getElementById(iconId);
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggleIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordToggleIcon.className = 'fas fa-eye';
+            }
+        }
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            let feedback = [];
+
+            if (password.length >= 8) strength += 1;
+            else feedback.push('8 أحرف على الأقل');
+
+            if (/[a-z]/.test(password)) strength += 1;
+            else feedback.push('حرف صغير');
+
+            if (/[A-Z]/.test(password)) strength += 1;
+            else feedback.push('حرف كبير');
+
+            if (/[0-9]/.test(password)) strength += 1;
+            else feedback.push('رقم');
+
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            else feedback.push('رمز خاص');
+
+            return { strength, feedback };
+        }
+
+        // Update password strength indicator
+        document.getElementById('passwordInput').addEventListener('input', function() {
+            const password = this.value;
+            const { strength, feedback } = checkPasswordStrength(password);
+            const strengthBar = document.querySelector('.strength-fill');
+            const strengthText = document.querySelector('.strength-text');
+
+            const strengthPercentage = (strength / 5) * 100;
+            strengthBar.style.width = strengthPercentage + '%';
+
+            let strengthLabel = 'ضعيفة';
+            let strengthColor = 'var(--error-500)';
+
+            if (strength >= 4) {
+                strengthLabel = 'قوية';
+                strengthColor = 'var(--success-500)';
+            } else if (strength >= 3) {
+                strengthLabel = 'متوسطة';
+                strengthColor = 'var(--warning-500)';
+            } else if (strength >= 2) {
+                strengthLabel = 'مقبولة';
+                strengthColor = 'var(--warning-400)';
+            }
+
+            strengthBar.style.background = strengthColor;
+            strengthText.textContent = `قوة كلمة المرور: ${strengthLabel}`;
+            strengthText.style.color = strengthColor;
+
+            if (feedback.length > 0 && password.length > 0) {
+                strengthText.textContent += ` (مطلوب: ${feedback.join(', ')})`;
+            }
+        });
+
+        // Form validation
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('passwordInput').value;
+            const confirmPassword = document.getElementById('confirmPasswordInput').value;
+            
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                showNotification('كلمات المرور غير متطابقة', 'error');
+                return;
+            }
+
+            // Check password strength
+            const { strength } = checkPasswordStrength(password);
+            if (strength < 3) {
+                showNotification('كلمة المرور ضعيفة جداً، يرجى اختيار كلمة مرور أقوى', 'error');
+                return;
+            }
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            // Show loading
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري إنشاء الحساب...';
+            submitBtn.disabled = true;
+            
+            // Simulate registration process
+            setTimeout(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Show success message
+                showNotification('تم إنشاء الحساب بنجاح! مرحباً بك في سوق سورية المستعمل', 'success');
+                
+                // Redirect to home page
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }, 3000);
+        });
+
+        // Social register buttons
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const provider = this.textContent.includes('Google') ? 'Google' : 'Apple';
+                showNotification(`جاري التسجيل بـ ${provider}...`, 'info');
+            });
+        });
+
+        // Add floating animation to the auth logo
+        document.addEventListener('DOMContentLoaded', function() {
+            const authLogo = document.querySelector('.auth-logo');
+            if (authLogo) {
+                authLogo.style.animation = 'float 3s ease-in-out infinite';
+            }
+        });
+
+        // Add CSS animation for floating effect and responsive design
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+            
+            .social-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-lg);
+            }
+            
+            .auth-form {
+                animation: slideUp 0.6s ease-out;
+            }
+            
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @media (max-width: 768px) {
+                .form-row {
+                    grid-template-columns: 1fr !important;
+                }
+                
+                .auth-container {
+                    max-width: 100% !important;
+                    padding: 0 var(--spacing-md);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize Email Verification System
+        const emailVerification = new EmailVerificationSystem();
+        
+        // Handle registration form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const userData = {
+                fullName: formData.get('fullName'),
+                username: formData.get('username'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                password: formData.get('password'),
+                confirmPassword: formData.get('confirmPassword'),
+                location: formData.get('location')
+            };
+            
+            // Validate password confirmation
+            if (userData.password !== userData.confirmPassword) {
+                showNotification('كلمة المرور غير متطابقة', 'error');
+                return;
+            }
+            
+            // Start registration process with email verification
+            emailVerification.register(userData);
+        });
+    </script>
+    
+    <!-- Email Verification System -->
+    <script src="js/email-verification.js"></script>
+</body>
+</html>

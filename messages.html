@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرسائل - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .messages-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            height: calc(100vh - 140px);
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+        
+        .conversations-list {
+            border-left: 1px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+        
+        .conversation-item {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .conversation-item:hover {
+            background: white;
+        }
+        
+        .conversation-item.active {
+            background: var(--primary-50);
+            border-right: 3px solid var(--primary-500);
+        }
+        
+        .conversation-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .conversation-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .online-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: var(--success-500);
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+        
+        .conversation-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .conversation-name {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .conversation-preview {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .conversation-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: var(--spacing-xs);
+        }
+        
+        .conversation-time {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        
+        .unread-badge {
+            background: var(--primary-500);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: var(--radius-full);
+            min-width: 18px;
+            text-align: center;
+        }
+        
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            background: white;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: var(--spacing-lg);
+            overflow-y: auto;
+            background: var(--gray-50);
+        }
+        
+        .message {
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: flex-end;
+            gap: var(--spacing-sm);
+        }
+        
+        .message.sent {
+            flex-direction: row-reverse;
+        }
+        
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .message.sent .message-content {
+            background: var(--primary-500);
+            color: white;
+        }
+        
+        .message-text {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        
+        .message.sent .message-time {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .chat-input {
+            padding: var(--spacing-lg);
+            border-top: 1px solid var(--gray-200);
+            background: white;
+        }
+        
+        .input-container {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: flex-end;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-lg);
+            resize: none;
+            min-height: 44px;
+            max-height: 120px;
+        }
+        
+        .send-btn {
+            padding: var(--spacing-md);
+            background: var(--primary-500);
+            color: white;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .send-btn:hover {
+            background: var(--primary-600);
+        }
+        
+        .empty-chat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--gray-500);
+        }
+        
+        @media (max-width: 768px) {
+            .messages-container {
+                grid-template-columns: 1fr;
+                height: calc(100vh - 200px);
+            }
+            
+            .conversations-list {
+                display: none;
+            }
+            
+            .conversations-list.mobile-show {
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 1000;
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="ابحث عن أي شيء..." class="search-input" id="searchInput">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button class="notifications-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-menu">
+                        <button class="user-btn">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="المستخدم" class="user-avatar">
+                        </button>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="index.html" class="mobile-menu-item">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="search.html" class="mobile-menu-item">
+                <i class="fas fa-search"></i>
+                <span>البحث</span>
+            </a>
+            <a href="favorites.html" class="mobile-menu-item">
+                <i class="fas fa-heart"></i>
+                <span>المفضلة</span>
+            </a>
+            <a href="messages.html" class="mobile-menu-item">
+                <i class="fas fa-envelope"></i>
+                <span>الرسائل</span>
+            </a>
+            <a href="profile.html" class="mobile-menu-item">
+                <i class="fas fa-user"></i>
+                <span>الملف الشخصي</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section style="padding: var(--spacing-xl) 0;">
+            <div class="container">
+                <!-- Page Header -->
+                <div class="page-header" style="text-align: center; margin-bottom: var(--spacing-xl);">
+                    <h1 style="color: var(--gray-800); margin-bottom: var(--spacing-md);">
+                        <i class="fas fa-envelope" style="color: var(--primary-500); margin-left: var(--spacing-sm);"></i>
+                        الرسائل
+                    </h1>
+                    <p style="color: var(--gray-600);">تواصل مع البائعين والمشترين</p>
+                </div>
+
+                <!-- Messages Container -->
+                <div class="messages-container">
+                    <!-- Conversations List -->
+                    <div class="conversations-list" id="conversationsList">
+                        <div class="conversation-item active" data-conversation="1">
+                            <div class="conversation-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="أحمد محمد">
+                                <div class="online-indicator"></div>
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-name">أحمد محمد</div>
+                                <div class="conversation-preview">مرحباً، هل الهاتف ما زال متاحاً؟</div>
+                            </div>
+                            <div class="conversation-meta">
+                                <div class="conversation-time">10:30 ص</div>
+                                <div class="unread-badge">2</div>
+                            </div>
+                        </div>
+
+                        <div class="conversation-item" data-conversation="2">
+                            <div class="conversation-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=50&h=50&fit=crop&crop=face" alt="فاطمة علي">
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-name">فاطمة علي</div>
+                                <div class="conversation-preview">شكراً لك، سأتواصل معك لاحقاً</div>
+                            </div>
+                            <div class="conversation-meta">
+                                <div class="conversation-time">أمس</div>
+                            </div>
+                        </div>
+
+                        <div class="conversation-item" data-conversation="3">
+                            <div class="conversation-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=50&h=50&fit=crop&crop=face" alt="محمد السعيد">
+                                <div class="online-indicator"></div>
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-name">محمد السعيد</div>
+                                <div class="conversation-preview">هل يمكن التفاوض في السعر؟</div>
+                            </div>
+                            <div class="conversation-meta">
+                                <div class="conversation-time">أمس</div>
+                                <div class="unread-badge">1</div>
+                            </div>
+                        </div>
+
+                        <div class="conversation-item" data-conversation="4">
+                            <div class="conversation-avatar">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=50&h=50&fit=crop&crop=face" alt="نورا أحمد">
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-name">نورا أحمد</div>
+                                <div class="conversation-preview">متى يمكنني المعاينة؟</div>
+                            </div>
+                            <div class="conversation-meta">
+                                <div class="conversation-time">الأحد</div>
+                            </div>
+                        </div>
+
+                        <div class="conversation-item" data-conversation="5">
+                            <div class="conversation-avatar">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop&crop=face" alt="خالد العتيبي">
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-name">خالد العتيبي</div>
+                                <div class="conversation-preview">تم الاتفاق، شكراً لك</div>
+                            </div>
+                            <div class="conversation-meta">
+                                <div class="conversation-time">السبت</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Area -->
+                    <div class="chat-area" id="chatArea">
+                        <!-- Chat Header -->
+                        <div class="chat-header">
+                            <div class="conversation-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop&crop=face" alt="أحمد محمد">
+                                <div class="online-indicator"></div>
+                            </div>
+                            <div class="conversation-info">
+                                <div class="conversation-name">أحمد محمد</div>
+                                <div style="font-size: 0.875rem; color: var(--success-500);">متصل الآن</div>
+                            </div>
+                            <div style="margin-right: auto;">
+                                <button class="btn btn-outline" style="padding: var(--spacing-sm);">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages -->
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="أحمد محمد" class="message-avatar">
+                                <div class="message-content">
+                                    <div class="message-text">السلام عليكم، أريد الاستفسار عن iPhone 14 Pro المعروض</div>
+                                    <div class="message-time">9:45 ص</div>
+                                </div>
+                            </div>
+
+                            <div class="message sent">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="أنت" class="message-avatar">
+                                <div class="message-content">
+                                    <div class="message-text">وعليكم السلام، أهلاً وسهلاً. الهاتف متاح وفي حالة ممتازة</div>
+                                    <div class="message-time">9:47 ص</div>
+                                </div>
+                            </div>
+
+                            <div class="message">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="أحمد محمد" class="message-avatar">
+                                <div class="message-content">
+                                    <div class="message-text">ممتاز، هل يمكنني معاينته؟ وما هو آخر سعر؟</div>
+                                    <div class="message-time">9:50 ص</div>
+                                </div>
+                            </div>
+
+                            <div class="message sent">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="أنت" class="message-avatar">
+                                <div class="message-content">
+                                    <div class="message-text">بالطبع يمكنك المعاينة. السعر 4500 ريال وهو نهائي</div>
+                                    <div class="message-time">9:52 ص</div>
+                                </div>
+                            </div>
+
+                            <div class="message">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="أحمد محمد" class="message-avatar">
+                                <div class="message-content">
+                                    <div class="message-text">مرحباً، هل الهاتف ما زال متاحاً؟</div>
+                                    <div class="message-time">10:30 ص</div>
+                                </div>
+                            </div>
+
+                            <div class="message">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face" alt="أحمد محمد" class="message-avatar">
+                                <div class="message-content">
+                                    <div class="message-text">متى يمكنني المجيء لمعاينته؟</div>
+                                    <div class="message-time">10:32 ص</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="chat-input">
+                            <div class="input-container">
+                                <textarea class="message-input" placeholder="اكتب رسالتك هنا..." rows="1" id="messageInput"></textarea>
+                                <button class="send-btn" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty Chat State -->
+                    <div class="empty-chat" id="emptyChat" style="display: none;">
+                        <div style="font-size: 4rem; color: var(--gray-300); margin-bottom: var(--spacing-lg);">
+                            <i class="far fa-comments"></i>
+                        </div>
+                        <h3 style="color: var(--gray-600); margin-bottom: var(--spacing-md);">اختر محادثة للبدء</h3>
+                        <p style="color: var(--gray-500);">اختر محادثة من القائمة لعرض الرسائل</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>البحث</span>
+        </a>
+        <a href="post-ad.html" class="nav-item add-btn">
+            <i class="fas fa-plus"></i>
+            <span>إضافة</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+            <span class="nav-badge">2</span>
+        </a>
+        <a href="messages.html" class="nav-item active">
+            <i class="fas fa-envelope"></i>
+            <span>الرسائل</span>
+            <span class="nav-badge">5</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الفئات</h5>
+                    <ul>
+                        <li><a href="#">هواتف</a></li>
+                        <li><a href="#">سيارات</a></li>
+                        <li><a href="#">عقارات</a></li>
+                        <li><a href="#">أثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Messages page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const conversationItems = document.querySelectorAll('.conversation-item');
+            const chatMessages = document.getElementById('chatMessages');
+            const messageInput = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            // Conversation switching
+            conversationItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    conversationItems.forEach(conv => conv.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Remove unread badge
+                    const badge = this.querySelector('.unread-badge');
+                    if (badge) {
+                        badge.remove();
+                    }
+                    
+                    // Update chat header and messages based on selected conversation
+                    // This would typically load conversation data from server
+                });
+            });
+            
+            // Send message
+            function sendMessage() {
+                const text = messageInput.value.trim();
+                if (!text) return;
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message sent';
+                messageDiv.innerHTML = `
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="أنت" class="message-avatar">
+                    <div class="message-content">
+                        <div class="message-text">${text}</div>
+                        <div class="message-time">${new Date().toLocaleTimeString('ar-SA', {hour: '2-digit', minute: '2-digit'})}</div>
+                    </div>
+                `;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                messageInput.value = '';
+                
+                // Auto-resize textarea
+                messageInput.style.height = 'auto';
+            }
+            
+            sendBtn.addEventListener('click', sendMessage);
+            
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Auto-resize textarea
+            messageInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+        });
+    </script>
+</body>
+</html>

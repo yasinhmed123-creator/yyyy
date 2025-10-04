@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم المتقدمة - إدارة الموقع</title>
+    
+    <!-- الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- تنسيقات لوحة التحكم -->
+    <link rel="stylesheet" href="css/advanced-admin-panel.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        
+        /* تحسينات إضافية للصفحة */
+        .admin-login-form {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .admin-login-form h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        
+        .admin-login-form .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+        
+        .admin-login-form input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-login-form input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .admin-login-form button {
+            width: 100%;
+            padding: 15px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-login-form button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fdf2f2;
+            border-radius: 6px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- نموذج تسجيل الدخول للمدير -->
+    <div id="admin-login" class="admin-login-form">
+        <h2><i class="fas fa-shield-alt"></i> تسجيل دخول المدير</h2>
+        <form id="admin-login-form">
+            <div class="form-group">
+                <input type="text" id="admin-username" placeholder="اسم المستخدم" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="admin-password" placeholder="كلمة المرور" required>
+            </div>
+            <button type="submit">
+                <i class="fas fa-sign-in-alt"></i> دخول
+            </button>
+            <div id="login-error" class="error-message hidden"></div>
+        </form>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #e8f4fd; border-radius: 8px; font-size: 14px; color: #2c3e50;">
+            <strong>بيانات الدخول الافتراضية:</strong><br>
+            اسم المستخدم: admin<br>
+            كلمة المرور: admin123
+        </div>
+    </div>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div id="advanced-admin-panel" class="hidden">
+        <!-- سيتم إنشاؤها ديناميكياً بواسطة JavaScript -->
+    </div>
+
+    <!-- زر الوصول السريع للوحة التحكم (للصفحات الأخرى) -->
+    <div id="admin-access-button" class="admin-access-btn hidden">
+        <button onclick="openAdminPanel()">
+            <i class="fas fa-cogs"></i>
+            <span>لوحة التحكم</span>
+        </button>
+    </div>
+
+    <style>
+        /* زر الوصول السريع */
+        .admin-access-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .admin-access-btn button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-access-btn button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .admin-access-btn i {
+            font-size: 18px;
+        }
+    </style>
+
+    <!-- سكريبت لوحة التحكم -->
+    <script src="js/advanced-admin-panel.js"></script>
+    <script src="js/profile-management.js"></script>
+    <script src="js/currency-system.js"></script>
+    <script src="js/admin-cleanup.js"></script>
+
+    <script>
+        // إدارة تسجيل الدخول
+        class AdminAuth {
+            constructor() {
+                this.defaultCredentials = {
+                    username: 'admin',
+                    password: 'admin123'
+                };
+                this.init();
+            }
+
+            init() {
+                // التحقق من حالة تسجيل الدخول
+                if (this.isLoggedIn()) {
+                    this.showAdminPanel();
+                } else {
+                    this.showLoginForm();
+                }
+
+                // ربط أحداث تسجيل الدخول
+                const loginForm = document.getElementById('admin-login-form');
+                if (loginForm) {
+                    loginForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        this.handleLogin();
+                    });
+                }
+            }
+
+            isLoggedIn() {
+                const adminSession = localStorage.getItem('adminSession');
+                if (adminSession) {
+                    const session = JSON.parse(adminSession);
+                    const now = new Date().getTime();
+                    // التحقق من انتهاء صلاحية الجلسة (24 ساعة)
+                    if (now - session.timestamp < 24 * 60 * 60 * 1000) {
+                        return true;
+                    } else {
+                        localStorage.removeItem('adminSession');
+                    }
+                }
+                return false;
+            }
+
+            handleLogin() {
+                const username = document.getElementById('admin-username').value;
+                const password = document.getElementById('admin-password').value;
+                const errorDiv = document.getElementById('login-error');
+
+                // التحقق من بيانات الدخول
+                if (username === this.defaultCredentials.username && 
+                    password === this.defaultCredentials.password) {
+                    
+                    // حفظ جلسة المدير
+                    const session = {
+                        username: username,
+                        timestamp: new Date().getTime(),
+                        permissions: ['full_access']
+                    };
+                    localStorage.setItem('adminSession', JSON.stringify(session));
+                    localStorage.setItem('currentAdmin', JSON.stringify({
+                        username: username,
+                        role: 'super_admin'
+                    }));
+
+                    this.showAdminPanel();
+                } else {
+                    errorDiv.textContent = 'بيانات الدخول غير صحيحة';
+                    errorDiv.classList.remove('hidden');
+                }
+            }
+
+            showLoginForm() {
+                document.getElementById('admin-login').classList.remove('hidden');
+                document.getElementById('advanced-admin-panel').classList.add('hidden');
+            }
+
+            showAdminPanel() {
+                document.getElementById('admin-login').classList.add('hidden');
+                document.getElementById('advanced-admin-panel').classList.remove('hidden');
+                
+                // تهيئة لوحة التحكم
+                if (typeof window.adminPanel === 'undefined') {
+                    window.adminPanel = new AdvancedAdminPanel();
+                }
+            }
+
+            logout() {
+                localStorage.removeItem('adminSession');
+                localStorage.removeItem('currentAdmin');
+                this.showLoginForm();
+            }
+        }
+
+        // وظائف عامة
+        function openAdminPanel() {
+            window.open('admin-panel.html', '_blank');
+        }
+
+        function logoutAdmin() {
+            if (window.adminAuth) {
+                window.adminAuth.logout();
+            }
+        }
+
+        // تهيئة النظام
+        document.addEventListener('DOMContentLoaded', () => {
+            window.adminAuth = new AdminAuth();
+
+            // إضافة زر تسجيل الخروج إلى لوحة التحكم
+            setTimeout(() => {
+                const adminHeader = document.querySelector('.admin-header .admin-actions');
+                if (adminHeader) {
+                    const logoutBtn = document.createElement('button');
+                    logoutBtn.className = 'btn-logout';
+                    logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> تسجيل الخروج';
+                    logoutBtn.style.cssText = `
+                        background-color: #e74c3c;
+                        color: white;
+                        border: none;
+                        padding: 10px 20px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-weight: 500;
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        transition: all 0.3s ease;
+                    `;
+                    logoutBtn.addEventListener('click', logoutAdmin);
+                    logoutBtn.addEventListener('mouseenter', () => {
+                        logoutBtn.style.backgroundColor = '#c0392b';
+                        logoutBtn.style.transform = 'translateY(-2px)';
+                    });
+                    logoutBtn.addEventListener('mouseleave', () => {
+                        logoutBtn.style.backgroundColor = '#e74c3c';
+                        logoutBtn.style.transform = 'translateY(0)';
+                    });
+                    adminHeader.appendChild(logoutBtn);
+                }
+            }, 1000);
+        });
+
+        // إظهار زر الوصول السريع في الصفحات الأخرى
+        if (window.location.pathname !== '/admin-panel.html') {
+            // التحقق من صلاحيات المدير
+            const adminSession = localStorage.getItem('adminSession');
+            if (adminSession) {
+                const accessBtn = document.getElementById('admin-access-button');
+                if (accessBtn) {
+                    accessBtn.classList.remove('hidden');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

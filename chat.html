@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدردشة - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-ghost" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-menu">
+                        <button class="btn btn-ghost">
+                            <i class="fas fa-user"></i>
+                            أحمد محمد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="chat-container" style="display: grid; grid-template-columns: 300px 1fr; gap: var(--spacing-lg); height: calc(100vh - 200px); margin-top: var(--spacing-lg);">
+                
+                <!-- Chat List -->
+                <div class="chat-list" style="background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden;">
+                    <div class="chat-list-header" style="padding: var(--spacing-lg); border-bottom: 1px solid var(--gray-200); background: var(--primary-50);">
+                        <h3 style="color: var(--gray-800); margin: 0;">المحادثات</h3>
+                    </div>
+                    
+                    <div class="chat-items" style="overflow-y: auto; height: calc(100% - 80px);">
+                        <div class="chat-item active" onclick="selectChat(1)" style="padding: var(--spacing-md); border-bottom: 1px solid var(--gray-100); cursor: pointer; transition: background-color 0.2s;">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                <div class="avatar" style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-weight: 600;">
+                                    م.س
+                                </div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xs);">
+                                        <h4 style="margin: 0; font-size: 0.875rem; color: var(--gray-800);">محمد سالم</h4>
+                                        <span style="font-size: 0.75rem; color: var(--gray-500);">منذ 5 دقائق</span>
+                                    </div>
+                                    <p style="margin: 0; font-size: 0.8rem; color: var(--gray-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">هل الآيفون متوفر؟</p>
+                                    <div class="unread-badge" style="width: 20px; height: 20px; background: var(--primary-600); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; margin-top: var(--spacing-xs);">2</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-item" onclick="selectChat(2)" style="padding: var(--spacing-md); border-bottom: 1px solid var(--gray-100); cursor: pointer; transition: background-color 0.2s;">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                <div class="avatar" style="width: 50px; height: 50px; border-radius: 50%; background: var(--success-100); display: flex; align-items: center; justify-content: center; color: var(--success-600); font-weight: 600;">
+                                    ف.أ
+                                </div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xs);">
+                                        <h4 style="margin: 0; font-size: 0.875rem; color: var(--gray-800);">فاطمة أحمد</h4>
+                                        <span style="font-size: 0.75rem; color: var(--gray-500);">منذ ساعة</span>
+                                    </div>
+                                    <p style="margin: 0; font-size: 0.8rem; color: var(--gray-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">شكراً لك، تم الاتفاق</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-item" onclick="selectChat(3)" style="padding: var(--spacing-md); border-bottom: 1px solid var(--gray-100); cursor: pointer; transition: background-color 0.2s;">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                <div class="avatar" style="width: 50px; height: 50px; border-radius: 50%; background: var(--warning-100); display: flex; align-items: center; justify-content: center; color: var(--warning-600); font-weight: 600;">
+                                    ع.م
+                                </div>
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-xs);">
+                                        <h4 style="margin: 0; font-size: 0.875rem; color: var(--gray-800);">علي محمود</h4>
+                                        <span style="font-size: 0.75rem; color: var(--gray-500);">أمس</span>
+                                    </div>
+                                    <p style="margin: 0; font-size: 0.8rem; color: var(--gray-600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">متى يمكن المعاينة؟</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Window -->
+                <div class="chat-window" style="background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); display: flex; flex-direction: column;">
+                    
+                    <!-- Chat Header -->
+                    <div class="chat-header" style="padding: var(--spacing-lg); border-bottom: 1px solid var(--gray-200); background: var(--gray-50);">
+                        <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                            <div class="avatar" style="width: 45px; height: 45px; border-radius: 50%; background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-weight: 600;">
+                                م.س
+                            </div>
+                            <div>
+                                <h3 style="margin: 0; color: var(--gray-800); font-size: 1rem;">محمد سالم</h3>
+                                <p style="margin: 0; font-size: 0.875rem; color: var(--success-600);">متصل الآن</p>
+                            </div>
+                            <div style="margin-right: auto; display: flex; gap: var(--spacing-sm);">
+                                <button class="btn btn-ghost" onclick="makeCall()">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                                <button class="btn btn-ghost" onclick="viewProfile()">
+                                    <i class="fas fa-info-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="messages-area" style="flex: 1; padding: var(--spacing-lg); overflow-y: auto; background: linear-gradient(to bottom, #f8fafc, #f1f5f9);">
+                        
+                        <!-- Message from other user -->
+                        <div class="message received" style="margin-bottom: var(--spacing-md); display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                            <div class="avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-weight: 600; font-size: 0.8rem;">
+                                م.س
+                            </div>
+                            <div>
+                                <div class="message-bubble" style="background: white; padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-xs); max-width: 300px;">
+                                    <p style="margin: 0; color: var(--gray-800);">السلام عليكم، هل الآيفون 15 برو ماكس متوفر؟</p>
+                                </div>
+                                <div class="message-time" style="font-size: 0.75rem; color: var(--gray-500); margin-top: var(--spacing-xs); margin-right: var(--spacing-sm);">
+                                    منذ 10 دقائق
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Message from current user -->
+                        <div class="message sent" style="margin-bottom: var(--spacing-md); display: flex; justify-content: flex-end;">
+                            <div>
+                                <div class="message-bubble" style="background: var(--primary-600); color: white; padding: var(--spacing-md); border-radius: var(--radius-md); max-width: 300px;">
+                                    <p style="margin: 0;">وعليكم السلام، نعم متوفر والحمد لله</p>
+                                </div>
+                                <div class="message-time" style="font-size: 0.75rem; color: var(--gray-500); margin-top: var(--spacing-xs); text-align: left;">
+                                    منذ 8 دقائق
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="message received" style="margin-bottom: var(--spacing-md); display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                            <div class="avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-weight: 600; font-size: 0.8rem;">
+                                م.س
+                            </div>
+                            <div>
+                                <div class="message-bubble" style="background: white; padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-xs); max-width: 300px;">
+                                    <p style="margin: 0; color: var(--gray-800);">ممتاز، هل يمكن المعاينة اليوم؟</p>
+                                </div>
+                                <div class="message-time" style="font-size: 0.75rem; color: var(--gray-500); margin-top: var(--spacing-xs); margin-right: var(--spacing-sm);">
+                                    منذ 5 دقائق
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="message sent" style="margin-bottom: var(--spacing-md); display: flex; justify-content: flex-end;">
+                            <div>
+                                <div class="message-bubble" style="background: var(--primary-600); color: white; padding: var(--spacing-md); border-radius: var(--radius-md); max-width: 300px;">
+                                    <p style="margin: 0;">بالطبع، أنا متواجد من الساعة 2 إلى 6 مساءً</p>
+                                </div>
+                                <div class="message-time" style="font-size: 0.75rem; color: var(--gray-500); margin-top: var(--spacing-xs); text-align: left;">
+                                    الآن
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="message-input" style="padding: var(--spacing-lg); border-top: 1px solid var(--gray-200); background: white;">
+                        <div style="display: flex; gap: var(--spacing-sm); align-items: flex-end;">
+                            <button class="btn btn-ghost" onclick="attachFile()">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <div style="flex: 1; position: relative;">
+                                <textarea 
+                                    id="messageInput" 
+                                    placeholder="اكتب رسالتك هنا..." 
+                                    style="width: 100%; min-height: 40px; max-height: 120px; padding: var(--spacing-md); border: 1px solid var(--gray-300); border-radius: var(--radius-md); resize: none; font-family: inherit;"
+                                    onkeypress="handleKeyPress(event)"
+                                ></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>سوق سورية المستعمل</h4>
+                    <p>منصة الإعلانات المبوبة الرائدة في سوريا</p>
+                </div>
+                <div class="footer-section">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#">عن سوق سورية المستعمل</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                        <li><a href="privacy-policy.html">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>الأقسام</h5>
+                    <ul>
+                        <li><a href="#">السيارات</a></li>
+                        <li><a href="#">العقارات</a></li>
+                        <li><a href="#">الإلكترونيات</a></li>
+                        <li><a href="#">الأثاث</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>تابعنا</h5>
+                    <div class="social-links">
+                        <a href="https://facebook.com/syria-market" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://twitter.com/SyriaMarket" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/syria_market" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 سوق سورية المستعمل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Chat functionality
+        function selectChat(chatId) {
+            // Remove active class from all chat items
+            document.querySelectorAll('.chat-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to selected chat
+            event.currentTarget.classList.add('active');
+            
+            // Here you would load the chat messages for the selected chat
+            console.log('Selected chat:', chatId);
+        }
+
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (message) {
+                // Add message to chat
+                addMessageToChat(message, true);
+                messageInput.value = '';
+                
+                // Auto-resize textarea
+                messageInput.style.height = '40px';
+                
+                // Simulate response (in real app, this would be handled by backend)
+                setTimeout(() => {
+                    addMessageToChat('شكراً لك على الرسالة، سأرد عليك قريباً', false);
+                }, 1000);
+            }
+        }
+
+        function addMessageToChat(message, isSent) {
+            const messagesArea = document.querySelector('.messages-area');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isSent ? 'sent' : 'received'}`;
+            
+            if (isSent) {
+                messageDiv.innerHTML = `
+                    <div>
+                        <div class="message-bubble" style="background: var(--primary-600); color: white; padding: var(--spacing-md); border-radius: var(--radius-md); max-width: 300px;">
+                            <p style="margin: 0;">${message}</p>
+                        </div>
+                        <div class="message-time" style="font-size: 0.75rem; color: var(--gray-500); margin-top: var(--spacing-xs); text-align: left;">
+                            الآن
+                        </div>
+                    </div>
+                `;
+                messageDiv.style.cssText = 'margin-bottom: var(--spacing-md); display: flex; justify-content: flex-end;';
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--primary-100); display: flex; align-items: center; justify-content: center; color: var(--primary-600); font-weight: 600; font-size: 0.8rem;">
+                        م.س
+                    </div>
+                    <div>
+                        <div class="message-bubble" style="background: white; padding: var(--spacing-md); border-radius: var(--radius-md); box-shadow: var(--shadow-xs); max-width: 300px;">
+                            <p style="margin: 0; color: var(--gray-800);">${message}</p>
+                        </div>
+                        <div class="message-time" style="font-size: 0.75rem; color: var(--gray-500); margin-top: var(--spacing-xs); margin-right: var(--spacing-sm);">
+                            الآن
+                        </div>
+                    </div>
+                `;
+                messageDiv.style.cssText = 'margin-bottom: var(--spacing-md); display: flex; align-items: flex-start; gap: var(--spacing-sm);';
+            }
+            
+            messagesArea.appendChild(messageDiv);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function makeCall() {
+            alert('ميزة المكالمات ستكون متاحة قريباً');
+        }
+
+        function viewProfile() {
+            alert('عرض الملف الشخصي');
+        }
+
+        function attachFile() {
+            alert('ميزة إرفاق الملفات ستكون متاحة قريباً');
+        }
+
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = '40px';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // Add hover effects to chat items
+        document.querySelectorAll('.chat-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.backgroundColor = 'var(--gray-50)';
+                }
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                if (!this.classList.contains('active')) {
+                    this.style.backgroundColor = 'transparent';
+                }
+            });
+        });
+
+        // Style active chat item
+        document.querySelector('.chat-item.active').style.backgroundColor = 'var(--primary-50)';
+    </script>
+</body>
+</html>

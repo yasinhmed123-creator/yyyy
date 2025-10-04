@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الميزات الجديدة - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/mobile-styles.css">
+    <link rel="stylesheet" href="css/advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .test-section {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-xl);
+            margin: var(--spacing-lg) 0;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .test-title {
+            color: var(--primary-600);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .test-item {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            text-align: center;
+            transition: all var(--transition-fast);
+        }
+        
+        .test-item:hover {
+            background: var(--primary-50);
+            border-color: var(--primary-200);
+            transform: translateY(-2px);
+        }
+        
+        .test-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+            width: 100%;
+            margin-top: var(--spacing-md);
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: var(--spacing-sm);
+        }
+        
+        .status-success {
+            background: var(--success-500);
+        }
+        
+        .status-error {
+            background: var(--error-500);
+        }
+        
+        .status-pending {
+            background: var(--warning-500);
+        }
+        
+        .demo-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .demo-stat {
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+        
+        .demo-stat h3 {
+            font-size: 2rem;
+            margin: 0;
+            font-weight: 700;
+        }
+        
+        .demo-stat p {
+            margin: var(--spacing-sm) 0 0 0;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>سوق سورية المستعمل</h1>
+                </div>
+                
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="ابحث عن أي شيء...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="voice-search-btn" title="البحث الصوتي">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="advanced-search-toggle" title="البحث المتقدم">
+                        <i class="fas fa-sliders-h"></i>
+                    </button>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="location-btn">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>الموقع</span>
+                    </button>
+                    <a href="#" class="btn btn-outline">تسجيل الدخول</a>
+                    <a href="#" class="btn btn-primary">إنشاء حساب</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 120px;">
+        <!-- Dashboard Test -->
+        <section class="test-section">
+            <h2 class="test-title">
+                <i class="fas fa-chart-line"></i>
+                اختبار لوحة المعلومات والإحصائيات الحية
+            </h2>
+            <div class="demo-stats">
+                <div class="demo-stat">
+                    <h3 data-stat="active-ads">1,234</h3>
+                    <p>إعلان نشط</p>
+                </div>
+                <div class="demo-stat">
+                    <h3 data-stat="registered-users">5,678</h3>
+                    <p>مستخدم مسجل</p>
+                </div>
+                <div class="demo-stat">
+                    <h3 data-stat="completed-deals">890</h3>
+                    <p>صفقة مكتملة</p>
+                </div>
+                <div class="demo-stat">
+                    <h3 data-stat="user-ratings">4.8</h3>
+                    <p>تقييم المستخدمين</p>
+                </div>
+            </div>
+            <p>الإحصائيات أعلاه يتم تحديثها تلقائياً كل 5 ثوانٍ <span class="status-indicator status-success"></span></p>
+        </section>
+
+        <!-- Advanced Features Test -->
+        <section class="test-section">
+            <h2 class="test-title">
+                <i class="fas fa-magic"></i>
+                اختبار الميزات المتقدمة
+            </h2>
+            <div class="test-grid">
+                <div class="test-item">
+                    <i class="fas fa-search-plus" style="font-size: 2rem; color: var(--primary-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>البحث المتقدم</h3>
+                    <p>اختبر البحث المتقدم مع الفلاتر والاقتراحات التلقائية</p>
+                    <button class="test-button" onclick="testAdvancedSearch()">اختبار البحث المتقدم</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-microphone" style="font-size: 2rem; color: var(--secondary-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>البحث الصوتي</h3>
+                    <p>جرب البحث باستخدام الصوت</p>
+                    <button class="test-button" onclick="testVoiceSearch()">اختبار البحث الصوتي</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-balance-scale" style="font-size: 2rem; color: var(--accent-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>مقارنة الإعلانات</h3>
+                    <p>قارن بين الإعلانات المختلفة</p>
+                    <button class="test-button" onclick="testComparison()">اختبار المقارنة</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-comments" style="font-size: 2rem; color: var(--success-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>نظام الدردشة</h3>
+                    <p>اختبر نظام الدردشة المباشرة</p>
+                    <button class="test-button" onclick="testChat()">اختبار الدردشة</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-bell" style="font-size: 2rem; color: var(--warning-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>الإشعارات</h3>
+                    <p>اختبر نظام الإشعارات المختلفة</p>
+                    <button class="test-button" onclick="testNotifications()">اختبار الإشعارات</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-share-alt" style="font-size: 2rem; color: var(--primary-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>المشاركة الاجتماعية</h3>
+                    <p>شارك الإعلانات على وسائل التواصل</p>
+                    <button class="test-button" onclick="testSocialShare()">اختبار المشاركة</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Features Test -->
+        <section class="test-section">
+            <h2 class="test-title">
+                <i class="fas fa-mobile-alt"></i>
+                اختبار ميزات الموبايل
+            </h2>
+            <div class="test-grid">
+                <div class="test-item">
+                    <i class="fas fa-hand-paper" style="font-size: 2rem; color: var(--primary-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>اللمس والسحب</h3>
+                    <p>اختبر إيماءات اللمس والسحب</p>
+                    <button class="test-button" onclick="testTouchGestures()">اختبار الإيماءات</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-sync-alt" style="font-size: 2rem; color: var(--secondary-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>السحب للتحديث</h3>
+                    <p>اسحب لأسفل لتحديث المحتوى</p>
+                    <button class="test-button" onclick="testPullToRefresh()">اختبار التحديث</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-plus-circle" style="font-size: 2rem; color: var(--accent-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>الزر العائم</h3>
+                    <p>اختبر الزر العائم للإجراءات السريعة</p>
+                    <button class="test-button" onclick="testFloatingButton()">اختبار الزر العائم</button>
+                </div>
+                
+                <div class="test-item">
+                    <i class="fas fa-wifi" style="font-size: 2rem; color: var(--success-500); margin-bottom: var(--spacing-md);"></i>
+                    <h3>العمل بدون إنترنت</h3>
+                    <p>اختبر الميزات بدون اتصال</p>
+                    <button class="test-button" onclick="testOfflineMode()">اختبار وضع عدم الاتصال</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Scheme Test -->
+        <section class="test-section">
+            <h2 class="test-title">
+                <i class="fas fa-palette"></i>
+                اختبار نظام الألوان الجديد
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--spacing-md);">
+                <div style="background: var(--gradient-primary); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center;">
+                    <h4>Primary Gradient</h4>
+                </div>
+                <div style="background: var(--gradient-secondary); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center;">
+                    <h4>Secondary Gradient</h4>
+                </div>
+                <div style="background: var(--gradient-accent); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center;">
+                    <h4>Accent Gradient</h4>
+                </div>
+                <div style="background: var(--success-500); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center;">
+                    <h4>Success</h4>
+                </div>
+                <div style="background: var(--warning-500); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: center;">
+                    <h4>Warning</h4>
+                </div>
+                <div style="background: var(--error-500); color: white; padding: var(--spacing-lg); border-radius: var(--radius-lg); text-align: var(--spacing-lg); text-align: center;">
+                    <h4>Error</h4>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Compare Counter -->
+    <div class="compare-counter" style="display: none;">
+        <button class="compare-floating-btn">
+            <i class="fas fa-balance-scale"></i>
+            <span class="count">0</span>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/dashboard-connector.js"></script>
+    <script src="js/mobile-features.js"></script>
+    <script src="js/advanced-features.js"></script>
+    
+    <script>
+        // Test Functions
+        function testAdvancedSearch() {
+            if (window.AdvancedFeatures) {
+                const advanced = new AdvancedFeatures();
+                advanced.setupAdvancedSearch();
+                document.querySelector('.advanced-search-toggle').click();
+                showNotification('تم تفعيل البحث المتقدم!', 'success');
+            } else {
+                showNotification('خطأ في تحميل ميزة البحث المتقدم', 'error');
+            }
+        }
+        
+        function testVoiceSearch() {
+            if (window.AdvancedFeatures) {
+                const advanced = new AdvancedFeatures();
+                advanced.setupVoiceSearch();
+                document.querySelector('.voice-search-btn').click();
+                showNotification('تم تفعيل البحث الصوتي!', 'success');
+            } else {
+                showNotification('خطأ في تحميل ميزة البحث الصوتي', 'error');
+            }
+        }
+        
+        function testComparison() {
+            if (window.AdvancedFeatures) {
+                const advanced = new AdvancedFeatures();
+                advanced.setupImageComparison();
+                document.querySelector('.compare-counter').style.display = 'block';
+                showNotification('تم تفعيل نظام المقارنة!', 'success');
+            } else {
+                showNotification('خطأ في تحميل نظام المقارنة', 'error');
+            }
+        }
+        
+        function testChat() {
+            if (window.AdvancedFeatures) {
+                const advanced = new AdvancedFeatures();
+                advanced.setupChatSystem();
+                showNotification('تم تفعيل نظام الدردشة!', 'success');
+            } else {
+                showNotification('خطأ في تحميل نظام الدردشة', 'error');
+            }
+        }
+        
+        function testNotifications() {
+            showNotification('هذا إشعار نجح!', 'success');
+            setTimeout(() => showNotification('هذا إشعار تحذيري!', 'warning'), 1000);
+            setTimeout(() => showNotification('هذا إشعار خطأ!', 'error'), 2000);
+            setTimeout(() => showNotification('هذا إشعار معلوماتي!', 'info'), 3000);
+        }
+        
+        function testSocialShare() {
+            if (window.AdvancedFeatures) {
+                const advanced = new AdvancedFeatures();
+                advanced.setupSocialSharing();
+                showNotification('تم تفعيل المشاركة الاجتماعية!', 'success');
+            } else {
+                showNotification('خطأ في تحميل ميزة المشاركة', 'error');
+            }
+        }
+        
+        function testTouchGestures() {
+            if (window.MobileFeatures) {
+                const mobile = new MobileFeatures();
+                mobile.setupTouchGestures();
+                showNotification('تم تفعيل إيماءات اللمس!', 'success');
+            } else {
+                showNotification('خطأ في تحميل إيماءات اللمس', 'error');
+            }
+        }
+        
+        function testPullToRefresh() {
+            if (window.MobileFeatures) {
+                const mobile = new MobileFeatures();
+                mobile.setupPullToRefresh();
+                showNotification('تم تفعيل السحب للتحديث!', 'success');
+            } else {
+                showNotification('خطأ في تحميل ميزة السحب للتحديث', 'error');
+            }
+        }
+        
+        function testFloatingButton() {
+            if (window.MobileFeatures) {
+                const mobile = new MobileFeatures();
+                mobile.setupFloatingActionButton();
+                showNotification('تم تفعيل الزر العائم!', 'success');
+            } else {
+                showNotification('خطأ في تحميل الزر العائم', 'error');
+            }
+        }
+        
+        function testOfflineMode() {
+            if (window.MobileFeatures) {
+                const mobile = new MobileFeatures();
+                mobile.setupOfflineSupport();
+                showNotification('تم تفعيل وضع عدم الاتصال!', 'success');
+            } else {
+                showNotification('خطأ في تحميل وضع عدم الاتصال', 'error');
+            }
+        }
+        
+        function showNotification(message, type = 'info') {
+            if (window.AdvancedFeatures) {
+                const advanced = new AdvancedFeatures();
+                advanced.showNotification(message, type);
+            } else {
+                alert(message);
+            }
+        }
+        
+        // Initialize all features on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Dashboard
+            if (window.DashboardConnector) {
+                const dashboard = new DashboardConnector();
+                dashboard.init();
+                console.log('✅ Dashboard Connector initialized');
+            }
+            
+            // Initialize Mobile Features
+            if (window.MobileFeatures) {
+                const mobile = new MobileFeatures();
+                mobile.init();
+                console.log('✅ Mobile Features initialized');
+            }
+            
+            // Initialize Advanced Features
+            if (window.AdvancedFeatures) {
+                const advanced = new AdvancedFeatures();
+                advanced.init();
+                console.log('✅ Advanced Features initialized');
+            }
+            
+            showNotification('تم تحميل جميع الميزات بنجاح!', 'success');
+        });
+    </script>
+</body>
+</html>

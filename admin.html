@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الإدارة - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/advanced-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: calc(100vh - 80px);
+            gap: 0;
+        }
+
+        .admin-sidebar {
+            background: var(--gray-900);
+            color: white;
+            padding: var(--spacing-lg);
+        }
+
+        .admin-sidebar .logo {
+            color: var(--primary-400);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-700);
+        }
+
+        .admin-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-nav li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .admin-nav a {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            color: var(--gray-300);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+        }
+
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: var(--primary-600);
+            color: white;
+        }
+
+        .admin-main {
+            padding: var(--spacing-xl);
+            background: var(--gray-50);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--gray-600);
+        }
+
+        .logout-btn {
+            background: var(--danger-600);
+            color: white;
+            border: none;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            transition: all 0.2s;
+            margin-right: var(--spacing-md);
+        }
+
+        .logout-btn:hover {
+            background: var(--danger-700);
+            transform: translateY(-1px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .stat-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary-600);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--success-600);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning-600);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger-600);
+        }
+
+        .stat-card.info {
+            border-left-color: #3b82f6;
+        }
+
+        .stat-card.secondary {
+            border-left-color: #6b7280;
+        }
+
+        .stat-card.primary {
+            border-left-color: var(--primary-600);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .stat-icon {
+            float: left;
+            font-size: 2rem;
+            color: var(--primary-600);
+            opacity: 0.7;
+        }
+
+        .admin-table {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: var(--gray-50);
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-content {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: var(--spacing-md);
+            text-align: right;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .table th {
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .status-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: var(--success-100);
+            color: var(--success-700);
+        }
+
+        .status-pending {
+            background: var(--warning-100);
+            color: var(--warning-700);
+        }
+
+        .status-blocked {
+            background: var(--danger-100);
+            color: var(--danger-700);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-sm {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-sidebar {
+                display: none;
+            }
+        }
+
+        /* Settings Styles */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .settings-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--gray-200);
+        }
+
+        .settings-card h3 {
+            color: var(--gray-800);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .settings-card h3 i {
+            color: var(--primary-600);
+        }
+
+        .settings-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .settings-options .btn {
+            justify-content: flex-start;
+            text-align: right;
+        }
+
+        .settings-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .settings-form .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .settings-form label {
+            font-weight: 500;
+            color: var(--gray-700);
+            font-size: 0.875rem;
+        }
+
+        .settings-form .form-control {
+            padding: var(--spacing-sm);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            transition: border-color 0.2s;
+        }
+
+        .settings-form .form-control:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Subscription Section Styles */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-200);
+        }
+
+        .stat-item .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-item .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .packages-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .package-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-200);
+        }
+
+        .package-info h4 {
+            margin: 0 0 var(--spacing-xs) 0;
+            color: var(--gray-800);
+            font-size: 1rem;
+        }
+
+        .package-info p {
+            margin: 0;
+            color: var(--gray-600);
+            font-size: 0.875rem;
+        }
+
+        .package-info span {
+            font-weight: 600;
+            color: var(--primary-600);
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Layout -->
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="logo">
+                <i class="fas fa-cog"></i>
+                لوحة التحكم
+            </div>
+            
+            <nav>
+                <ul class="admin-nav">
+                    <li><a href="#dashboard" class="nav-link active" onclick="showSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        الرئيسية
+                    </a></li>
+                    <li><a href="#ads" class="nav-link" onclick="showSection('ads')">
+                        <i class="fas fa-bullhorn"></i>
+                        إدارة الإعلانات
+                    </a></li>
+                    <li><a href="#users" class="nav-link" onclick="showSection('users')">
+                        <i class="fas fa-users"></i>
+                        إدارة المستخدمين
+                    </a></li>
+                    <li><a href="#categories" class="nav-link" onclick="showSection('categories')">
+                        <i class="fas fa-tags"></i>
+                        إدارة الفئات
+                    </a></li>
+                    <li><a href="#cities" class="nav-link" onclick="showSection('cities')">
+                        <i class="fas fa-map-marker-alt"></i>
+                        إدارة المدن
+                    </a></li>
+                    <li><a href="#subscriptions" class="nav-link" onclick="showSection('subscriptions')">
+                        <i class="fas fa-crown"></i>
+                        إدارة الاشتراكات
+                    </a></li>
+                    <li><a href="#social-media" class="nav-link" onclick="showSection('social-media')">
+                        <i class="fas fa-share-alt"></i>
+                        حسابات التواصل
+                    </a></li>
+                    <li><a href="#ads-management" class="nav-link" onclick="showSection('ads-management')">
+                        <i class="fas fa-ad"></i>
+                        إدارة الإعلانات
+                    </a></li>
+                    <li><a href="#reports" class="nav-link" onclick="showSection('reports')">
+                        <i class="fas fa-flag"></i>
+                        البلاغات
+                    </a></li>
+                    <li><a href="#settings" class="nav-link" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        الإعدادات
+                    </a></li>
+                    <li><a href="index.html">
+                        <i class="fas fa-home"></i>
+                        العودة للموقع
+                    </a></li>
+                    <li><a href="login.html" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="admin-section">
+                <div class="admin-header">
+                    <h1>لوحة التحكم الرئيسية</h1>
+                    <div class="admin-user">
+                        <i class="fas fa-user-shield"></i>
+                        <span>مرحباً، المدير</span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="stat-number" id="admin-total-ads">1,247</div>
+                        <div class="stat-label">إجمالي الإعلانات</div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" id="admin-total-users">856</div>
+                        <div class="stat-label">المستخدمين النشطين</div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-number" id="admin-active-ads">23</div>
+                        <div class="stat-label">إعلانات في الانتظار</div>
+                    </div>
+                    
+                    <div class="stat-card danger">
+                        <div class="stat-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">بلاغات جديدة</div>
+                    </div>
+
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">الفئات النشطة</div>
+                    </div>
+
+                    <div class="stat-card secondary">
+                        <div class="stat-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">المدن المتاحة</div>
+                    </div>
+
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div class="stat-number" id="admin-new-users">5</div>
+                        <div class="stat-label">مستخدمين جدد اليوم</div>
+                    </div>
+
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-number" id="admin-today-views">12,456</div>
+                        <div class="stat-label">زيارات اليوم</div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>النشاطات الأخيرة</h3>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-refresh"></i>
+                            تحديث
+                        </button>
+                    </div>
+                    <div class="table-content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>النشاط</th>
+                                    <th>المستخدم</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>إضافة إعلان جديد - آيفون 15 برو</td>
+                                    <td>أحمد محمد</td>
+                                    <td>منذ 5 دقائق</td>
+                                    <td><span class="status-badge status-pending">في الانتظار</span></td>
+                                </tr>
+                                <tr>
+                                    <td>تسجيل مستخدم جديد</td>
+                                    <td>فاطمة أحمد</td>
+                                    <td>منذ 15 دقيقة</td>
+                                    <td><span class="status-badge status-active">مفعل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>بلاغ على إعلان</td>
+                                    <td>محمد سالم</td>
+                                    <td>منذ 30 دقيقة</td>
+                                    <td><span class="status-badge status-pending">قيد المراجعة</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscriptions Management Section -->
+            <div id="subscriptions" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>إدارة الاشتراكات</h1>
+                </div>
+                
+                <div class="settings-grid">
+                    <!-- إدارة الاشتراكات -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-crown"></i> إدارة الاشتراكات والرصيد</h3>
+                        <div class="settings-options">
+                            <button class="btn btn-warning" onclick="manageSubscriptions()">
+                                <i class="fas fa-crown"></i> إدارة الاشتراكات والرصيد
+                            </button>
+                            <button class="btn btn-success" onclick="editPackagePrices()">
+                                <i class="fas fa-dollar-sign"></i> تعديل أسعار الباقات
+                            </button>
+                            <button class="btn btn-info" onclick="viewSubscriptionStats()">
+                                <i class="fas fa-chart-bar"></i> إحصائيات الاشتراكات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- إحصائيات الاشتراكات -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-chart-pie"></i> إحصائيات الاشتراكات</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">156</div>
+                                <div class="stat-label">إجمالي المشتركين</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">89</div>
+                                <div class="stat-label">اشتراك شهري</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">67</div>
+                                <div class="stat-label">اشتراك سنوي</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">$12,450</div>
+                                <div class="stat-label">إجمالي الإيرادات</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- إدارة الباقات -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-box"></i> إدارة الباقات</h3>
+                        <div class="packages-list">
+                            <div class="package-item">
+                                <div class="package-info">
+                                    <h4>الباقة الشهرية</h4>
+                                    <p>السعر الحالي: <span id="currentMonthlyPrice">$29</span></p>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="editPackagePrice('monthly')">
+                                    <i class="fas fa-edit"></i> تعديل
+                                </button>
+                            </div>
+                            <div class="package-item">
+                                <div class="package-info">
+                                    <h4>الباقة السنوية</h4>
+                                    <p>السعر الحالي: <span id="currentYearlyPrice">$299</span></p>
+                                </div>
+                                <button class="btn btn-primary btn-sm" onclick="editPackagePrice('yearly')">
+                                    <i class="fas fa-edit"></i> تعديل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ads Management Section -->
+            <div id="ads" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>إدارة الإعلانات</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" onclick="exportAds()">
+                            <i class="fas fa-download"></i>
+                            تصدير
+                        </button>
+                        <button class="btn btn-primary" onclick="addNewAd()">
+                            <i class="fas fa-plus"></i>
+                            إضافة إعلان
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>جميع الإعلانات</h3>
+                        <div class="table-filters">
+                            <select class="form-input" onchange="filterAds(this.value)">
+                                <option value="all">جميع الإعلانات</option>
+                                <option value="active">نشطة</option>
+                                <option value="pending">في الانتظار</option>
+                                <option value="blocked">محظورة</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>العنوان</th>
+                                    <th>المستخدم</th>
+                                    <th>الفئة</th>
+                                    <th>السعر</th>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>آيفون 15 برو ماكس - حالة ممتازة</td>
+                                    <td>أحمد محمد</td>
+                                    <td>هواتف</td>
+                                    <td>4,500 ل.س</td>
+                                    <td>2024-01-15</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-outline btn-sm" onclick="viewAd(1)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-primary btn-sm" onclick="editAd(1)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteAd(1)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>تويوتا كامري 2020 - فل أوبشن</td>
+                                    <td>سالم أحمد</td>
+                                    <td>سيارات</td>
+                                    <td>85,000 ل.س</td>
+                                    <td>2024-01-14</td>
+                                    <td><span class="status-badge status-pending">في الانتظار</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-success btn-sm" onclick="approveAd(2)">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="rejectAd(2)">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Management Section -->
+            <div id="users" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>إدارة المستخدمين</h1>
+                    <button class="btn btn-primary" onclick="addNewUser()">
+                        <i class="fas fa-user-plus"></i>
+                        إضافة مستخدم
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>جميع المستخدمين</h3>
+                        <input type="search" class="form-input" placeholder="البحث عن مستخدم..." onkeyup="searchUsers(this.value)">
+                    </div>
+                    <div class="table-content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>تاريخ التسجيل</th>
+                                    <th>الرصيد</th>
+                                    <th>الاشتراك</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>أحمد محمد</td>
+                                    <td>ahmed@example.com</td>
+                                    <td>0123456789</td>
+                                    <td>2024-01-10</td>
+                                    <td>$250</td>
+                                    <td><span class="status-badge status-active">مشترك مميز</span></td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-outline btn-sm" onclick="viewUser(1)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-primary btn-sm" onclick="manageUserBalance(1)">
+                                                <i class="fas fa-wallet"></i>
+                                            </button>
+                                            <button class="btn btn-success btn-sm" onclick="manageUserSubscription(1)">
+                                                <i class="fas fa-crown"></i>
+                                            </button>
+                                            <button class="btn btn-warning btn-sm" onclick="blockUser(1)">
+                                                <i class="fas fa-ban"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteUser(1)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>فاطمة أحمد</td>
+                                    <td>fatima@example.com</td>
+                                    <td>0987654321</td>
+                                    <td>2024-01-12</td>
+                                    <td>$0</td>
+                                    <td><span class="status-badge status-inactive">غير مشترك</span></td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-outline btn-sm" onclick="viewUser(2)">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-primary btn-sm" onclick="manageUserBalance(2)">
+                                                <i class="fas fa-wallet"></i>
+                                            </button>
+                                            <button class="btn btn-success btn-sm" onclick="manageUserSubscription(2)">
+                                                <i class="fas fa-crown"></i>
+                                            </button>
+                                            <button class="btn btn-warning btn-sm" onclick="blockUser(2)">
+                                                <i class="fas fa-ban"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteUser(2)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Management Section -->
+            <div id="categories" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>إدارة الفئات</h1>
+                    <button class="btn btn-primary" onclick="addNewCategory()">
+                        <i class="fas fa-plus"></i>
+                        إضافة فئة جديدة
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>جميع الفئات</h3>
+                        <input type="search" class="form-input" placeholder="البحث عن فئة..." onkeyup="searchCategories(this.value)">
+                    </div>
+                    <div class="table-content">
+                        <table class="table" id="categoriesTable">
+                            <thead>
+                                <tr>
+                                    <th>الرمز</th>
+                                    <th>اسم الفئة</th>
+                                    <th>اسم الفئة بالإنجليزية</th>
+                                    <th>عدد الإعلانات</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-category="phones">
+                                    <td><i class="fas fa-mobile-alt" style="color: var(--primary-600);"></i></td>
+                                    <td class="category-name">هواتف</td>
+                                    <td class="category-name-en">phones</td>
+                                    <td>342</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCategory('phones', 'هواتف')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCategory('phones')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="cars">
+                                    <td><i class="fas fa-car" style="color: var(--success-600);"></i></td>
+                                    <td class="category-name">سيارات</td>
+                                    <td class="category-name-en">cars</td>
+                                    <td>156</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCategory('cars', 'سيارات')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCategory('cars')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="real-estate">
+                                    <td><i class="fas fa-home" style="color: var(--warning-600);"></i></td>
+                                    <td class="category-name">عقارات</td>
+                                    <td class="category-name-en">real-estate</td>
+                                    <td>89</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCategory('real-estate', 'عقارات')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCategory('real-estate')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="furniture">
+                                    <td><i class="fas fa-couch" style="color: var(--danger-600);"></i></td>
+                                    <td class="category-name">أثاث</td>
+                                    <td class="category-name-en">furniture</td>
+                                    <td>67</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCategory('furniture', 'أثاث')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCategory('furniture')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="electronics">
+                                    <td><i class="fas fa-tv" style="color: var(--info-600);"></i></td>
+                                    <td class="category-name">إلكترونيات</td>
+                                    <td class="category-name-en">electronics</td>
+                                    <td>234</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCategory('electronics', 'إلكترونيات')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCategory('electronics')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-category="clothing">
+                                    <td><i class="fas fa-tshirt" style="color: var(--purple-600);"></i></td>
+                                    <td class="category-name">ملابس</td>
+                                    <td class="category-name-en">clothing</td>
+                                    <td>123</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCategory('clothing', 'ملابس')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCategory('clothing')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cities Management Section -->
+            <div id="cities" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>إدارة المدن</h1>
+                    <button class="btn btn-primary" onclick="addNewCity()">
+                        <i class="fas fa-plus"></i>
+                        إضافة مدينة جديدة
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>جميع المدن</h3>
+                        <input type="search" class="form-input" placeholder="البحث عن مدينة..." onkeyup="searchCities(this.value)">
+                    </div>
+                    <div class="table-content">
+                        <table class="table" id="citiesTable">
+                            <thead>
+                                <tr>
+                                    <th>اسم المدينة</th>
+                                    <th>اسم المدينة بالإنجليزية</th>
+                                    <th>عدد الإعلانات</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-city="damascus">
+                                    <td class="city-name">دمشق</td>
+                                    <td class="city-name-en">damascus</td>
+                                    <td>456</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCity('damascus', 'دمشق')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCity('damascus')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-city="aleppo">
+                                    <td class="city-name">حلب</td>
+                                    <td class="city-name-en">aleppo</td>
+                                    <td>234</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCity('aleppo', 'حلب')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCity('aleppo')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-city="homs">
+                                    <td class="city-name">حمص</td>
+                                    <td class="city-name-en">homs</td>
+                                    <td>167</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCity('homs', 'حمص')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCity('homs')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-city="hama">
+                                    <td class="city-name">حماة</td>
+                                    <td class="city-name-en">hama</td>
+                                    <td>89</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCity('hama', 'حماة')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCity('hama')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-city="lattakia">
+                                    <td class="city-name">اللاذقية</td>
+                                    <td class="city-name-en">lattakia</td>
+                                    <td>145</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCity('lattakia', 'اللاذقية')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCity('lattakia')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-city="tartus">
+                                    <td class="city-name">طرطوس</td>
+                                    <td class="city-name-en">tartus</td>
+                                    <td>78</td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editCity('tartus', 'طرطوس')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteCity('tartus')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Management Section -->
+            <div id="social-media" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>إدارة حسابات التواصل الاجتماعي</h1>
+                    <button class="btn btn-primary" onclick="addNewSocialAccount()">
+                        <i class="fas fa-plus"></i>
+                        إضافة حساب جديد
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>حسابات التواصل الاجتماعي</h3>
+                    </div>
+                    <div class="table-content">
+                        <table class="table" id="socialMediaTable">
+                            <thead>
+                                <tr>
+                                    <th>المنصة</th>
+                                    <th>اسم الحساب</th>
+                                    <th>الرابط</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-platform="facebook">
+                                    <td>
+                                        <i class="fab fa-facebook" style="color: #1877f2; margin-left: 8px;"></i>
+                                        فيسبوك
+                                    </td>
+                                    <td class="social-username">سوق سورية المستعمل</td>
+                                    <td class="social-url">
+                                        <a href="https://facebook.com/syria-market" target="_blank" style="color: var(--primary-600); text-decoration: none;">
+                                            https://facebook.com/syria-market
+                                        </a>
+                                    </td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editSocialAccount('facebook')" title="تعديل">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-success btn-sm" onclick="viewSocialAccount('facebook')" title="عرض">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteSocialAccount('facebook')" title="حذف">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-platform="instagram">
+                                    <td>
+                                        <i class="fab fa-instagram" style="color: #e4405f; margin-left: 8px;"></i>
+                                        إنستغرام
+                                    </td>
+                                    <td class="social-username">@syria_market</td>
+                                    <td class="social-url">
+                                        <a href="https://instagram.com/syria_market" target="_blank" style="color: var(--primary-600); text-decoration: none;">
+                                            https://instagram.com/syria_market
+                                        </a>
+                                    </td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editSocialAccount('instagram')" title="تعديل">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-success btn-sm" onclick="viewSocialAccount('instagram')" title="عرض">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteSocialAccount('instagram')" title="حذف">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-platform="twitter">
+                                    <td>
+                                        <i class="fab fa-twitter" style="color: #1da1f2; margin-left: 8px;"></i>
+                                        تويتر
+                                    </td>
+                                    <td class="social-username">@SyriaMarket</td>
+                                    <td class="social-url">
+                                        <a href="https://twitter.com/SyriaMarket" target="_blank" style="color: var(--primary-600); text-decoration: none;">
+                                            https://twitter.com/SyriaMarket
+                                        </a>
+                                    </td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editSocialAccount('twitter')" title="تعديل">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-success btn-sm" onclick="viewSocialAccount('twitter')" title="عرض">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteSocialAccount('twitter')" title="حذف">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-platform="telegram">
+                                    <td>
+                                        <i class="fab fa-telegram" style="color: #0088cc; margin-left: 8px;"></i>
+                                        تيليغرام
+                                    </td>
+                                    <td class="social-username">@SyriaMarketChannel</td>
+                                    <td class="social-url">
+                                        <a href="https://t.me/SyriaMarketChannel" target="_blank" style="color: var(--primary-600); text-decoration: none;">
+                                            https://t.me/SyriaMarketChannel
+                                        </a>
+                                    </td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editSocialAccount('telegram')" title="تعديل">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-success btn-sm" onclick="viewSocialAccount('telegram')" title="عرض">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteSocialAccount('telegram')" title="حذف">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr data-platform="whatsapp">
+                                    <td>
+                                        <i class="fab fa-whatsapp" style="color: #25d366; margin-left: 8px;"></i>
+                                        واتساب
+                                    </td>
+                                    <td class="social-username">سوق سورية</td>
+                                    <td class="social-url">
+                                        <a href="https://wa.me/963123456789" target="_blank" style="color: var(--primary-600); text-decoration: none;">
+                                            https://wa.me/963123456789
+                                        </a>
+                                    </td>
+                                    <td><span class="status-badge status-active">نشط</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn btn-primary btn-sm" onclick="editSocialAccount('whatsapp')" title="تعديل">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-success btn-sm" onclick="viewSocialAccount('whatsapp')" title="عرض">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn btn-danger btn-sm" onclick="deleteSocialAccount('whatsapp')" title="حذف">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ads Management Section -->
+            <div id="ads-management" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>إدارة إعلانات أدسنس</h1>
+                    <button class="btn btn-primary" onclick="addNewAd()">
+                        <i class="fas fa-plus"></i>
+                        إضافة إعلان جديد
+                    </button>
+                </div>
+
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h3>الإعلانات المضافة</h3>
+                    </div>
+                    <div class="table-content">
+                        <table class="table" id="adsTable">
+                            <thead>
+                                <tr>
+                                    <th>اسم الإعلان</th>
+                                    <th>الموقع</th>
+                                    <th>النوع</th>
+                                    <th>الحالة</th>
+                                    <th>تاريخ الإضافة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adsTableBody">
+                                <!-- Ads will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="settings" class="admin-section" style="display: none;">
+                <div class="admin-header">
+                    <h1>الإعدادات العامة</h1>
+                </div>
+                
+                <div class="settings-grid">
+                    <!-- المحتوى القانوني -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-file-contract"></i> المحتوى القانوني</h3>
+                        <div class="settings-options">
+                            <button class="btn btn-primary" onclick="editTermsConditions()">
+                                <i class="fas fa-edit"></i> تعديل الشروط والأحكام
+                            </button>
+                            <button class="btn btn-primary" onclick="editPrivacyPolicy()">
+                                <i class="fas fa-shield-alt"></i> تعديل سياسة الخصوصية
+                            </button>
+                            <button class="btn btn-primary" onclick="editUsagePolicy()">
+                                <i class="fas fa-book"></i> تعديل سياسة الاستخدام
+                            </button>
+                            <button class="btn btn-primary" onclick="editCopyright()">
+                                <i class="fas fa-copyright"></i> تعديل حقوق النشر
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- معلومات الاتصال -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-phone"></i> معلومات الاتصال</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>رقم الهاتف:</label>
+                                <input type="tel" id="phoneNumber" class="form-control" placeholder="+966 50 123 4567">
+                            </div>
+                            <div class="form-group">
+                                <label>البريد الإلكتروني:</label>
+                                <input type="email" id="contactEmail" class="form-control" placeholder="info@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>العنوان:</label>
+                                <textarea id="address" class="form-control" rows="3" placeholder="العنوان الكامل"></textarea>
+                            </div>
+                            <button class="btn btn-success" onclick="saveContactInfo()">
+                                <i class="fas fa-save"></i> حفظ معلومات الاتصال
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- الأسئلة الشائعة -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-question-circle"></i> الأسئلة الشائعة</h3>
+                        <div class="settings-options">
+                            <button class="btn btn-primary" onclick="manageFAQ()">
+                                <i class="fas fa-list"></i> إدارة الأسئلة الشائعة
+                            </button>
+                            <button class="btn btn-success" onclick="addNewFAQ()">
+                                <i class="fas fa-plus"></i> إضافة سؤال جديد
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- مركز المساعدة -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-life-ring"></i> مركز المساعدة</h3>
+                        <div class="settings-options">
+                            <button class="btn btn-primary" onclick="manageHelpCenter()">
+                                <i class="fas fa-cogs"></i> إدارة مركز المساعدة
+                            </button>
+                            <button class="btn btn-info" onclick="manageChatSupport()">
+                                <i class="fas fa-comments"></i> إعدادات الدردشة
+                            </button>
+                            <button class="btn btn-success" onclick="addHelpArticle()">
+                                <i class="fas fa-plus"></i> إضافة مقال مساعدة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- إدارة البلاغات -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-flag"></i> إعدادات البلاغات</h3>
+                        <div class="settings-options">
+                            <button class="btn btn-primary" onclick="manageReportTypes()">
+                                <i class="fas fa-list-alt"></i> إدارة أنواع البلاغات
+                            </button>
+                            <button class="btn btn-warning" onclick="viewPendingReports()">
+                                <i class="fas fa-clock"></i> البلاغات المعلقة
+                            </button>
+                            <button class="btn btn-info" onclick="reportSettings()">
+                                <i class="fas fa-cog"></i> إعدادات البلاغات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- إعدادات عامة -->
+                    <div class="settings-card">
+                        <h3><i class="fas fa-cog"></i> إعدادات عامة</h3>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label>اسم الموقع:</label>
+                                <input type="text" id="siteName" class="form-control" placeholder="اسم الموقع">
+                            </div>
+                            <div class="form-group">
+                                <label>وصف الموقع:</label>
+                                <textarea id="siteDescription" class="form-control" rows="3" placeholder="وصف مختصر للموقع"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>لغة الموقع الافتراضية:</label>
+                                <select id="defaultLanguage" class="form-control">
+                                    <option value="ar">العربية</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-success" onclick="saveGeneralSettings()">
+                                <i class="fas fa-save"></i> حفظ الإعدادات العامة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentSection = 'dashboard';
+
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!isAdminLoggedIn()) {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+            
+            // Display admin username
+            const adminUsername = localStorage.getItem('adminUsername') || 'المدير';
+            const adminUserElement = document.querySelector('.admin-user span');
+            if (adminUserElement) {
+                adminUserElement.textContent = `مرحباً، ${adminUsername}`;
+            }
+        });
+
+        function isAdminLoggedIn() {
+            return localStorage.getItem('adminLoggedIn') === 'true';
+        }
+
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[onclick="showSection('${sectionId}')"]`).classList.add('active');
+            
+            currentSection = sectionId;
+        }
+
+        // Ads management functions
+        function filterAds(status) {
+            console.log('Filtering ads by:', status);
+            // Implementation would filter the table rows
+        }
+
+        function viewAd(id) {
+            alert(`عرض الإعلان رقم ${id}`);
+        }
+
+        function editAd(id) {
+            alert(`تعديل الإعلان رقم ${id}`);
+        }
+
+        function deleteAd(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الإعلان؟')) {
+                alert(`تم حذف الإعلان رقم ${id}`);
+            }
+        }
+
+        function approveAd(id) {
+            if (confirm('هل تريد الموافقة على هذا الإعلان؟')) {
+                alert(`تم الموافقة على الإعلان رقم ${id}`);
+            }
+        }
+
+        function rejectAd(id) {
+            if (confirm('هل تريد رفض هذا الإعلان؟')) {
+                alert(`تم رفض الإعلان رقم ${id}`);
+            }
+        }
+
+        function addNewAd() {
+            alert('إضافة إعلان جديد');
+        }
+
+        function exportAds() {
+            alert('تصدير الإعلانات');
+        }
+
+        // Users management functions
+        function searchUsers(query) {
+            console.log('Searching users:', query);
+            // Implementation would filter the users table
+        }
+
+        function viewUser(id) {
+            alert(`عرض المستخدم رقم ${id}`);
+        }
+
+        function blockUser(id) {
+            if (confirm('هل تريد حظر هذا المستخدم؟')) {
+                alert(`تم حظر المستخدم رقم ${id}`);
+            }
+        }
+
+        function deleteUser(id) {
+            if (confirm('هل أنت متأكد من حذف هذا المستخدم؟')) {
+                alert(`تم حذف المستخدم رقم ${id}`);
+            }
+        }
+
+        function addNewUser() {
+            alert('إضافة مستخدم جديد');
+        }
+
+        // Cities Management Functions
+        function searchCities(query) {
+            const table = document.getElementById('citiesTable');
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const cityName = rows[i].querySelector('.city-name').textContent;
+                const cityNameEn = rows[i].querySelector('.city-name-en').textContent;
+                
+                if (cityName.includes(query) || cityNameEn.includes(query)) {
+                    rows[i].style.display = '';
+                } else {
+                    rows[i].style.display = 'none';
+                }
+            }
+        }
+
+        function editCity(cityId, cityName) {
+            const newName = prompt(`تعديل اسم المدينة:`, cityName);
+            if (newName && newName !== cityName) {
+                const row = document.querySelector(`[data-city="${cityId}"]`);
+                row.querySelector('.city-name').textContent = newName;
+                alert(`تم تحديث اسم المدينة إلى: ${newName}`);
+            }
+        }
+
+        function deleteCity(cityId) {
+            if (confirm('هل أنت متأكد من حذف هذه المدينة؟')) {
+                const row = document.querySelector(`[data-city="${cityId}"]`);
+                row.remove();
+                alert('تم حذف المدينة بنجاح');
+            }
+        }
+
+        function addNewCity() {
+            const cityName = prompt('اسم المدينة الجديدة:');
+            const cityNameEn = prompt('اسم المدينة بالإنجليزية:');
+            
+            if (cityName && cityNameEn) {
+                const table = document.getElementById('citiesTable').getElementsByTagName('tbody')[0];
+                const newRow = table.insertRow();
+                const cityId = cityNameEn.toLowerCase().replace(/\s+/g, '-');
+                
+                newRow.setAttribute('data-city', cityId);
+                newRow.innerHTML = `
+                    <td class="city-name">${cityName}</td>
+                    <td class="city-name-en">${cityNameEn}</td>
+                    <td>0</td>
+                    <td><span class="status-badge status-active">نشط</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="editCity('${cityId}', '${cityName}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteCity('${cityId}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                alert('تم إضافة المدينة بنجاح');
+            }
+        }
+
+        // Social Media Management Functions
+        function editSocialAccount(platform) {
+            const row = document.querySelector(`[data-platform="${platform}"]`);
+            const currentUsername = row.querySelector('.social-username').textContent;
+            const currentUrl = row.querySelector('.social-url').textContent;
+            const platformName = row.querySelector('td:first-child').textContent.trim();
+            
+            // Create a more detailed edit form
+            const editForm = `
+                <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; margin: 20px auto;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-600);">تعديل حساب ${platformName}</h3>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">اسم الحساب:</label>
+                        <input type="text" id="editUsername" value="${currentUsername}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">رابط الحساب:</label>
+                        <input type="url" id="editUrl" value="${currentUrl}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        <small style="color: #666; font-size: 12px;">مثال: https://facebook.com/username</small>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-weight: bold;">حالة الحساب:</label>
+                        <select id="editStatus" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button onclick="saveEditSocialAccount('${platform}')" style="background: var(--primary-600); color: white; padding: 10px 20px; border: none; border-radius: 4px; margin-left: 10px; cursor: pointer;">حفظ التغييرات</button>
+                        <button onclick="cancelEditSocialAccount()" style="background: #6c757d; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">إلغاء</button>
+                    </div>
+                </div>
+            `;
+            
+            // Create overlay
+            const overlay = document.createElement('div');
+            overlay.id = 'editOverlay';
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+            overlay.innerHTML = editForm;
+            document.body.appendChild(overlay);
+            
+            // Set current status
+            const currentStatus = row.querySelector('.status-badge').classList.contains('status-active') ? 'active' : 'inactive';
+            document.getElementById('editStatus').value = currentStatus;
+        }
+        
+        async function saveEditSocialAccount(platform) {
+            const newUsername = document.getElementById('editUsername').value.trim();
+            const newUrl = document.getElementById('editUrl').value.trim();
+            const newStatus = document.getElementById('editStatus').value;
+            
+            if (!newUsername || !newUrl) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // Validate URL format
+            try {
+                new URL(newUrl);
+            } catch (e) {
+                alert('يرجى إدخال رابط صحيح');
+                return;
+            }
+            
+            // Update UI
+            const row = document.querySelector(`[data-platform="${platform}"]`);
+            row.querySelector('.social-username').textContent = newUsername;
+            const urlLink = row.querySelector('.social-url a');
+            urlLink.href = newUrl;
+            urlLink.textContent = newUrl;
+            
+            // Update status
+            const statusBadge = row.querySelector('.status-badge');
+            statusBadge.className = `status-badge status-${newStatus}`;
+            statusBadge.textContent = newStatus === 'active' ? 'نشط' : 'غير نشط';
+            
+            // Save to JSON file
+            await saveSocialMediaConfig(platform, {
+                username: newUsername,
+                url: newUrl,
+                status: newStatus
+            });
+            
+            cancelEditSocialAccount();
+            alert('تم تحديث الحساب وحفظه بنجاح! سيظهر التغيير في الموقع الأساسي.');
+        }
+        
+        function cancelEditSocialAccount() {
+            const overlay = document.getElementById('editOverlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+
+        function deleteSocialAccount(platform) {
+            if (confirm('هل أنت متأكد من حذف هذا الحساب؟')) {
+                const row = document.querySelector(`[data-platform="${platform}"]`);
+                row.remove();
+                alert('تم حذف الحساب بنجاح');
+            }
+        }
+
+        function addNewSocialAccount() {
+            const platforms = {
+                'facebook': { name: 'فيسبوك', icon: 'fab fa-facebook', color: '#1877f2' },
+                'instagram': { name: 'إنستغرام', icon: 'fab fa-instagram', color: '#e4405f' },
+                'twitter': { name: 'تويتر', icon: 'fab fa-twitter', color: '#1da1f2' },
+                'telegram': { name: 'تيليغرام', icon: 'fab fa-telegram', color: '#0088cc' },
+                'whatsapp': { name: 'واتساب', icon: 'fab fa-whatsapp', color: '#25d366' },
+                'youtube': { name: 'يوتيوب', icon: 'fab fa-youtube', color: '#ff0000' },
+                'linkedin': { name: 'لينكد إن', icon: 'fab fa-linkedin', color: '#0077b5' },
+                'tiktok': { name: 'تيك توك', icon: 'fab fa-tiktok', color: '#000000' },
+                'snapchat': { name: 'سناب شات', icon: 'fab fa-snapchat', color: '#fffc00' },
+                'pinterest': { name: 'بينتيريست', icon: 'fab fa-pinterest', color: '#bd081c' }
+            };
+            
+            // Create advanced add form
+            const addForm = `
+                <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 600px; margin: 20px auto;">
+                    <h3 style="margin-bottom: 25px; color: var(--primary-600); text-align: center;">إضافة حساب تواصل اجتماعي جديد</h3>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">اختر المنصة:</label>
+                        <select id="addPlatform" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                            <option value="">-- اختر المنصة --</option>
+                            ${Object.keys(platforms).map(key => 
+                                `<option value="${key}">${platforms[key].name}</option>`
+                            ).join('')}
+                        </select>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">اسم الحساب:</label>
+                        <input type="text" id="addUsername" placeholder="مثال: @username أو اسم الصفحة" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">رابط الحساب:</label>
+                        <input type="url" id="addUrl" placeholder="https://..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                        <div id="urlExample" style="margin-top: 5px; font-size: 12px; color: #666;"></div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">وصف الحساب (اختياري):</label>
+                        <textarea id="addDescription" placeholder="وصف مختصر عن الحساب..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; height: 80px; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <div style="margin-bottom: 25px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold;">حالة الحساب:</label>
+                        <select id="addStatus" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px;">
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 25px;">
+                        <button onclick="saveNewSocialAccount()" style="background: var(--primary-600); color: white; padding: 12px 25px; border: none; border-radius: 4px; margin-left: 10px; cursor: pointer; font-size: 14px; font-weight: bold;">إضافة الحساب</button>
+                        <button onclick="cancelAddSocialAccount()" style="background: #6c757d; color: white; padding: 12px 25px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">إلغاء</button>
+                    </div>
+                </div>
+            `;
+            
+            // Create overlay
+            const overlay = document.createElement('div');
+            overlay.id = 'addOverlay';
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow-y: auto;
+            `;
+            overlay.innerHTML = addForm;
+            document.body.appendChild(overlay);
+            
+            // Add event listener for platform selection to show URL example
+            document.getElementById('addPlatform').addEventListener('change', function() {
+                const selectedPlatform = this.value;
+                const exampleDiv = document.getElementById('urlExample');
+                
+                if (selectedPlatform && platforms[selectedPlatform]) {
+                    const examples = {
+                        'facebook': 'مثال: https://facebook.com/pagename',
+                        'instagram': 'مثال: https://instagram.com/username',
+                        'twitter': 'مثال: https://twitter.com/username',
+                        'telegram': 'مثال: https://t.me/channelname',
+                        'whatsapp': 'مثال: https://wa.me/963123456789',
+                        'youtube': 'مثال: https://youtube.com/c/channelname',
+                        'linkedin': 'مثال: https://linkedin.com/company/companyname',
+                        'tiktok': 'مثال: https://tiktok.com/@username',
+                        'snapchat': 'مثال: https://snapchat.com/add/username',
+                        'pinterest': 'مثال: https://pinterest.com/username'
+                    };
+                    exampleDiv.textContent = examples[selectedPlatform] || '';
+                } else {
+                    exampleDiv.textContent = '';
+                }
+            });
+        }
+        
+        function saveNewSocialAccount() {
+            const selectedPlatform = document.getElementById('addPlatform').value;
+            const username = document.getElementById('addUsername').value.trim();
+            const url = document.getElementById('addUrl').value.trim();
+            const description = document.getElementById('addDescription').value.trim();
+            const status = document.getElementById('addStatus').value;
+            
+            if (!selectedPlatform || !username || !url) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // Check if platform already exists
+            const existingRow = document.querySelector(`[data-platform="${selectedPlatform}"]`);
+            if (existingRow) {
+                alert('هذه المنصة موجودة بالفعل. يمكنك تعديلها بدلاً من إضافة حساب جديد.');
+                return;
+            }
+            
+            // Validate URL format
+            try {
+                new URL(url);
+            } catch (e) {
+                alert('يرجى إدخال رابط صحيح');
+                return;
+            }
+            
+            const platforms = {
+                'facebook': { name: 'فيسبوك', icon: 'fab fa-facebook', color: '#1877f2' },
+                'instagram': { name: 'إنستغرام', icon: 'fab fa-instagram', color: '#e4405f' },
+                'twitter': { name: 'تويتر', icon: 'fab fa-twitter', color: '#1da1f2' },
+                'telegram': { name: 'تيليغرام', icon: 'fab fa-telegram', color: '#0088cc' },
+                'whatsapp': { name: 'واتساب', icon: 'fab fa-whatsapp', color: '#25d366' },
+                'youtube': { name: 'يوتيوب', icon: 'fab fa-youtube', color: '#ff0000' },
+                'linkedin': { name: 'لينكد إن', icon: 'fab fa-linkedin', color: '#0077b5' },
+                'tiktok': { name: 'تيك توك', icon: 'fab fa-tiktok', color: '#000000' },
+                'snapchat': { name: 'سناب شات', icon: 'fab fa-snapchat', color: '#fffc00' },
+                'pinterest': { name: 'بينتيريست', icon: 'fab fa-pinterest', color: '#bd081c' }
+            };
+            
+            const table = document.getElementById('socialMediaTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            const platform = platforms[selectedPlatform];
+            
+            newRow.setAttribute('data-platform', selectedPlatform);
+            if (description) {
+                newRow.setAttribute('data-description', description);
+            }
+            
+            newRow.innerHTML = `
+                <td>
+                    <i class="${platform.icon}" style="color: ${platform.color}; margin-left: 8px;"></i>
+                    ${platform.name}
+                </td>
+                <td class="social-username">${username}</td>
+                <td class="social-url">
+                    <a href="${url}" target="_blank" style="color: var(--primary-600); text-decoration: none;">
+                        ${url}
+                    </a>
+                </td>
+                <td><span class="status-badge status-${status}">${status === 'active' ? 'نشط' : 'غير نشط'}</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary btn-sm" onclick="editSocialAccount('${selectedPlatform}')" title="تعديل">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-success btn-sm" onclick="viewSocialAccount('${selectedPlatform}')" title="عرض">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteSocialAccount('${selectedPlatform}')" title="حذف">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            `;
+            
+            cancelAddSocialAccount();
+            alert('تم إضافة الحساب بنجاح');
+        }
+        
+        function cancelAddSocialAccount() {
+            const overlay = document.getElementById('addOverlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+        
+        function viewSocialAccount(platform) {
+            const row = document.querySelector(`[data-platform="${platform}"]`);
+            const username = row.querySelector('.social-username').textContent;
+            const url = row.querySelector('.social-url a').href;
+            const description = row.getAttribute('data-description') || 'لا يوجد وصف';
+            const platformName = row.querySelector('td:first-child').textContent.trim();
+            
+            const viewForm = `
+                <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 500px; margin: 20px auto;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-600); text-align: center;">تفاصيل حساب ${platformName}</h3>
+                    
+                    <div style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 4px;">
+                        <strong>اسم الحساب:</strong><br>
+                        <span style="color: #495057;">${username}</span>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 4px;">
+                        <strong>رابط الحساب:</strong><br>
+                        <a href="${url}" target="_blank" style="color: var(--primary-600); word-break: break-all;">${url}</a>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 4px;">
+                        <strong>الوصف:</strong><br>
+                        <span style="color: #495057;">${description}</span>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button onclick="window.open('${url}', '_blank')" style="background: var(--primary-600); color: white; padding: 10px 20px; border: none; border-radius: 4px; margin-left: 10px; cursor: pointer;">زيارة الحساب</button>
+                        <button onclick="cancelViewSocialAccount()" style="background: #6c757d; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">إغلاق</button>
+                    </div>
+                </div>
+            `;
+            
+            const overlay = document.createElement('div');
+            overlay.id = 'viewOverlay';
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 1000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            `;
+            overlay.innerHTML = viewForm;
+            document.body.appendChild(overlay);
+        }
+        
+        function cancelViewSocialAccount() {
+            const overlay = document.getElementById('viewOverlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+
+        // Categories Management Functions
+        function searchCategories(searchTerm) {
+            const table = document.getElementById('categoriesTable');
+            const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+            
+            for (let i = 0; i < rows.length; i++) {
+                const categoryName = rows[i].querySelector('.category-name').textContent;
+                const categoryNameEn = rows[i].querySelector('.category-name-en').textContent;
+                
+                if (categoryName.includes(searchTerm) || categoryNameEn.includes(searchTerm)) {
+                    rows[i].style.display = '';
+                } else {
+                    rows[i].style.display = 'none';
+                }
+            }
+        }
+
+        function editCategory(categoryId, categoryName) {
+            const newName = prompt('تعديل اسم الفئة:', categoryName);
+            if (newName && newName !== categoryName) {
+                const row = document.querySelector(`tr[data-category="${categoryId}"]`);
+                if (row) {
+                    row.querySelector('.category-name').textContent = newName;
+                    alert('تم تحديث الفئة بنجاح');
+                }
+            }
+        }
+
+        function deleteCategory(categoryId) {
+            if (confirm('هل أنت متأكد من حذف هذه الفئة؟')) {
+                const row = document.querySelector(`tr[data-category="${categoryId}"]`);
+                if (row) {
+                    row.remove();
+                    alert('تم حذف الفئة بنجاح');
+                }
+            }
+        }
+
+        function addNewCategory() {
+            const categoryName = prompt('اسم الفئة الجديدة:');
+            if (categoryName) {
+                const categoryNameEn = prompt('اسم الفئة بالإنجليزية:');
+                if (categoryNameEn) {
+                    const iconClass = prompt('رمز الفئة (Font Awesome class):', 'fas fa-tag');
+                    const iconColor = prompt('لون الرمز (CSS color):', 'var(--primary-600)');
+                    
+                    const table = document.getElementById('categoriesTable').getElementsByTagName('tbody')[0];
+                    const newRow = table.insertRow();
+                    const categoryId = categoryNameEn.toLowerCase().replace(/\s+/g, '-');
+                    
+                    newRow.setAttribute('data-category', categoryId);
+                    newRow.innerHTML = `
+                        <td><i class="${iconClass}" style="color: ${iconColor};"></i></td>
+                        <td class="category-name">${categoryName}</td>
+                        <td class="category-name-en">${categoryNameEn}</td>
+                        <td>0</td>
+                        <td><span class="status-badge status-active">نشط</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary btn-sm" onclick="editCategory('${categoryId}', '${categoryName}')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteCategory('${categoryId}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    alert('تم إضافة الفئة الجديدة بنجاح');
+                }
+            }
+        }
+
+        // Configuration management functions
+        async function loadSocialMediaConfig() {
+            try {
+                const response = await fetch('./js/site-config.json');
+                const config = await response.json();
+                return config;
+            } catch (error) {
+                console.error('Error loading config:', error);
+                return null;
+            }
+        }
+
+        async function saveSocialMediaConfig(platform, data) {
+            try {
+                // Load current config
+                let config = await loadSocialMediaConfig();
+                if (!config) {
+                    config = { socialMedia: {}, siteInfo: {}, lastUpdated: new Date().toISOString() };
+                }
+
+                // Update the specific platform
+                config.socialMedia[platform] = data;
+                config.lastUpdated = new Date().toISOString();
+
+                // Save config (in a real application, this would be sent to a server)
+                // For now, we'll store it in localStorage as a fallback
+                localStorage.setItem('siteConfig', JSON.stringify(config));
+                
+                console.log('Configuration saved:', config);
+                return true;
+            } catch (error) {
+                console.error('Error saving config:', error);
+                return false;
+            }
+        }
+
+        async function updateMainSiteLinks() {
+            try {
+                const config = await loadSocialMediaConfig();
+                if (!config) return;
+
+                // This function would update the main site files
+                // In a real application, this would be handled by the server
+                console.log('Updating main site with new config:', config);
+                
+                // Store in localStorage for the main site to read
+                localStorage.setItem('siteConfig', JSON.stringify(config));
+                
+                return true;
+            } catch (error) {
+                console.error('Error updating main site:', error);
+                return false;
+            }
+        }
+
+        function logout() {
+            if (confirm('هل تريد تسجيل الخروج؟')) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Initialize dashboard on load
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('dashboard');
+            loadAds(); // Load ads when page loads
+        });
+
+        // Ads Management Functions
+        let currentEditingAdId = null;
+
+        async function loadAds() {
+            try {
+                const adsConfig = JSON.parse(localStorage.getItem('adsConfig') || '[]');
+                const adsTableBody = document.getElementById('adsTableBody');
+                adsTableBody.innerHTML = '';
+
+                adsConfig.forEach(ad => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${ad.name}</td>
+                        <td>${getPositionName(ad.position)}</td>
+                        <td>${getTypeName(ad.type)}</td>
+                        <td><span class="status-badge ${ad.status === 'active' ? 'status-active' : 'status-inactive'}">${ad.status === 'active' ? 'نشط' : 'غير نشط'}</span></td>
+                        <td>${new Date(ad.dateAdded).toLocaleDateString('ar-SA')}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary btn-sm" onclick="editAd('${ad.id}')" title="تعديل">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-success btn-sm" onclick="viewAd('${ad.id}')" title="عرض">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteAd('${ad.id}')" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    adsTableBody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error loading ads:', error);
+            }
+        }
+
+        function getPositionName(position) {
+            const positions = {
+                'header': 'أعلى الصفحة',
+                'sidebar': 'الشريط الجانبي',
+                'content-top': 'أعلى المحتوى',
+                'content-middle': 'وسط المحتوى',
+                'content-bottom': 'أسفل المحتوى',
+                'footer': 'أسفل الصفحة'
+            };
+            return positions[position] || position;
+        }
+
+        function getTypeName(type) {
+            const types = {
+                'display': 'إعلان عرض',
+                'text': 'إعلان نصي',
+                'responsive': 'إعلان متجاوب',
+                'in-article': 'إعلان داخل المقال',
+                'matched-content': 'محتوى مطابق'
+            };
+            return types[type] || type;
+        }
+
+        function addNewAd() {
+            currentEditingAdId = null;
+            document.getElementById('adModalTitle').textContent = 'إضافة إعلان جديد';
+            document.getElementById('adForm').reset();
+            document.getElementById('addAdModal').style.display = 'flex';
+        }
+
+        function editAd(adId) {
+            const adsConfig = JSON.parse(localStorage.getItem('adsConfig') || '[]');
+            const ad = adsConfig.find(a => a.id === adId);
+            
+            if (ad) {
+                currentEditingAdId = adId;
+                document.getElementById('adModalTitle').textContent = 'تعديل الإعلان';
+                document.getElementById('adName').value = ad.name;
+                document.getElementById('adPosition').value = ad.position;
+                document.getElementById('adType').value = ad.type;
+                document.getElementById('adCode').value = ad.code;
+                document.getElementById('adStatus').value = ad.status;
+                document.getElementById('addAdModal').style.display = 'flex';
+            }
+        }
+
+        function saveAd() {
+            const form = document.getElementById('adForm');
+            const formData = new FormData(form);
+            
+            const adData = {
+                id: currentEditingAdId || 'ad_' + Date.now(),
+                name: formData.get('adName'),
+                position: formData.get('adPosition'),
+                type: formData.get('adType'),
+                code: formData.get('adCode'),
+                status: formData.get('adStatus'),
+                dateAdded: currentEditingAdId ? undefined : new Date().toISOString()
+            };
+
+            // Validate required fields
+            if (!adData.name || !adData.position || !adData.type || !adData.code) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            let adsConfig = JSON.parse(localStorage.getItem('adsConfig') || '[]');
+            
+            if (currentEditingAdId) {
+                // Update existing ad
+                const index = adsConfig.findIndex(a => a.id === currentEditingAdId);
+                if (index !== -1) {
+                    adsConfig[index] = { ...adsConfig[index], ...adData };
+                }
+            } else {
+                // Add new ad
+                adsConfig.push(adData);
+            }
+
+            localStorage.setItem('adsConfig', JSON.stringify(adsConfig));
+            
+            // Update main site ads
+            updateMainSiteAds();
+            
+            cancelAddAd();
+            loadAds();
+            
+            alert(currentEditingAdId ? 'تم تحديث الإعلان بنجاح' : 'تم إضافة الإعلان بنجاح');
+        }
+
+        function deleteAd(adId) {
+            if (confirm('هل أنت متأكد من حذف هذا الإعلان؟')) {
+                let adsConfig = JSON.parse(localStorage.getItem('adsConfig') || '[]');
+                adsConfig = adsConfig.filter(a => a.id !== adId);
+                localStorage.setItem('adsConfig', JSON.stringify(adsConfig));
+                
+                // Update main site ads
+                updateMainSiteAds();
+                
+                loadAds();
+                alert('تم حذف الإعلان بنجاح');
+            }
+        }
+
+        function viewAd(adId) {
+            const adsConfig = JSON.parse(localStorage.getItem('adsConfig') || '[]');
+            const ad = adsConfig.find(a => a.id === adId);
+            
+            if (ad) {
+                const adDetails = document.getElementById('adDetails');
+                adDetails.innerHTML = `
+                    <div class="form-group">
+                        <strong>اسم الإعلان:</strong> ${ad.name}
+                    </div>
+                    <div class="form-group">
+                        <strong>الموقع:</strong> ${getPositionName(ad.position)}
+                    </div>
+                    <div class="form-group">
+                        <strong>النوع:</strong> ${getTypeName(ad.type)}
+                    </div>
+                    <div class="form-group">
+                        <strong>الحالة:</strong> ${ad.status === 'active' ? 'نشط' : 'غير نشط'}
+                    </div>
+                    <div class="form-group">
+                        <strong>تاريخ الإضافة:</strong> ${new Date(ad.dateAdded).toLocaleDateString('ar-SA')}
+                    </div>
+                    <div class="form-group">
+                        <strong>كود الإعلان:</strong>
+                        <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap;">${ad.code}</pre>
+                    </div>
+                `;
+                document.getElementById('viewAdModal').style.display = 'flex';
+            }
+        }
+
+        function cancelAddAd() {
+            document.getElementById('addAdModal').style.display = 'none';
+            currentEditingAdId = null;
+        }
+
+        function cancelViewAd() {
+            document.getElementById('viewAdModal').style.display = 'none';
+        }
+
+        function updateMainSiteAds() {
+            // This function will be called to update ads on the main site
+            // The ads will be loaded by the main site's JavaScript
+            console.log('Ads configuration updated');
+        }
+
+        // Settings Functions
+        function editTermsConditions() {
+            window.open('terms-conditions-editor.html', '_blank');
+        }
+
+        function editPrivacyPolicy() {
+            window.open('privacy-policy-editor.html', '_blank');
+        }
+
+        function editUsagePolicy() {
+            window.open('copyright-usage-manager.html', '_blank');
+        }
+
+        function editCopyright() {
+            window.open('copyright-usage-manager.html', '_blank');
+        }
+
+        function saveContactInfo() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const contactEmail = document.getElementById('contactEmail').value;
+            const address = document.getElementById('address').value;
+
+            const contactInfo = {
+                phone: phoneNumber,
+                email: contactEmail,
+                address: address,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('contactInfo', JSON.stringify(contactInfo));
+            alert('تم حفظ معلومات الاتصال بنجاح');
+        }
+
+        function manageFAQ() {
+            window.open('faq-manager.html', '_blank');
+        }
+
+        function addNewFAQ() {
+            window.open('faq-manager.html?action=add', '_blank');
+        }
+
+        function manageHelpCenter() {
+            window.open('help-center-manager.html', '_blank');
+        }
+
+        function manageChatSupport() {
+            window.open('help-center-manager.html?section=chat', '_blank');
+        }
+
+        function addHelpArticle() {
+            window.open('help-center-manager.html?action=add', '_blank');
+        }
+
+        function manageReportTypes() {
+            window.open('reports-manager.html', '_blank');
+        }
+
+        function viewPendingReports() {
+            window.open('reports-manager.html?filter=pending', '_blank');
+        }
+
+        function reportSettings() {
+            window.open('reports-manager.html?section=settings', '_blank');
+        }
+
+        // Subscription Management Functions
+        function manageSubscriptions() {
+            window.open('subscription-manager.html', '_blank');
+        }
+
+        function viewSubscriptionStats() {
+            window.open('subscription-manager.html?section=stats', '_blank');
+        }
+
+        function saveGeneralSettings() {
+            const siteName = document.getElementById('siteName').value;
+            const siteDescription = document.getElementById('siteDescription').value;
+            const defaultLanguage = document.getElementById('defaultLanguage').value;
+
+            const generalSettings = {
+                siteName: siteName,
+                siteDescription: siteDescription,
+                defaultLanguage: defaultLanguage,
+                lastUpdated: new Date().toISOString()
+            };
+
+            localStorage.setItem('generalSettings', JSON.stringify(generalSettings));
+            alert('تم حفظ الإعدادات العامة بنجاح');
+        }
+
+        // Load saved settings on page load
+        function loadSettings() {
+            // Load contact info
+            const contactInfo = JSON.parse(localStorage.getItem('contactInfo') || '{}');
+            if (contactInfo.phone) document.getElementById('phoneNumber').value = contactInfo.phone;
+            if (contactInfo.email) document.getElementById('contactEmail').value = contactInfo.email;
+            if (contactInfo.address) document.getElementById('address').value = contactInfo.address;
+
+            // Load general settings
+            const generalSettings = JSON.parse(localStorage.getItem('generalSettings') || '{}');
+            if (generalSettings.siteName) document.getElementById('siteName').value = generalSettings.siteName;
+            if (generalSettings.siteDescription) document.getElementById('siteDescription').value = generalSettings.siteDescription;
+            if (generalSettings.defaultLanguage) document.getElementById('defaultLanguage').value = generalSettings.defaultLanguage;
+        }
+
+        // Load settings when settings section is shown
+        document.addEventListener('DOMContentLoaded', function() {
+            const originalShowSection = showSection;
+            showSection = function(sectionId) {
+                originalShowSection(sectionId);
+                if (sectionId === 'settings') {
+                    loadSettings();
+                }
+            };
+        });
+
+        // User balance management function
+        function manageUserBalance(userId) {
+            const balance = prompt('أدخل الرصيد الجديد للمستخدم (بالدولار):');
+            if (balance !== null && !isNaN(balance) && balance >= 0) {
+                // Here you would normally update the user's balance in the database
+                // For now, we'll just show a confirmation
+                alert(`تم تحديث رصيد المستخدم إلى $${balance}`);
+                
+                // Update the display in the table
+                const userRow = document.querySelector(`tr:nth-child(${userId})`);
+                if (userRow) {
+                    const balanceCell = userRow.cells[4]; // Balance column
+                    balanceCell.textContent = '$' + balance;
+                }
+                
+                // Save to localStorage for demo purposes
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const userIndex = users.findIndex(u => u.id === userId);
+                if (userIndex !== -1) {
+                    users[userIndex].balance = parseFloat(balance);
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+            }
+        }
+
+        // User subscription management function
+        function manageUserSubscription(userId) {
+            const subscriptionOptions = [
+                { value: 'none', text: 'غير مشترك' },
+                { value: 'monthly', text: 'اشتراك شهري' },
+                { value: 'yearly', text: 'اشتراك سنوي' },
+                { value: 'premium', text: 'مشترك مميز' },
+                { value: 'vip', text: 'مشترك VIP' }
+            ];
+            
+            let optionsText = 'اختر نوع الاشتراك:\n';
+            subscriptionOptions.forEach((option, index) => {
+                optionsText += `${index + 1}. ${option.text}\n`;
+            });
+            
+            const choice = prompt(optionsText + '\nأدخل رقم الخيار:');
+            const choiceIndex = parseInt(choice) - 1;
+            
+            if (choiceIndex >= 0 && choiceIndex < subscriptionOptions.length) {
+                const selectedOption = subscriptionOptions[choiceIndex];
+                
+                // Set expiry date if subscription is active
+                let expiryDate = null;
+                if (selectedOption.value !== 'none') {
+                    const today = new Date();
+                    if (selectedOption.value === 'monthly') {
+                        today.setMonth(today.getMonth() + 1);
+                    } else {
+                        today.setFullYear(today.getFullYear() + 1);
+                    }
+                    expiryDate = today.toISOString().split('T')[0];
+                }
+                
+                alert(`تم تحديث اشتراك المستخدم إلى: ${selectedOption.text}${expiryDate ? `\nتاريخ الانتهاء: ${expiryDate}` : ''}`);
+                
+                // Update the display in the table
+                const userRows = document.querySelectorAll('tbody tr');
+                if (userRows[userId - 1]) {
+                    const subscriptionCell = userRows[userId - 1].cells[5]; // Subscription column
+                    const statusClass = selectedOption.value === 'none' ? 'status-inactive' : 'status-active';
+                    subscriptionCell.innerHTML = `<span class="status-badge ${statusClass}">${selectedOption.text}</span>`;
+                }
+                
+                // Save to localStorage for demo purposes
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const userIndex = users.findIndex(u => u.id === userId);
+                if (userIndex !== -1) {
+                    users[userIndex].subscription = {
+                        type: selectedOption.value,
+                        name: selectedOption.text,
+                        expiryDate: expiryDate
+                    };
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+            }
+        }
+
+        // Edit package prices function
+        function editPackagePrices() {
+            const packages = [
+                { id: 'monthly', name: 'الباقة الشهرية', currentPrice: 100 },
+                { id: 'yearly', name: 'الباقة السنوية', currentPrice: 1000 }
+            ];
+            
+            let message = 'تعديل أسعار الباقات:\n\n';
+            packages.forEach((pkg, index) => {
+                message += `${index + 1}. ${pkg.name}: $${pkg.currentPrice}\n`;
+            });
+            message += '\nأدخل رقم الباقة التي تريد تعديل سعرها:';
+            
+            const choice = prompt(message);
+            const choiceIndex = parseInt(choice) - 1;
+            
+            if (choiceIndex >= 0 && choiceIndex < packages.length) {
+                const selectedPackage = packages[choiceIndex];
+                const newPrice = prompt(`أدخل السعر الجديد لـ ${selectedPackage.name}:\n(السعر الحالي: $${selectedPackage.currentPrice})`);
+                
+                if (newPrice && !isNaN(newPrice) && parseFloat(newPrice) > 0) {
+                    const price = parseFloat(newPrice);
+                    
+                    // Save to localStorage
+                    const packagePrices = JSON.parse(localStorage.getItem('packagePrices') || '{}');
+                    packagePrices[selectedPackage.id] = price;
+                    localStorage.setItem('packagePrices', JSON.stringify(packagePrices));
+                    
+                    alert(`تم تحديث سعر ${selectedPackage.name} إلى $${price} بنجاح!`);
+                    
+                    // Update the subscription page if it exists
+                    updateSubscriptionPagePrices();
+                } else {
+                    alert('يرجى إدخال سعر صحيح');
+                }
+            } else {
+                alert('يرجى اختيار رقم صحيح');
+            }
+        }
+
+        // Update subscription page prices
+        function updateSubscriptionPagePrices() {
+            const packagePrices = JSON.parse(localStorage.getItem('packagePrices') || '{}');
+            
+            // This function would update the subscription page prices
+            // For now, we'll just store the prices for use by the subscription page
+            console.log('تم تحديث أسعار الباقات:', packagePrices);
+        }
+
+        // Edit individual package price function
+        function editPackagePrice(packageType) {
+            const packageNames = {
+                'monthly': 'الباقة الشهرية',
+                'yearly': 'الباقة السنوية'
+            };
+            
+            const currentPrices = {
+                'monthly': 29,
+                'yearly': 299
+            };
+            
+            // Get current price from localStorage if exists
+            const savedPrices = JSON.parse(localStorage.getItem('packagePrices') || '{}');
+            const currentPrice = savedPrices[packageType] || currentPrices[packageType];
+            
+            const packageName = packageNames[packageType];
+            const newPrice = prompt(`أدخل السعر الجديد لـ ${packageName}:\n(السعر الحالي: ${currentPrice}$)`);
+            
+            if (newPrice && !isNaN(newPrice) && parseFloat(newPrice) > 0) {
+                const price = parseFloat(newPrice);
+                
+                // Save to localStorage
+                const packagePrices = JSON.parse(localStorage.getItem('packagePrices') || '{}');
+                packagePrices[packageType] = price;
+                localStorage.setItem('packagePrices', JSON.stringify(packagePrices));
+                
+                // Update the display
+                const priceElement = document.getElementById(`current${packageType.charAt(0).toUpperCase() + packageType.slice(1)}Price`);
+                if (priceElement) {
+                    priceElement.textContent = `$${price}`;
+                }
+                
+                alert(`تم تحديث سعر ${packageName} إلى $${price} بنجاح!`);
+                
+                // Update the subscription page if it exists
+                updateSubscriptionPagePrices();
+            } else {
+                alert('يرجى إدخال سعر صحيح');
+            }
+        }
+    </script>
+
+    <!-- Add/Edit Ad Modal -->
+    <div id="addAdModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 id="adModalTitle">إضافة إعلان جديد</h3>
+                <button class="modal-close" onclick="cancelAddAd()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="adForm">
+                    <div class="form-group">
+                        <label for="adName">اسم الإعلان:</label>
+                        <input type="text" id="adName" name="adName" required placeholder="مثال: إعلان الصفحة الرئيسية العلوي">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adPosition">موقع الإعلان:</label>
+                        <select id="adPosition" name="adPosition" required>
+                            <option value="">اختر موقع الإعلان</option>
+                            <option value="header">أعلى الصفحة (Header)</option>
+                            <option value="sidebar">الشريط الجانبي (Sidebar)</option>
+                            <option value="content-top">أعلى المحتوى</option>
+                            <option value="content-middle">وسط المحتوى</option>
+                            <option value="content-bottom">أسفل المحتوى</option>
+                            <option value="footer">أسفل الصفحة (Footer)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adType">نوع الإعلان:</label>
+                        <select id="adType" name="adType" required>
+                            <option value="">اختر نوع الإعلان</option>
+                            <option value="display">إعلان عرض (Display Ad)</option>
+                            <option value="text">إعلان نصي (Text Ad)</option>
+                            <option value="responsive">إعلان متجاوب (Responsive Ad)</option>
+                            <option value="in-article">إعلان داخل المقال (In-Article)</option>
+                            <option value="matched-content">محتوى مطابق (Matched Content)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adCode">كود الإعلان (AdSense Code):</label>
+                        <textarea id="adCode" name="adCode" rows="8" required 
+                                placeholder="الصق كود أدسنس هنا...&#10;مثال:&#10;&lt;script async src=&quot;https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXX&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;&#10;&lt;ins class=&quot;adsbygoogle&quot; style=&quot;display:block&quot; data-ad-client=&quot;ca-pub-XXXXXXXXX&quot; data-ad-slot=&quot;XXXXXXXXX&quot;&gt;&lt;/ins&gt;&#10;&lt;script&gt;(adsbygoogle = window.adsbygoogle || []).push({});&lt;/script&gt;"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adStatus">حالة الإعلان:</label>
+                        <select id="adStatus" name="adStatus" required>
+                            <option value="active">نشط</option>
+                            <option value="inactive">غير نشط</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="cancelAddAd()">إلغاء</button>
+                <button type="button" class="btn btn-primary" onclick="saveAd()">حفظ الإعلان</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Ad Modal -->
+    <div id="viewAdModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h3>عرض تفاصيل الإعلان</h3>
+                <button class="modal-close" onclick="cancelViewAd()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="adDetails">
+                    <!-- Ad details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="cancelViewAd()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Connector Script -->
+    <script src="js/dashboard-connector.js"></script>
+    
+    <!-- Advanced Features Script -->
+    <script src="js/advanced-features.js"></script>
+    
+    <!-- Admin Cleanup System -->
+    <script src="js/admin-cleanup.js"></script>
+    
+    <!-- Currency System -->
+    <script src="js/currency-system.js"></script>
+    
+    <script>
+        // Initialize admin cleanup system
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminCleanup = new AdminCleanupSystem();
+            adminCleanup.init();
+            
+            // Initialize currency system
+            const currencySystem = new CurrencySystem();
+            currencySystem.init();
+            
+            // Add cleanup button to admin panel
+            const adminActions = document.querySelector('.admin-actions') || 
+                               document.querySelector('.dashboard-header') ||
+                               document.querySelector('.admin-content');
+            if (adminActions) {
+                const cleanupBtn = document.createElement('button');
+                cleanupBtn.className = 'btn btn-warning';
+                cleanupBtn.innerHTML = '<i class="fas fa-trash-alt me-2"></i>إدارة البيانات الوهمية';
+                cleanupBtn.onclick = () => adminCleanup.showCleanupInterface();
+                cleanupBtn.style.margin = '10px';
+                cleanupBtn.style.position = 'fixed';
+                cleanupBtn.style.top = '20px';
+                cleanupBtn.style.left = '20px';
+                cleanupBtn.style.zIndex = '1000';
+                document.body.appendChild(cleanupBtn);
+            }
+        });
+    </script>
+</body>
+</html>

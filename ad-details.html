@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الإعلان - سوق سورية المستعمل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html" style="color: inherit; text-decoration: none;">سوق سورية المستعمل</a></h1>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">الرئيسية</a>
+                    <a href="search.html">البحث</a>
+                    <a href="favorites.html">المفضلة</a>
+                    <a href="messages.html">الرسائل</a>
+                    <a href="profile.html">الملف الشخصي</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <a href="post-ad.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        إضافة إعلان
+                    </a>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <h3>القائمة</h3>
+                <button class="mobile-menu-close" id="mobileMenuClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="mobile-nav">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="search.html"><i class="fas fa-search"></i> البحث</a>
+                <a href="favorites.html"><i class="fas fa-heart"></i> المفضلة</a>
+                <a href="messages.html"><i class="fas fa-envelope"></i> الرسائل</a>
+                <a href="profile.html"><i class="fas fa-user"></i> الملف الشخصي</a>
+                <a href="post-ad.html"><i class="fas fa-plus"></i> إضافة إعلان</a>
+                <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Breadcrumb -->
+        <section class="breadcrumb-section" style="background: var(--gray-50); padding: var(--spacing-md) 0;">
+            <div class="container">
+                <nav class="breadcrumb" style="display: flex; align-items: center; gap: var(--spacing-sm); font-size: 0.875rem; color: var(--gray-600);">
+                    <a href="index.html" style="color: var(--primary-600); text-decoration: none;">الرئيسية</a>
+                    <i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>
+                    <a href="search.html" style="color: var(--primary-600); text-decoration: none;">هواتف</a>
+                    <i class="fas fa-chevron-left" style="font-size: 0.75rem;"></i>
+                    <span>آيفون 15 برو ماكس</span>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Ad Details Section -->
+        <section class="ad-details-section" style="padding: var(--spacing-2xl) 0;">
+            <div class="container">
+                <div class="ad-details-layout" style="display: grid; grid-template-columns: 1fr 400px; gap: var(--spacing-2xl); align-items: start;">
+                    <!-- Main Content -->
+                    <div class="ad-main-content">
+                        <!-- Image Gallery -->
+                        <div class="image-gallery" style="background: white; border-radius: var(--radius-lg); padding: var(--spacing-xl); box-shadow: var(--shadow-sm); margin-bottom: var(--spacing-xl);">
+                            <div class="main-image" style="position: relative; margin-bottom: var(--spacing-lg);">
+                                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=400&fit=crop" alt="آيفون 15 برو ماكس" style="width: 100%; height: 400px; object-fit: cover; border-radius: var(--radius-md);" id="mainImage">
+                                <div class="image-nav" style="position: absolute; top: 50%; left: var(--spacing-md); right: var(--spacing-md); display: flex; justify-content: space-between; pointer-events: none;">
+                                    <button class="image-nav-btn" style="background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; pointer-events: all;" onclick="previousImage()">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                    <button class="image-nav-btn" style="background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; pointer-events: all;" onclick="nextImage()">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                </div>
+                                <div class="image-counter" style="position: absolute; bottom: var(--spacing-md); right: var(--spacing-md); background: rgba(0,0,0,0.7); color: white; padding: var(--spacing-xs) var(--spacing-sm); border-radius: var(--radius-md); font-size: 0.875rem;">
+                                    <span id="currentImageIndex">1</span> / <span id="totalImages">5</span>
+                                </div>
+                            </div>
+                            <div class="thumbnail-gallery" style="display: flex; gap: var(--spacing-sm); overflow-x: auto; padding-bottom: var(--spacing-sm);">
+                                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=100&h=100&fit=crop" alt="صورة 1" class="thumbnail active" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); cursor: pointer; border: 2px solid var(--primary-500);" onclick="setMainImage(this, 0)">
+                                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100&h=100&fit=crop" alt="صورة 2" class="thumbnail" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent;" onclick="setMainImage(this, 1)">
+                                <img src="https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=100&h=100&fit=crop" alt="صورة 3" class="thumbnail" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent;" onclick="setMainImage(this, 2)">
+                                <img src="https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=100&h=100&fit=crop" alt="صورة 4" class="thumbnail" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent;" onclick="setMainImage(this, 3)">
+                                <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=100&h=100&fit=crop" alt="صورة 5" class="thumbnail" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); cursor: pointer; border: 2px solid transparent;" onclick="setMainImage(this, 4)">
+                            </div>
+                        </div>
+
+                        <!-- Ad Information -->
+                        <div class="ad-info" style="background: white; border-radius: var(--radius-lg); padding: var(--spacing-xl); box-shadow: var(--shadow-sm); margin-bottom: var(--spacing-xl);">
+                            <div class="ad-header" style="margin-bottom: var(--spacing-lg);">
+                                <h1 style="color: var(--gray-800); margin-bottom: var(--spacing-sm);">آيفون 15 برو ماكس - 256 جيجا - تيتانيوم طبيعي</h1>
+                                <div class="ad-meta" style="display: flex; align-items: center; gap: var(--spacing-lg); color: var(--gray-600); font-size: 0.875rem;">
+                                    <span><i class="fas fa-calendar-alt"></i> منذ 3 أيام</span>
+                                    <span><i class="fas fa-eye"></i> 1,234 مشاهدة</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> دمشق، حي المزة</span>
+                                </div>
+                            </div>
+
+                            <div class="price-section" style="background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); padding: var(--spacing-lg); border-radius: var(--radius-md); margin-bottom: var(--spacing-lg);">
+                                <div class="price" style="font-size: 2rem; font-weight: 700; color: var(--primary-600); margin-bottom: var(--spacing-sm);">
+                                    4,500 ريال
+                                </div>
+                                <div class="price-note" style="color: var(--gray-600); font-size: 0.875rem;">
+                                    السعر قابل للتفاوض
+                                </div>
+                            </div>
+
+                            <div class="ad-description" style="margin-bottom: var(--spacing-lg);">
+                                <h3 style="color: var(--gray-800); margin-bottom: var(--spacing-md);">الوصف</h3>
+                                <p style="color: var(--gray-600); line-height: 1.6;">
+                                    آيفون 15 برو ماكس بحالة ممتازة، استخدام شخصي لمدة 6 أشهر فقط. الجهاز نظيف جداً ولا يوجد به أي خدوش أو عيوب. 
+                                    يأتي مع العلبة الأصلية وجميع الملحقات. البطارية بحالة ممتازة 95%. الجهاز غير مفتوح ولم يتم إصلاحه من قبل.
+                                </p>
+                            </div>
+
+                            <div class="ad-specifications">
+                                <h3 style="color: var(--gray-800); margin-bottom: var(--spacing-md);">المواصفات</h3>
+                                <div class="specs-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md);">
+                                    <div class="spec-item" style="display: flex; justify-content: space-between; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--gray-200);">
+                                        <span style="color: var(--gray-600);">النوع</span>
+                                        <span style="color: var(--gray-800); font-weight: 500;">آيفون 15 برو ماكس</span>
+                                    </div>
+                                    <div class="spec-item" style="display: flex; justify-content: space-between; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--gray-200);">
+                                        <span style="color: var(--gray-600);">السعة</span>
+                                        <span style="color: var(--gray-800); font-weight: 500;">256 جيجا</span>
+                                    </div>
+                                    <div class="spec-item" style="display: flex; justify-content: space-between; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--gray-200);">
+                                        <span style="color: var(--gray-600);">اللون</span>
+                                        <span style="color: var(--gray-800); font-weight: 500;">تيتانيوم طبيعي</span>
+                                    </div>
+                                    <div class="spec-item" style="display: flex; justify-content: space-between; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--gray-200);">
+                                        <span style="color: var(--gray-600);">الحالة</span>
+                                        <span style="color: var(--success-600); font-weight: 500;">ممتازة</span>
+                                    </div>
+                                    <div class="spec-item" style="display: flex; justify-content: space-between; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--gray-200);">
+                                        <span style="color: var(--gray-600);">البطارية</span>
+                                        <span style="color: var(--success-600); font-weight: 500;">95%</span>
+                                    </div>
+                                    <div class="spec-item" style="display: flex; justify-content: space-between; padding: var(--spacing-sm) 0; border-bottom: 1px solid var(--gray-200);">
+                                        <span style="color: var(--gray-600);">الضمان</span>
+                                        <span style="color: var(--gray-800); font-weight: 500;">6 أشهر متبقية</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reviews Section -->
+                        <div class="reviews-section" style="background: white; border-radius: var(--radius-lg); padding: var(--spacing-xl); box-shadow: var(--shadow-sm);">
+                            <div class="reviews-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                                <h3 style="color: var(--gray-800);">التقييمات والمراجعات</h3>
+                                <button class="btn btn-outline" onclick="openReviewModal()">
+                                    <i class="fas fa-star"></i>
+                                    إضافة تقييم
+                                </button>
+                            </div>
+                            
+                            <div class="reviews-summary" style="display: flex; align-items: center; gap: var(--spacing-xl); margin-bottom: var(--spacing-xl); padding: var(--spacing-lg); background: var(--gray-50); border-radius: var(--radius-md);">
+                                <div class="rating-overview">
+                                    <div class="rating-score" style="font-size: 3rem; font-weight: 700; color: var(--primary-600);">4.8</div>
+                                    <div class="rating-stars" style="margin: var(--spacing-sm) 0;">
+                                        <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                        <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                        <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                        <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                        <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                    </div>
+                                    <div class="rating-count" style="color: var(--gray-600); font-size: 0.875rem;">24 تقييم</div>
+                                </div>
+                                <div class="rating-breakdown" style="flex: 1;">
+                                    <div class="rating-bar" style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 20px;">5</span>
+                                        <div class="progress-bar" style="flex: 1; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 80%; height: 100%; background: var(--warning-400);"></div>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 30px;">19</span>
+                                    </div>
+                                    <div class="rating-bar" style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 20px;">4</span>
+                                        <div class="progress-bar" style="flex: 1; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 15%; height: 100%; background: var(--warning-400);"></div>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 30px;">4</span>
+                                    </div>
+                                    <div class="rating-bar" style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 20px;">3</span>
+                                        <div class="progress-bar" style="flex: 1; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 4%; height: 100%; background: var(--warning-400);"></div>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 30px;">1</span>
+                                    </div>
+                                    <div class="rating-bar" style="display: flex; align-items: center; gap: var(--spacing-sm); margin-bottom: var(--spacing-xs);">
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 20px;">2</span>
+                                        <div class="progress-bar" style="flex: 1; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 0%; height: 100%; background: var(--warning-400);"></div>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 30px;">0</span>
+                                    </div>
+                                    <div class="rating-bar" style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 20px;">1</span>
+                                        <div class="progress-bar" style="flex: 1; height: 8px; background: var(--gray-200); border-radius: 4px; overflow: hidden;">
+                                            <div style="width: 0%; height: 100%; background: var(--warning-400);"></div>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--gray-600); width: 30px;">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="reviews-list">
+                                <!-- Review Item -->
+                                <div class="review-card" style="border-bottom: 1px solid var(--gray-200); padding: var(--spacing-lg) 0;">
+                                    <div class="review-header" style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                                        <div class="reviewer-avatar" style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-500), var(--primary-600)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                            أ
+                                        </div>
+                                        <div class="reviewer-info">
+                                            <div class="reviewer-name" style="font-weight: 600; color: var(--gray-800);">أحمد محمد</div>
+                                            <div class="review-meta" style="display: flex; align-items: center; gap: var(--spacing-md); font-size: 0.875rem; color: var(--gray-600);">
+                                                <div class="rating-stars">
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                </div>
+                                                <span>منذ أسبوع</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="review-content" style="color: var(--gray-600); line-height: 1.6;">
+                                        بائع ممتاز وصادق، الجهاز كما هو موصوف تماماً. التسليم كان سريع والتعامل راقي جداً. أنصح بالتعامل معه.
+                                    </div>
+                                </div>
+
+                                <!-- More reviews... -->
+                                <div class="review-card" style="border-bottom: 1px solid var(--gray-200); padding: var(--spacing-lg) 0;">
+                                    <div class="review-header" style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                                        <div class="reviewer-avatar" style="width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--success-500), var(--success-600)); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                                            س
+                                        </div>
+                                        <div class="reviewer-info">
+                                            <div class="reviewer-name" style="font-weight: 600; color: var(--gray-800);">سارة أحمد</div>
+                                            <div class="review-meta" style="display: flex; align-items: center; gap: var(--spacing-md); font-size: 0.875rem; color: var(--gray-600);">
+                                                <div class="rating-stars">
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--warning-400);"></i>
+                                                    <i class="fas fa-star" style="color: var(--gray-300);"></i>
+                                                </div>
+                                                <span>منذ 3 أيام</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="review-content" style="color: var(--gray-600); line-height: 1.6;">
+                                        الجهاز جيد جداً والبائع متعاون، لكن كان هناك تأخير بسيط في التسليم. بشكل عام تجربة جيدة.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="ad-sidebar">
+                        <!-- Seller Info -->
+                        <div class="seller-card" style="background: white; border-radius: var(--radius-lg); padding: var(--spacing-xl); box-shadow: var(--shadow-sm); margin-bottom: var(--spacing-lg);">
+                            <div class="seller-header" style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                                <div class="seller-avatar" style="position: relative;">
+                                    <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-500), var(--primary-600)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 600;">
+                                        م
+                                    </div>
+                                    <div class="status-indicator" style="position: absolute; bottom: 2px; right: 2px; width: 16px; height: 16px; background: var(--success-500); border: 2px solid white; border-radius: 50%;"></div>
+                                </div>
+                                <div class="seller-info">
+                                    <h4 style="color: var(--gray-800); margin-bottom: var(--spacing-xs);">محمد العلي</h4>
+                                    <div class="seller-rating" style="display: flex; align-items: center; gap: var(--spacing-xs); margin-bottom: var(--spacing-xs);">
+                                        <div class="rating-stars">
+                                            <i class="fas fa-star" style="color: var(--warning-400); font-size: 0.875rem;"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-400); font-size: 0.875rem;"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-400); font-size: 0.875rem;"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-400); font-size: 0.875rem;"></i>
+                                            <i class="fas fa-star" style="color: var(--warning-400); font-size: 0.875rem;"></i>
+                                        </div>
+                                        <span style="font-size: 0.875rem; color: var(--gray-600);">(4.9)</span>
+                                    </div>
+                                    <div class="seller-stats" style="font-size: 0.875rem; color: var(--gray-600);">
+                                        عضو منذ 2022 • 45 إعلان
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="contact-actions" style="display: grid; gap: var(--spacing-md);">
+                                <button class="btn btn-primary" onclick="showContactInfo()">
+                                    <i class="fas fa-phone"></i>
+                                    إظهار رقم الهاتف
+                                </button>
+                                <button class="btn btn-outline" onclick="startChat()">
+                                    <i class="fas fa-comments"></i>
+                                    دردشة مع البائع
+                                </button>
+                                <button class="btn btn-outline" onclick="openChatModal()">
+                                    <i class="fas fa-comment"></i>
+                                    إرسال رسالة
+                                </button>
+                                <button class="btn btn-outline" onclick="toggleFavorite()" id="favoriteBtn">
+                                    <i class="far fa-heart"></i>
+                                    إضافة للمفضلة
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Safety Tips -->
+                        <div class="safety-tips" style="background: linear-gradient(135deg, var(--warning-50), var(--warning-100)); border-radius: var(--radius-lg); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                            <h4 style="color: var(--warning-800); margin-bottom: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm);">
+                                <i class="fas fa-shield-alt"></i>
+                                نصائح الأمان
+                            </h4>
+                            <ul style="color: var(--warning-700); font-size: 0.875rem; line-height: 1.5; list-style: none; padding: 0;">
+                                <li style="margin-bottom: var(--spacing-sm); display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                                    <i class="fas fa-check-circle" style="color: var(--success-600); margin-top: 2px; flex-shrink: 0;"></i>
+                                    تأكد من فحص المنتج قبل الدفع
+                                </li>
+                                <li style="margin-bottom: var(--spacing-sm); display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                                    <i class="fas fa-check-circle" style="color: var(--success-600); margin-top: 2px; flex-shrink: 0;"></i>
+                                    التقي في مكان عام وآمن
+                                </li>
+                                <li style="margin-bottom: var(--spacing-sm); display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                                    <i class="fas fa-check-circle" style="color: var(--success-600); margin-top: 2px; flex-shrink: 0;"></i>
+                                    لا تدفع مقدماً قبل الاستلام
+                                </li>
+                                <li style="display: flex; align-items: flex-start; gap: var(--spacing-sm);">
+                                    <i class="fas fa-check-circle" style="color: var(--success-600); margin-top: 2px; flex-shrink: 0;"></i>
+                                    تجنب التحويلات المصرفية المشبوهة
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Report Ad -->
+                        <div class="report-section" style="text-align: center;">
+                            <button class="btn btn-ghost" style="color: var(--error-600);" onclick="reportAd()">
+                                <i class="fas fa-flag"></i>
+                                الإبلاغ عن الإعلان
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Similar Ads Section -->
+        <section class="similar-ads-section" style="padding: var(--spacing-2xl) 0; background: var(--gray-50);">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: var(--spacing-2xl); color: var(--gray-800);">إعلانات مشابهة</h2>
+                <div class="ads-grid">
+                    <!-- Similar ad cards would go here -->
+                    <div class="ad-card">
+                        <div class="ad-image">
+                            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=200&fit=crop" alt="آيفون 14 برو">
+                            <div class="ad-badge">مميز</div>
+                            <button class="favorite-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="ad-content">
+                            <h3 class="ad-title">آيفون 14 برو - 128 جيجا</h3>
+                            <p class="ad-price">3,800 ريال</p>
+                            <div class="ad-meta">
+                                <span><i class="fas fa-map-marker-alt"></i> دمشق</span>
+                                <span><i class="fas fa-clock"></i> منذ يوم</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- More similar ads... -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <i class="fas fa-search"></i>
+            <span>البحث</span>
+        </a>
+        <a href="post-ad.html" class="nav-item add-btn">
+            <i class="fas fa-plus"></i>
+            <span>إضافة</span>
+        </a>
+        <a href="favorites.html" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>المفضلة</span>
+            <span class="nav-badge">2</span>
+        </a>
+        <a href="messages.html" class="nav-item">
+            <i class="fas fa-envelope"></i>
+            <span>الرسائل</span>
+            <span class="nav-badge">5</span>
+        </a>
+    </nav>
+
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة تقييم</h3>
+                <button class="modal-close" onclick="closeReviewModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label class="form-label">التقييم</label>
+                        <div class="rating-input" style="display: flex; gap: var(--spacing-xs); margin-bottom: var(--spacing-md);">
+                            <i class="fas fa-star rating-star" data-rating="1" style="font-size: 1.5rem; color: var(--gray-300); cursor: pointer;"></i>
+                            <i class="fas fa-star rating-star" data-rating="2" style="font-size: 1.5rem; color: var(--gray-300); cursor: pointer;"></i>
+                            <i class="fas fa-star rating-star" data-rating="3" style="font-size: 1.5rem; color: var(--gray-300); cursor: pointer;"></i>
+                            <i class="fas fa-star rating-star" data-rating="4" style="font-size: 1.5rem; color: var(--gray-300); cursor: pointer;"></i>
+                            <i class="fas fa-star rating-star" data-rating="5" style="font-size: 1.5rem; color: var(--gray-300); cursor: pointer;"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">التعليق</label>
+                        <textarea class="form-input" rows="4" placeholder="اكتب تعليقك هنا..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" onclick="closeReviewModal()">إلغاء</button>
+                        <button type="submit" class="btn btn-primary">إرسال التقييم</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config-loader.js"></script>
+    <script src="js/ads-loader.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Image gallery functionality
+        const images = [
+            'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=600&h=400&fit=crop',
+            'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&h=400&fit=crop'
+        ];
+
+        let currentImageIndex = 0;
+
+        function setMainImage(thumbnail, index) {
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = images[index];
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.style.border = '2px solid transparent';
+            });
+            thumbnail.style.border = '2px solid var(--primary-500)';
+            
+            currentImageIndex = index;
+            document.getElementById('currentImageIndex').textContent = index + 1;
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = images[currentImageIndex];
+            
+            // Update thumbnail
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach(thumb => thumb.style.border = '2px solid transparent');
+            thumbnails[currentImageIndex].style.border = '2px solid var(--primary-500)';
+            
+            document.getElementById('currentImageIndex').textContent = currentImageIndex + 1;
+        }
+
+        function previousImage() {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = images[currentImageIndex];
+            
+            // Update thumbnail
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach(thumb => thumb.style.border = '2px solid transparent');
+            thumbnails[currentImageIndex].style.border = '2px solid var(--primary-500)';
+            
+            document.getElementById('currentImageIndex').textContent = currentImageIndex + 1;
+        }
+
+        // Contact functionality
+        function showContactInfo() {
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-phone"></i> 0501234567';
+            btn.onclick = () => window.location.href = 'tel:0501234567';
+        }
+
+        function openChatModal() {
+            showNotification('سيتم فتح نافذة المحادثة قريباً', 'info');
+        }
+
+        // Favorite functionality
+        function toggleFavorite() {
+            const btn = document.getElementById('favoriteBtn');
+            const icon = btn.querySelector('i');
+            
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                btn.innerHTML = '<i class="fas fa-heart"></i> تمت الإضافة للمفضلة';
+                btn.style.color = 'var(--error-600)';
+                showNotification('تمت إضافة الإعلان للمفضلة', 'success');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                btn.innerHTML = '<i class="far fa-heart"></i> إضافة للمفضلة';
+                btn.style.color = '';
+                showNotification('تم إزالة الإعلان من المفضلة', 'info');
+            }
+        }
+
+        // Review modal functionality
+        function openReviewModal() {
+            document.getElementById('reviewModal').style.display = 'flex';
+        }
+
+        function closeReviewModal() {
+            document.getElementById('reviewModal').style.display = 'none';
+        }
+
+        // Rating input functionality
+        document.querySelectorAll('.rating-star').forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.dataset.rating);
+                const stars = document.querySelectorAll('.rating-star');
+                
+                stars.forEach((s, index) => {
+                    if (index < rating) {
+                        s.style.color = 'var(--warning-400)';
+                    } else {
+                        s.style.color = 'var(--gray-300)';
+                    }
+                });
+            });
+        });
+
+        // Report ad functionality
+        function reportAd() {
+            if (confirm('هل أنت متأكد من رغبتك في الإبلاغ عن هذا الإعلان؟')) {
+                showNotification('تم إرسال البلاغ، شكراً لك', 'success');
+            }
+        }
+
+        // Review form submission
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('تم إرسال التقييم بنجاح', 'success');
+            closeReviewModal();
+        });
+
+        function startChat() {
+            // Redirect to chat page with seller info
+            window.location.href = 'chat.html?seller=محمد_سالم&ad=آيفون_15_برو_ماكس';
+        }
+
+        // Add responsive behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            // Make layout responsive
+            function handleResize() {
+                const layout = document.querySelector('.ad-details-layout');
+                if (window.innerWidth <= 768) {
+                    layout.style.gridTemplateColumns = '1fr';
+                    layout.style.gap = 'var(--spacing-lg)';
+                } else {
+                    layout.style.gridTemplateColumns = '1fr 400px';
+                    layout.style.gap = 'var(--spacing-2xl)';
+                }
+            }
+
+            handleResize();
+            window.addEventListener('resize', handleResize);
+        });
+    </script>
+</body>
+</html>

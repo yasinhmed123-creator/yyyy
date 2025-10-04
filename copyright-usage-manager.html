@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة حقوق النشر وسياسة الاستخدام - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .copyright-manager {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+
+        .manager-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .manager-title {
+            color: var(--gray-800);
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .manager-actions {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-xl);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .tab {
+            padding: var(--spacing-md) var(--spacing-lg);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray-600);
+            transition: all 0.2s;
+        }
+
+        .tab:hover,
+        .tab.active {
+            color: var(--primary-600);
+            border-bottom-color: var(--primary-600);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-section {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-section h3 {
+            margin: 0 0 var(--spacing-lg) 0;
+            color: var(--gray-800);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-500);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+
+        .editor-btn {
+            padding: var(--spacing-sm);
+            background: none;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--gray-600);
+            transition: all 0.2s;
+        }
+
+        .editor-btn:hover {
+            background: var(--gray-100);
+            color: var(--gray-800);
+        }
+
+        .editor-textarea {
+            border-radius: 0 0 var(--radius-md) var(--radius-md) !important;
+            border-top: none !important;
+        }
+
+        .preview-section {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+        }
+
+        .preview-section h4 {
+            margin: 0 0 var(--spacing-md) 0;
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .preview-content {
+            background: white;
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-200);
+            line-height: 1.6;
+        }
+
+        .info-card {
+            background: var(--blue-50);
+            border: 1px solid var(--blue-200);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .info-card h4 {
+            margin: 0 0 var(--spacing-md) 0;
+            color: var(--blue-800);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .info-card p {
+            margin: 0;
+            color: var(--blue-700);
+            line-height: 1.6;
+        }
+
+        .template-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .template-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .template-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-300);
+        }
+
+        .template-card h4 {
+            margin: 0 0 var(--spacing-md) 0;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .template-card p {
+            margin: 0;
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .version-history {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .version-header {
+            background: var(--gray-50);
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .version-header h3 {
+            margin: 0;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .version-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .version-item {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .version-item:last-child {
+            border-bottom: none;
+        }
+
+        .version-info {
+            flex: 1;
+        }
+
+        .version-info h4 {
+            margin: 0 0 var(--spacing-sm) 0;
+            color: var(--gray-800);
+            font-size: 1rem;
+        }
+
+        .version-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .version-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .status-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-badge.active {
+            background: var(--green-100);
+            color: var(--green-800);
+        }
+
+        .status-badge.draft {
+            background: var(--yellow-100);
+            color: var(--yellow-800);
+        }
+
+        .status-badge.archived {
+            background: var(--gray-100);
+            color: var(--gray-800);
+        }
+
+        @media (max-width: 768px) {
+            .manager-header {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .manager-actions {
+                justify-content: center;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            
+            .template-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="copyright-manager">
+        <!-- Header -->
+        <div class="manager-header">
+            <h1 class="manager-title">إدارة حقوق النشر وسياسة الاستخدام</h1>
+            <div class="manager-actions">
+                <button class="btn btn-outline" onclick="goBack()">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة
+                </button>
+                <button class="btn btn-success" onclick="publishChanges()">
+                    <i class="fas fa-globe"></i>
+                    نشر التغييرات
+                </button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('copyright')">حقوق النشر</button>
+            <button class="tab" onclick="showTab('usage-policy')">سياسة الاستخدام</button>
+            <button class="tab" onclick="showTab('templates')">القوالب</button>
+            <button class="tab" onclick="showTab('history')">سجل الإصدارات</button>
+        </div>
+
+        <!-- Copyright Tab -->
+        <div id="copyright" class="tab-content active">
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle"></i> معلومات حقوق النشر</h4>
+                <p>حقوق النشر تحمي المحتوى الأصلي للموقع وتحدد كيفية استخدام المحتوى من قبل الآخرين. تأكد من تحديث هذه المعلومات بانتظام.</p>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-copyright"></i> إعدادات حقوق النشر</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-building"></i> اسم الشركة/المؤسسة</label>
+                        <input type="text" id="copyrightOwner" placeholder="اسم مالك حقوق النشر">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar"></i> سنة البداية</label>
+                        <input type="number" id="copyrightYear" min="1900" max="2030" placeholder="2024">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-globe"></i> الموقع الإلكتروني</label>
+                        <input type="url" id="copyrightWebsite" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> بريد التواصل</label>
+                        <input type="email" id="copyrightEmail" placeholder="legal@example.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-file-alt"></i> نص حقوق النشر المخصص</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="editor-btn" onclick="formatText('bold')">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="formatText('italic')">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="formatText('underline')">
+                                <i class="fas fa-underline"></i>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="insertLink()">
+                                <i class="fas fa-link"></i>
+                            </button>
+                        </div>
+                        <textarea id="copyrightText" class="editor-textarea" placeholder="أدخل نص حقوق النشر المخصص..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="preview-section">
+                    <h4><i class="fas fa-eye"></i> معاينة حقوق النشر</h4>
+                    <div class="preview-content" id="copyrightPreview">
+                        <!-- Preview will be generated here -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="saveCopyright()">
+                        <i class="fas fa-save"></i>
+                        حفظ حقوق النشر
+                    </button>
+                    <button class="btn btn-outline" onclick="resetCopyright()">
+                        <i class="fas fa-undo"></i>
+                        إعادة تعيين
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Usage Policy Tab -->
+        <div id="usage-policy" class="tab-content">
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle"></i> معلومات سياسة الاستخدام</h4>
+                <p>سياسة الاستخدام تحدد القواعد والشروط التي يجب على المستخدمين اتباعها عند استخدام الموقع والخدمات المقدمة.</p>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-gavel"></i> سياسة الاستخدام</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> عنوان السياسة</label>
+                        <input type="text" id="usagePolicyTitle" placeholder="سياسة الاستخدام المقبول">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-check"></i> تاريخ آخر تحديث</label>
+                        <input type="date" id="usagePolicyDate">
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-list"></i> الاستخدامات المسموحة</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="editor-btn" onclick="formatText('bold', 'allowedUsage')">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="formatText('italic', 'allowedUsage')">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="insertList('allowedUsage')">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                        </div>
+                        <textarea id="allowedUsage" class="editor-textarea" placeholder="اذكر الاستخدامات المسموحة للموقع..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-ban"></i> الاستخدامات المحظورة</label>
+                        <div class="editor-toolbar">
+                            <button type="button" class="editor-btn" onclick="formatText('bold', 'prohibitedUsage')">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="formatText('italic', 'prohibitedUsage')">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button type="button" class="editor-btn" onclick="insertList('prohibitedUsage')">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                        </div>
+                        <textarea id="prohibitedUsage" class="editor-textarea" placeholder="اذكر الاستخدامات المحظورة..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-exclamation-triangle"></i> العواقب والجزاءات</label>
+                        <textarea id="consequences" placeholder="اذكر العواقب المترتبة على مخالفة سياسة الاستخدام..."></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-phone"></i> معلومات التواصل للاستفسارات</label>
+                        <textarea id="contactInfo" placeholder="معلومات التواصل للاستفسارات حول سياسة الاستخدام..."></textarea>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <h4><i class="fas fa-eye"></i> معاينة سياسة الاستخدام</h4>
+                    <div class="preview-content" id="usagePolicyPreview">
+                        <!-- Preview will be generated here -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="saveUsagePolicy()">
+                        <i class="fas fa-save"></i>
+                        حفظ سياسة الاستخدام
+                    </button>
+                    <button class="btn btn-outline" onclick="resetUsagePolicy()">
+                        <i class="fas fa-undo"></i>
+                        إعادة تعيين
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Templates Tab -->
+        <div id="templates" class="tab-content">
+            <div class="info-card">
+                <h4><i class="fas fa-info-circle"></i> القوالب الجاهزة</h4>
+                <p>استخدم هذه القوالب الجاهزة كنقطة انطلاق لإنشاء حقوق النشر وسياسة الاستخدام الخاصة بموقعك.</p>
+            </div>
+
+            <div class="template-section">
+                <div class="template-card" onclick="loadTemplate('copyright', 'basic')">
+                    <h4><i class="fas fa-copyright"></i> قالب حقوق النشر الأساسي</h4>
+                    <p>قالب بسيط وشامل لحقوق النشر مناسب لمعظم المواقع الإلكترونية والتطبيقات.</p>
+                </div>
+
+                <div class="template-card" onclick="loadTemplate('copyright', 'ecommerce')">
+                    <h4><i class="fas fa-shopping-cart"></i> قالب حقوق النشر للتجارة الإلكترونية</h4>
+                    <p>قالب مخصص للمتاجر الإلكترونية ومواقع البيع والشراء مع حماية إضافية للمحتوى.</p>
+                </div>
+
+                <div class="template-card" onclick="loadTemplate('usage', 'general')">
+                    <h4><i class="fas fa-gavel"></i> قالب سياسة الاستخدام العامة</h4>
+                    <p>سياسة استخدام شاملة تغطي معظم حالات الاستخدام للمواقع والتطبيقات.</p>
+                </div>
+
+                <div class="template-card" onclick="loadTemplate('usage', 'social')">
+                    <h4><i class="fas fa-users"></i> قالب سياسة الاستخدام للمنصات الاجتماعية</h4>
+                    <p>سياسة مخصصة للمنصات التي تحتوي على تفاعل المستخدمين والمحتوى المُنشأ من قبلهم.</p>
+                </div>
+
+                <div class="template-card" onclick="loadTemplate('usage', 'marketplace')">
+                    <h4><i class="fas fa-store"></i> قالب سياسة الاستخدام للأسواق الإلكترونية</h4>
+                    <p>سياسة شاملة للأسواق الإلكترونية التي تربط بين البائعين والمشترين.</p>
+                </div>
+
+                <div class="template-card" onclick="loadTemplate('combined', 'full')">
+                    <h4><i class="fas fa-file-contract"></i> قالب شامل (حقوق النشر + سياسة الاستخدام)</h4>
+                    <p>قالب متكامل يجمع بين حقوق النشر وسياسة الاستخدام في وثيقة واحدة.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div id="history" class="tab-content">
+            <div class="version-history">
+                <div class="version-header">
+                    <h3><i class="fas fa-history"></i> سجل الإصدارات والتغييرات</h3>
+                </div>
+                <div class="version-list" id="versionList">
+                    <!-- Version history will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let copyrightData = {};
+        let usagePolicyData = {};
+        let versionHistory = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            updatePreviews();
+            loadVersionHistory();
+        });
+
+        function loadData() {
+            // Load copyright data
+            const savedCopyright = localStorage.getItem('copyrightData');
+            if (savedCopyright) {
+                copyrightData = JSON.parse(savedCopyright);
+                populateCopyrightForm();
+            } else {
+                setDefaultCopyright();
+            }
+
+            // Load usage policy data
+            const savedUsagePolicy = localStorage.getItem('usagePolicyData');
+            if (savedUsagePolicy) {
+                usagePolicyData = JSON.parse(savedUsagePolicy);
+                populateUsagePolicyForm();
+            } else {
+                setDefaultUsagePolicy();
+            }
+
+            // Load version history
+            const savedHistory = localStorage.getItem('versionHistory');
+            if (savedHistory) {
+                versionHistory = JSON.parse(savedHistory);
+            }
+        }
+
+        function setDefaultCopyright() {
+            copyrightData = {
+                owner: 'موقع الإعلانات المبوبة',
+                year: new Date().getFullYear(),
+                website: 'https://example.com',
+                email: 'legal@example.com',
+                customText: 'جميع الحقوق محفوظة. لا يجوز إعادة نشر أو توزيع المحتوى دون إذن مسبق.'
+            };
+            populateCopyrightForm();
+        }
+
+        function setDefaultUsagePolicy() {
+            usagePolicyData = {
+                title: 'سياسة الاستخدام المقبول',
+                lastUpdated: new Date().toISOString().split('T')[0],
+                allowedUsage: 'يُسمح للمستخدمين بـ:\n• تصفح الإعلانات والبحث فيها\n• نشر إعلانات مشروعة\n• التواصل مع المعلنين الآخرين\n• استخدام الموقع للأغراض الشخصية والتجارية المشروعة',
+                prohibitedUsage: 'يُحظر على المستخدمين:\n• نشر محتوى مخالف للقانون أو مسيء\n• انتهاك حقوق الملكية الفكرية\n• استخدام الموقع لأغراض احتيالية\n• إرسال رسائل غير مرغوب فيها (سبام)',
+                consequences: 'في حالة مخالفة هذه السياسة، قد نتخذ الإجراءات التالية:\n• تحذير المستخدم\n• حذف المحتوى المخالف\n• تعليق الحساب مؤقتاً أو نهائياً\n• اتخاذ إجراءات قانونية عند الضرورة',
+                contactInfo: 'للاستفسارات حول سياسة الاستخدام:\nالبريد الإلكتروني: support@example.com\nالهاتف: +966 XX XXX XXXX'
+            };
+            populateUsagePolicyForm();
+        }
+
+        function populateCopyrightForm() {
+            document.getElementById('copyrightOwner').value = copyrightData.owner || '';
+            document.getElementById('copyrightYear').value = copyrightData.year || '';
+            document.getElementById('copyrightWebsite').value = copyrightData.website || '';
+            document.getElementById('copyrightEmail').value = copyrightData.email || '';
+            document.getElementById('copyrightText').value = copyrightData.customText || '';
+        }
+
+        function populateUsagePolicyForm() {
+            document.getElementById('usagePolicyTitle').value = usagePolicyData.title || '';
+            document.getElementById('usagePolicyDate').value = usagePolicyData.lastUpdated || '';
+            document.getElementById('allowedUsage').value = usagePolicyData.allowedUsage || '';
+            document.getElementById('prohibitedUsage').value = usagePolicyData.prohibitedUsage || '';
+            document.getElementById('consequences').value = usagePolicyData.consequences || '';
+            document.getElementById('contactInfo').value = usagePolicyData.contactInfo || '';
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Copyright functions
+        function saveCopyright() {
+            copyrightData = {
+                owner: document.getElementById('copyrightOwner').value,
+                year: document.getElementById('copyrightYear').value,
+                website: document.getElementById('copyrightWebsite').value,
+                email: document.getElementById('copyrightEmail').value,
+                customText: document.getElementById('copyrightText').value
+            };
+
+            localStorage.setItem('copyrightData', JSON.stringify(copyrightData));
+            addToVersionHistory('copyright', 'تم تحديث حقوق النشر');
+            updatePreviews();
+            
+            alert('تم حفظ حقوق النشر بنجاح!');
+        }
+
+        function resetCopyright() {
+            if (confirm('هل أنت متأكد من إعادة تعيين حقوق النشر؟')) {
+                setDefaultCopyright();
+                updatePreviews();
+            }
+        }
+
+        // Usage Policy functions
+        function saveUsagePolicy() {
+            usagePolicyData = {
+                title: document.getElementById('usagePolicyTitle').value,
+                lastUpdated: document.getElementById('usagePolicyDate').value,
+                allowedUsage: document.getElementById('allowedUsage').value,
+                prohibitedUsage: document.getElementById('prohibitedUsage').value,
+                consequences: document.getElementById('consequences').value,
+                contactInfo: document.getElementById('contactInfo').value
+            };
+
+            localStorage.setItem('usagePolicyData', JSON.stringify(usagePolicyData));
+            addToVersionHistory('usage-policy', 'تم تحديث سياسة الاستخدام');
+            updatePreviews();
+            
+            alert('تم حفظ سياسة الاستخدام بنجاح!');
+        }
+
+        function resetUsagePolicy() {
+            if (confirm('هل أنت متأكد من إعادة تعيين سياسة الاستخدام؟')) {
+                setDefaultUsagePolicy();
+                updatePreviews();
+            }
+        }
+
+        // Preview functions
+        function updatePreviews() {
+            updateCopyrightPreview();
+            updateUsagePolicyPreview();
+        }
+
+        function updateCopyrightPreview() {
+            const preview = document.getElementById('copyrightPreview');
+            const currentYear = new Date().getFullYear();
+            const yearRange = copyrightData.year && copyrightData.year != currentYear ? 
+                `${copyrightData.year}-${currentYear}` : currentYear;
+
+            preview.innerHTML = `
+                <div style="text-align: center; padding: 20px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                    <p style="margin: 0; font-weight: bold; font-size: 1.1em;">
+                        © ${yearRange} ${copyrightData.owner || 'اسم الشركة'}
+                    </p>
+                    ${copyrightData.customText ? `<p style="margin: 10px 0 0 0; line-height: 1.6;">${copyrightData.customText}</p>` : ''}
+                    ${copyrightData.website ? `<p style="margin: 10px 0 0 0; font-size: 0.9em;"><a href="${copyrightData.website}" target="_blank">${copyrightData.website}</a></p>` : ''}
+                    ${copyrightData.email ? `<p style="margin: 5px 0 0 0; font-size: 0.9em;">للاستفسارات القانونية: <a href="mailto:${copyrightData.email}">${copyrightData.email}</a></p>` : ''}
+                </div>
+            `;
+        }
+
+        function updateUsagePolicyPreview() {
+            const preview = document.getElementById('usagePolicyPreview');
+            
+            preview.innerHTML = `
+                <div style="padding: 20px; line-height: 1.6;">
+                    <h2 style="text-align: center; color: #1f2937; margin-bottom: 20px;">
+                        ${usagePolicyData.title || 'سياسة الاستخدام'}
+                    </h2>
+                    ${usagePolicyData.lastUpdated ? `<p style="text-align: center; color: #6b7280; margin-bottom: 30px;"><strong>آخر تحديث:</strong> ${formatDate(usagePolicyData.lastUpdated)}</p>` : ''}
+                    
+                    ${usagePolicyData.allowedUsage ? `
+                        <h3 style="color: #059669; margin: 25px 0 15px 0;">الاستخدامات المسموحة</h3>
+                        <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; border-right: 4px solid #059669;">
+                            ${formatText(usagePolicyData.allowedUsage)}
+                        </div>
+                    ` : ''}
+                    
+                    ${usagePolicyData.prohibitedUsage ? `
+                        <h3 style="color: #dc2626; margin: 25px 0 15px 0;">الاستخدامات المحظورة</h3>
+                        <div style="background: #fef2f2; padding: 15px; border-radius: 8px; border-right: 4px solid #dc2626;">
+                            ${formatText(usagePolicyData.prohibitedUsage)}
+                        </div>
+                    ` : ''}
+                    
+                    ${usagePolicyData.consequences ? `
+                        <h3 style="color: #d97706; margin: 25px 0 15px 0;">العواقب والجزاءات</h3>
+                        <div style="background: #fffbeb; padding: 15px; border-radius: 8px; border-right: 4px solid #d97706;">
+                            ${formatText(usagePolicyData.consequences)}
+                        </div>
+                    ` : ''}
+                    
+                    ${usagePolicyData.contactInfo ? `
+                        <h3 style="color: #2563eb; margin: 25px 0 15px 0;">معلومات التواصل</h3>
+                        <div style="background: #eff6ff; padding: 15px; border-radius: 8px; border-right: 4px solid #2563eb;">
+                            ${formatText(usagePolicyData.contactInfo)}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Template functions
+        function loadTemplate(type, template) {
+            if (type === 'copyright') {
+                loadCopyrightTemplate(template);
+            } else if (type === 'usage') {
+                loadUsagePolicyTemplate(template);
+            } else if (type === 'combined') {
+                loadCombinedTemplate(template);
+            }
+        }
+
+        function loadCopyrightTemplate(template) {
+            const templates = {
+                basic: {
+                    owner: 'موقع الإعلانات المبوبة',
+                    year: new Date().getFullYear(),
+                    website: 'https://example.com',
+                    email: 'legal@example.com',
+                    customText: 'جميع الحقوق محفوظة. يحظر إعادة النشر أو التوزيع دون إذن مسبق مكتوب من مالك الموقع.'
+                },
+                ecommerce: {
+                    owner: 'متجر الإعلانات الإلكتروني',
+                    year: new Date().getFullYear(),
+                    website: 'https://example.com',
+                    email: 'legal@example.com',
+                    customText: 'جميع الحقوق محفوظة. المحتوى والتصميم والعلامات التجارية محمية بموجب قوانين حقوق النشر والملكية الفكرية. يحظر الاستخدام التجاري دون ترخيص.'
+                }
+            };
+
+            if (templates[template]) {
+                copyrightData = templates[template];
+                populateCopyrightForm();
+                updateCopyrightPreview();
+                showTab('copyright');
+            }
+        }
+
+        function loadUsagePolicyTemplate(template) {
+            const templates = {
+                general: {
+                    title: 'سياسة الاستخدام العامة',
+                    lastUpdated: new Date().toISOString().split('T')[0],
+                    allowedUsage: 'يُسمح للمستخدمين بـ:\n• تصفح المحتوى والإعلانات\n• إنشاء حساب شخصي\n• نشر إعلانات مشروعة\n• التواصل مع المستخدمين الآخرين\n• استخدام الخدمات المجانية المتاحة',
+                    prohibitedUsage: 'يُحظر على المستخدمين:\n• نشر محتوى مخالف للقانون أو الآداب العامة\n• انتهاك حقوق الآخرين\n• استخدام الموقع لأغراض احتيالية\n• إرسال رسائل غير مرغوب فيها\n• محاولة اختراق النظام أو إلحاق الضرر به',
+                    consequences: 'عند مخالفة هذه السياسة:\n• سيتم تحذير المستخدم\n• قد يتم حذف المحتوى المخالف\n• يمكن تعليق أو إلغاء الحساب\n• قد نتخذ إجراءات قانونية عند الضرورة',
+                    contactInfo: 'للاستفسارات:\nالبريد الإلكتروني: support@example.com\nالهاتف: +966 XX XXX XXXX\nساعات العمل: الأحد - الخميس، 9 صباحاً - 5 مساءً'
+                },
+                social: {
+                    title: 'سياسة الاستخدام للمنصات الاجتماعية',
+                    lastUpdated: new Date().toISOString().split('T')[0],
+                    allowedUsage: 'يُسمح للمستخدمين بـ:\n• مشاركة المحتوى الأصلي والمناسب\n• التفاعل الإيجابي مع المستخدمين\n• استخدام الرسائل الخاصة بأدب\n• الإبلاغ عن المحتوى المخالف\n• إنشاء مجموعات ومناقشات بناءة',
+                    prohibitedUsage: 'يُحظر:\n• التنمر أو المضايقة\n• نشر محتوى عنيف أو مسيء\n• انتحال الشخصية\n• نشر معلومات شخصية للآخرين\n• الترويج للأنشطة غير القانونية\n• إنشاء حسابات وهمية متعددة',
+                    consequences: 'الإجراءات التأديبية:\n• تحذير أولي\n• تقييد الوصول لبعض الميزات\n• تعليق مؤقت للحساب\n• حذف نهائي للحساب\n• الإبلاغ للسلطات المختصة عند الحاجة',
+                    contactInfo: 'فريق الأمان والدعم:\nالبريد الإلكتروني: safety@example.com\nنموذج الإبلاغ: متاح في الموقع\nخط الطوارئ: +966 XX XXX XXXX'
+                },
+                marketplace: {
+                    title: 'سياسة الاستخدام للأسواق الإلكترونية',
+                    lastUpdated: new Date().toISOString().split('T')[0],
+                    allowedUsage: 'للبائعين والمشترين:\n• عرض وبيع المنتجات المشروعة\n• تقديم أوصاف دقيقة للمنتجات\n• التواصل المهذب والمهني\n• استخدام نظام التقييمات بصدق\n• الالتزام بشروط الدفع والشحن',
+                    prohibitedUsage: 'يُحظر:\n• بيع المنتجات المحظورة أو المقلدة\n• التلاعب في الأسعار أو التقييمات\n• الاحتيال في المعاملات\n• انتهاك حقوق الملكية الفكرية\n• التهرب من الرسوم والضرائب\n• إنشاء حسابات متعددة للتلاعب',
+                    consequences: 'عند المخالفة:\n• تحذير وطلب تصحيح\n• تعليق القوائم المخالفة\n• تجميد الأرباح مؤقتاً\n• إغلاق حساب البائع\n• اتخاذ إجراءات قانونية\n• التعاون مع السلطات المختصة',
+                    contactInfo: 'دعم التجار:\nالبريد الإلكتروني: merchants@example.com\nدعم المشترين: buyers@example.com\nالهاتف: +966 XX XXX XXXX\nمركز المساعدة: متاح 24/7'
+                }
+            };
+
+            if (templates[template]) {
+                usagePolicyData = templates[template];
+                populateUsagePolicyForm();
+                updateUsagePolicyPreview();
+                showTab('usage-policy');
+            }
+        }
+
+        // Version history
+        function addToVersionHistory(type, description) {
+            const version = {
+                id: Date.now(),
+                type: type,
+                description: description,
+                timestamp: new Date().toISOString(),
+                status: 'active'
+            };
+
+            // Mark previous versions as archived
+            versionHistory.forEach(v => {
+                if (v.type === type && v.status === 'active') {
+                    v.status = 'archived';
+                }
+            });
+
+            versionHistory.unshift(version);
+            localStorage.setItem('versionHistory', JSON.stringify(versionHistory));
+            loadVersionHistory();
+        }
+
+        function loadVersionHistory() {
+            const list = document.getElementById('versionList');
+            
+            if (versionHistory.length === 0) {
+                list.innerHTML = '<div style="padding: 20px; text-align: center; color: #6b7280;">لا يوجد سجل إصدارات حتى الآن</div>';
+                return;
+            }
+
+            list.innerHTML = versionHistory.map(version => `
+                <div class="version-item">
+                    <div class="version-info">
+                        <h4>${version.description}</h4>
+                        <div class="version-meta">
+                            <span><i class="fas fa-calendar"></i> ${formatDateTime(version.timestamp)}</span>
+                            <span><i class="fas fa-tag"></i> ${getTypeLabel(version.type)}</span>
+                            <span class="status-badge ${version.status}">${getStatusLabel(version.status)}</span>
+                        </div>
+                    </div>
+                    <div class="version-actions">
+                        ${version.status !== 'active' ? `
+                            <button class="btn btn-sm btn-outline" onclick="restoreVersion(${version.id})">
+                                <i class="fas fa-undo"></i> استعادة
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-sm btn-danger" onclick="deleteVersion(${version.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function restoreVersion(versionId) {
+            if (confirm('هل أنت متأكد من استعادة هذا الإصدار؟')) {
+                // Implementation for restoring version
+                alert('تم استعادة الإصدار بنجاح!');
+                loadVersionHistory();
+            }
+        }
+
+        function deleteVersion(versionId) {
+            if (confirm('هل أنت متأكد من حذف هذا الإصدار؟')) {
+                versionHistory = versionHistory.filter(v => v.id !== versionId);
+                localStorage.setItem('versionHistory', JSON.stringify(versionHistory));
+                loadVersionHistory();
+            }
+        }
+
+        // Editor functions
+        function formatText(command, targetId = null) {
+            const textarea = targetId ? document.getElementById(targetId) : document.activeElement;
+            if (textarea.tagName !== 'TEXTAREA') return;
+
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const selectedText = textarea.value.substring(start, end);
+            
+            let formattedText = selectedText;
+            
+            switch(command) {
+                case 'bold':
+                    formattedText = `**${selectedText}**`;
+                    break;
+                case 'italic':
+                    formattedText = `*${selectedText}*`;
+                    break;
+                case 'underline':
+                    formattedText = `__${selectedText}__`;
+                    break;
+            }
+            
+            textarea.value = textarea.value.substring(0, start) + formattedText + textarea.value.substring(end);
+            textarea.focus();
+            textarea.setSelectionRange(start + formattedText.length, start + formattedText.length);
+        }
+
+        function insertLink() {
+            const url = prompt('أدخل الرابط:');
+            if (url) {
+                const text = prompt('أدخل نص الرابط:') || url;
+                const textarea = document.activeElement;
+                if (textarea.tagName === 'TEXTAREA') {
+                    const start = textarea.selectionStart;
+                    const linkText = `[${text}](${url})`;
+                    textarea.value = textarea.value.substring(0, start) + linkText + textarea.value.substring(textarea.selectionEnd);
+                    textarea.focus();
+                }
+            }
+        }
+
+        function insertList(targetId) {
+            const textarea = document.getElementById(targetId);
+            const start = textarea.selectionStart;
+            const listItem = '\n• ';
+            textarea.value = textarea.value.substring(0, start) + listItem + textarea.value.substring(textarea.selectionEnd);
+            textarea.focus();
+            textarea.setSelectionRange(start + listItem.length, start + listItem.length);
+        }
+
+        // Utility functions
+        function formatText(text) {
+            return text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>');
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ar-SA');
+        }
+
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('ar-SA');
+        }
+
+        function getTypeLabel(type) {
+            const labels = {
+                'copyright': 'حقوق النشر',
+                'usage-policy': 'سياسة الاستخدام'
+            };
+            return labels[type] || type;
+        }
+
+        function getStatusLabel(status) {
+            const labels = {
+                'active': 'نشط',
+                'draft': 'مسودة',
+                'archived': 'مؤرشف'
+            };
+            return labels[status] || status;
+        }
+
+        function publishChanges() {
+            if (confirm('هل أنت متأكد من نشر جميع التغييرات؟')) {
+                // Save current data as published versions
+                localStorage.setItem('publishedCopyright', JSON.stringify(copyrightData));
+                localStorage.setItem('publishedUsagePolicy', JSON.stringify(usagePolicyData));
+                
+                addToVersionHistory('copyright', 'تم نشر حقوق النشر');
+                addToVersionHistory('usage-policy', 'تم نشر سياسة الاستخدام');
+                
+                alert('تم نشر جميع التغييرات بنجاح!');
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Auto-update previews when typing
+        document.addEventListener('input', function(e) {
+            if (e.target.closest('#copyright')) {
+                setTimeout(updateCopyrightPreview, 300);
+            } else if (e.target.closest('#usage-policy')) {
+                setTimeout(updateUsagePolicyPreview, 300);
+            }
+        });
+    </script>
+</body>
+</html>
